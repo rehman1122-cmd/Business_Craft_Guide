@@ -81,7 +81,15 @@ docker compose down
 docker compose down -v
 ```
 
-Both `server/Dockerfile` and `client/Dockerfile` use multi-stage builds running as non-root users (`bcg` and unprivileged Nginx UID 101). Secrets are injected via `env_file` at runtime — never baked into images. Static-host SPA rewrites are also included for Cloudflare Pages / Netlify (`client/public/_redirects`) and Vercel (`client/vercel.json`).
+Both `server/Dockerfile` and `client/Dockerfile` use multi-stage builds running as non-root users (`bcg` and unprivileged Nginx UID 101). Secrets are injected via `env_file` at runtime — never baked into images. Static-host SPA rewrites are also included for Cloudflare Pages / Netlify (`client/public/_redirects`). Vercel Services routing is configured in the repository-root `vercel.json`.
+
+### Vercel Services
+
+The root `vercel.json` builds `client/` as the Vite frontend and `server/` as the Express API. Public `/api/*` requests are routed to the API; all other paths go to the client. The client calls `/api` on the same deployment origin, so no client-side service binding is needed.
+
+Configure production environment variables in Vercel before deploying. At minimum, the API requires `MONGO_URI`, strong distinct `JWT_SECRET` and `JWT_REFRESH_SECRET` values, and `CLIENT_ORIGIN` set to the deployed HTTPS site origin. Set other integration variables only for integrations you enable. Vercel supplies its service-binding environment variables automatically; do not define those manually.
+
+The API currently starts Agenda and optional WhatsApp reminder polling alongside its HTTP listener. Vercel Services run request-driven functions, not persistent background workers, so scheduled jobs and polling are not guaranteed to keep running in this configuration. Move those jobs to a Vercel Daemon or an external worker before relying on them in production.
 
 > **Important:** Never run `npm run seed` in production (it aborts when `NODE_ENV=production` because it clears collections and seeds demo passwords). Always use `npm run bootstrap:prod` for fresh staging/production databases — it is idempotent and non-destructive.
 

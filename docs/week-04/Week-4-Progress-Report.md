@@ -32,3 +32,9 @@
 - Implement and verify the core authentication layer, including account registration, sign-in, role-aware access, session lifecycle, and secure handling of user credentials.
 - Connect the application to the development database and confirm that the chosen models and ownership rules support isolated user data.
 - Add automated checks for authentication, database connectivity, and protected routes, then record the results for the Week 5 review.
+
+### SRS Module Coverage
+
+The Week 4 PDF’s ERD, contracts, and screens cover the seven functional modules defined in the Week 2 SRS: authentication and RBAC; the four-stage roadmap and PDF export; CapEx and public calculators; the AI advisor; compliance and grant tracking; mentor discovery and booking; and admin governance and audit logging. The six wireframes group related functions into the six primary views required by the Week 4 milestone. JazzCash and Zoom appear only at the mentorship integration boundary.
+
+**Evidence note:** The detailed PDF is a source-derived design pack. The ERD and contracts reflect the current implementation, and the six wireframes are authored design drafts. They are not screenshots of separately created design-tool files.
