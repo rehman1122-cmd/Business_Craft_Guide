@@ -1,0 +1,44 @@
+{
+  "name": "business-craft-guide-client",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/lib.unit.test.mjs tests/finance.unit.test.mjs tests/studio.unit.test.mjs tests/session.unit.test.mjs tests/cache.unit.test.mjs",
+    "test:panels:browser": "node tests/panels.e2e.mjs",
+    "test:studio:browser": "node tests/studio.e2e.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"src/**/*.{js,jsx}\" \"tests/**/*.mjs\" \"*.config.js\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx}\" \"tests/**/*.mjs\" \"*.config.js\""
+  },
+  "dependencies": {
+    "dompurify": "^3.5.0",
+    "lucide-react": "^0.474.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet-async": "^3.2.0",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^2.15.0",
+    "write-excel-file": "^4.1.18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.20",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.11"
+  }
+}

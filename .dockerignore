@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────────────────────
+# Business Craft Guide — Root .dockerignore
+# Keeps build context small and prevents secrets from leaking.
+# ─────────────────────────────────────────────────────────────
+
+# Source control
+.git
+.gitignore
+.github
+
+# Build artifacts
+client/dist
+client/node_modules
+server/node_modules
+**/node_modules
+
+# Secrets and environment files (NEVER bake these into images)
+server/.env
+.env
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs and temp files
+*.log
+npm-debug.log*
+coverage/
+.nyc_output/
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# Editor configs
+.vscode/
+.idea/
+
+# Test output
+server/src/tests/__results__/

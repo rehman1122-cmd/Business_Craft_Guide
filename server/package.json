@@ -1,0 +1,60 @@
+{
+  "name": "business-craft-guide-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --signal SIGTERM --delay 250ms -e js,mjs,json,env src/index.js",
+    "start": "node src/index.js",
+    "seed": "node src/seed/seed.js",
+    "bootstrap:prod": "node src/seed/bootstrapProduction.js",
+    "check:env": "node src/scripts/checkEnv.js",
+    "test:email": "node src/scripts/testEmail.js",
+    "migrate:mentors": "node src/scripts/migrateMentorAvailability.js",
+    "test": "npm run test:unit && npm run test:legacy && npm run test:integration",
+    "test:unit": "node src/tests/unit/run.js",
+    "test:legacy": "node --import ./src/tests/testEnv.js src/utils/capex.test.js && node --import ./src/tests/testEnv.js src/utils/roadmapEngine.test.js && node --import ./src/tests/testEnv.js src/utils/bookingStatusTransition.test.js && node --import ./src/tests/testEnv.js src/tests/integrations.unit.test.js",
+    "test:integration": "node --import ./src/tests/testEnv.js src/tests/routes.integration.test.js && node --import ./src/tests/testEnv.js src/tests/studio.integration.test.js && node --import ./src/tests/testEnv.js src/tests/panels.integration.test.js && node --import ./src/tests/testEnv.js src/tests/google.integration.test.js",
+    "test:regression": "npm run test:unit && npm run test:legacy && npm run test:integration",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"src/**/*.js\" eslint.config.js",
+    "format:check": "prettier --check \"src/**/*.js\" eslint.config.js"
+  },
+  "dependencies": {
+    "@agendajs/mongo-backend": "^4.0.6",
+    "@google/generative-ai": "^0.24.1",
+    "agenda": "^6.2.9",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.5",
+    "google-auth-library": "^11.4.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.5",
+    "nodemailer": "^10.6.1",
+    "pdfkit": "^0.21.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "swagger-ui-express": "^5.0.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "minimatch": "^11.0.9",
+    "nodemon": "^3.1.14",
+    "pino-pretty": "^13.2.0",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.9"
+    }
+  }
+}

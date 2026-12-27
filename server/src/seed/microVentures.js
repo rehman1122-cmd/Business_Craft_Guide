@@ -1,0 +1,36 @@
+// Illustrative home-based planning assumptions. A single operator's draw is included in payroll.
+export const microVentures = [
+  ['tutoring', 'Online tutoring', 'student subscriptions', 30, 4500, 0.08, 'Laptop and headset', 85000],
+  ['bakery', 'Home bakery', 'cakes', 90, 2200, 0.46, 'Oven, mixer and pans', 96000],
+  ['freelance', 'Freelance design', 'projects', 10, 18000, 0.12, 'Design workstation', 125000],
+  ['tailoring', 'Home tailoring', 'orders', 65, 1800, 0.2, 'Sewing machine and tools', 62000],
+  ['resale', 'Online resale', 'orders', 180, 2200, 0.65, 'Phone and packing station', 50000],
+].map(([slug, title, unitLabel, monthlyCapacity, pricePerUnit, cogsRatio, name, unitCost]) => ({
+  slug,
+  title,
+  unitLabel,
+  monthlyCapacity,
+  pricePerUnit,
+  cogsRatio,
+  summary: `${title} from home. Illustrative costs include an operator allowance and assume no additional rent. Replace estimates with local quotes.`,
+  capacityMode: 'perEmployee',
+  utilityBase: 8000,
+  rentBase: 0,
+  inventoryDays: slug === 'resale' ? 21 : 5,
+  minRoi: 0.18,
+  employeesBase: 1,
+  avgSalary: 30000,
+  lineItems: [
+    { key: 'kit', name, category: 'equipment', unitCost, baseQty: 1, minQty: 1, unit: 'set', scalable: true },
+    {
+      key: 'launch',
+      name: 'Samples and initial promotion',
+      category: 'preoperating',
+      unitCost: 10000,
+      baseQty: 1,
+      minQty: 1,
+      unit: 'campaign',
+      scalable: false,
+    },
+  ],
+}))

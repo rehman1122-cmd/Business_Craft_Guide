@@ -1,0 +1,724 @@
+openapi: 3.0.3
+info:
+  title: Business Craft Guide API
+  description: |
+    REST API powering the Business Craft Guide platform — a business advisory and
+    startup mentorship platform for Pakistani SMEs.
+
+    **Base URL (local dev):** `http://localhost:5001`
+
+    **Authentication:** Most endpoints require a Bearer access token obtained from
+    `POST /api/auth/login` or successful email verification. Pass it in the
+    `Authorization: Bearer <token>` header.
+
+    > NOTE: Booking and payment endpoints remain disabled until production JazzCash
+    > and Zoom credentials are configured by the platform administrator.
+  version: "1.0.0"
+  contact:
+    name: Business Craft Guide Support
+    url: https://businesscraftguide.com/contact
+
+servers:
+  - url: http://localhost:5001
+    description: Local development server
+
+tags:
+  - name: Health
+    description: Service and readiness checks
+  - name: Auth
+    description: Registration, login, OTP, password reset, refresh tokens
+  - name: Roadmap
+    description: Business intake, roadmap generation, sprint tasks, PDF export
+  - name: Advisor
+    description: Gemini AI advisor chat
+  - name: Mentors
+    description: Mentor directory, session booking, reviews
+  - name: Compliance
+    description: Statutory deadline radar, compliance scans, grant directory
+  - name: CapEx
+    description: Capital expenditure modelling and feasibility analysis
+  - name: Outreach
+    description: Regional SME outreach activity logging
+  - name: Dashboard
+    description: Platform metrics and integration status
+  - name: Users
+    description: Account management, role updates, audit logs
+  - name: Support
+    description: Contact form submission
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Validation failed
+
+    HealthResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        service:
+          type: string
+        database:
+          type: string
+          enum: [connected, disconnected]
+        timestamp:
+          type: string
+          format: date-time
+
+    ReadyResponse:
+      type: object
+      properties:
+        ready:
+          type: boolean
+        checks:
+          type: object
+          properties:
+            database:
+              type: string
+              enum: [ok, fail]
+            jwtSecret:
+              type: string
+              enum: [ok, fail]
+
+    AuthTokens:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Short-lived JWT access token (default 15m)
+        refreshToken:
+          type: string
+          description: Long-lived refresh token (default 7d)
+        user:
+          $ref: '#/components/schemas/UserSummary'
+
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [admin, consultant, sme_owner, founder, mentor, member]
+        isEmailVerified:
+          type: boolean
+
+    ComplianceDeadline:
+      type: object
+      properties:
+        _id:
+          type: string
+        title:
+          type: string
+        agency:
+          type: string
+        dueDate:
+          type: string
+        daysLeft:
+          type: integer
+        severity:
+          type: string
+          enum: [low, medium, high]
+        sourceUrl:
+          type: string
+          format: uri
+        reviewedAt:
+          type: string
+          format: date-time
+
+    MentorProfile:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+        title:
+          type: string
+        domain:
+          type: string
+        hourlyRate:
+          type: number
+        avgRating:
+          type: number
+        isVerified:
+          type: boolean
+        availability:
+          type: array
+          items:
+            type: object
+            properties:
+              weekday:
+                type: string
+              startTime:
+                type: string
+              endTime:
+                type: string
+              timezone:
+                type: string
+
+paths:
+  /api/health:
+    get:
+      tags: [Health]
+      summary: Liveness check
+      description: Returns 200 when the API process and database are reachable.
+      responses:
+        "200":
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        "503":
+          description: Database unavailable
+
+  /api/ready:
+    get:
+      tags: [Health]
+      summary: Readiness probe
+      description: |
+        Checks all required subsystems before accepting traffic.
+        Returns 200 only when database is connected and JWT_SECRET passes the
+        strength check. Returns 503 with a failure map if any check fails.
+        Suitable for Kubernetes readinessProbe and Docker HEALTHCHECK.
+      responses:
+        "200":
+          description: All checks passed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadyResponse'
+        "503":
+          description: One or more readiness checks failed
+
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, regionId, termsAccepted]
+              properties:
+                accountType:
+                  type: string
+                  enum: [member, founder, mentor]
+                  default: founder
+                  description: Mentor applicants begin as members until approved.
+                termsAccepted:
+                  type: boolean
+                  enum: [true]
+                name:
+                  type: string
+                  minLength: 2
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                regionId:
+                  type: string
+                  description: MongoDB ObjectId of the user's region
+                organization:
+                  type: string
+                phone:
+                  type: string
+      responses:
+        "201":
+          description: Local account activated with immediate sign-in
+        "202":
+          description: Account pending verification. Check the delivery message before entering a code.
+        "503":
+          description: Email delivery is unavailable
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "409":
+          description: Email already registered
+
+  /api/auth/google/config:
+    get:
+      tags: [Auth]
+      summary: Obtain a public web client ID and a short-lived Google sign-in nonce
+      responses:
+        "200":
+          description: Public client ID and nonce, or a null client ID if disabled
+  /api/auth/google:
+    post:
+      tags: [Auth]
+      summary: Verify a Google ID token and create or resume an account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [credential, nonce]
+              properties:
+                credential: {type: string, writeOnly: true}
+                nonce: {type: string}
+                password: {type: string, writeOnly: true, description: Existing account confirmation only}
+                registration:
+                  type: object
+                  required: [regionId, termsAccepted]
+                  properties:
+                    regionId: {type: string}
+                    termsAccepted: {type: boolean, enum: [true]}
+                    accountType: {type: string, enum: [founder, member, mentor]}
+                    organization: {type: string}
+                    phone: {type: string}
+      responses:
+        "200": {description: Authenticated session}
+        "201": {description: New account with session}
+        "202": {description: Password confirmation or admin verification code required}
+        "400": {description: Invalid request}
+        "401": {description: Invalid or expired sign-in}
+        "403": {description: Account verification required}
+        "404": {description: Registration required}
+        "409": {description: Account exists}
+        "429": {description: Too many attempts}
+        "503": {description: Google sign-in unavailable}
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokens'
+        "202":
+          description: Admin code sent. No tokens issued until confirmation.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requiresAdminCode: {type: boolean}
+                  challengeId: {type: string, format: uuid}
+        "429":
+          description: Wait before requesting another code
+        "503":
+          description: Delivery unavailable
+        "401":
+          description: Invalid credentials
+
+        "403":
+          description: Email verification required before sign-in
+
+  /api/auth/admin/confirm:
+    post:
+      tags: [Auth]
+      summary: Finish admin sign-in with the five-minute code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [challengeId, code]
+              properties:
+                challengeId: {type: string, format: uuid}
+                code: {type: string, pattern: '^[0-9]{6}$'}
+      responses:
+        "200":
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokens'
+        "400":
+          description: Incorrect, used or expired code
+        "429":
+          description: Attempt limit reached
+
+  /api/auth/verify-email:
+    post:
+      tags: [Auth]
+      summary: Verify a registration code once
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code]
+              properties:
+                email: {type: string, format: email}
+                code: {type: string, pattern: '^[0-9]{6}$'}
+      responses:
+        "200":
+          description: A new verification returns a session. Already confirmed addresses receive a status only.
+        "400":
+          description: Invalid or expired code
+        "429":
+          description: Too many attempts
+
+  /api/auth/resend-code:
+    post:
+      tags: [Auth]
+      summary: Request a replacement verification code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: {type: string, format: email}
+      responses:
+        "200":
+          description: Request processed
+        "429":
+          description: Wait before requesting another code
+        "503":
+          description: Email delivery is unavailable
+
+  /api/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Obtain new access token using a refresh token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken:
+                  type: string
+      responses:
+        "200":
+          description: New access token issued
+        "401":
+          description: Refresh token invalid or revoked
+
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Revoke the current refresh token
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Logged out successfully
+
+  /api/auth/logout-all:
+    post:
+      tags: [Auth]
+      summary: Revoke all refresh tokens for the authenticated account
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: All sessions revoked
+
+  /api/users/me/sessions:
+    get:
+      tags: [Auth]
+      summary: List signed-in browsers for this account
+      security: [{BearerAuth: []}]
+      responses:
+        "200": {description: Current browser and active sessions}
+        "401": {description: Sign-in required}
+
+  /api/users/me/sessions/{sid}:
+    delete:
+      tags: [Auth]
+      summary: End another browser session belonging to this account
+      security: [{BearerAuth: []}]
+      parameters:
+        - {name: sid, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        "200": {description: Session ended}
+        "400": {description: Use logout for the current browser}
+        "404": {description: Session unavailable}
+
+  /api/roadmap/intake:
+    post:
+      tags: [Roadmap]
+      summary: Submit business intake and generate roadmap
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [businessName, industry, stage]
+              properties:
+                businessName:
+                  type: string
+                industry:
+                  type: string
+                stage:
+                  type: string
+                teamSize:
+                  type: integer
+                entityType:
+                  type: string
+      responses:
+        "200":
+          description: Roadmap generated
+        "400":
+          description: Validation error
+
+  /api/roadmap/business-plan/export:
+    get:
+      tags: [Roadmap]
+      summary: Download server-generated PDF business plan
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: PDF file stream
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "401":
+          description: Unauthenticated
+
+  /api/advisor/chat:
+    post:
+      tags: [Advisor]
+      summary: Ask the business advisor in a chosen language
+      security:
+        - BearerAuth: []
+        - {}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message:
+                  type: string
+                  maxLength: 3000
+                language:
+                  type: string
+                  enum: [Auto, English, Urdu, Roman Urdu]
+                  default: Auto
+                history:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      role:
+                        type: string
+                      content:
+                        type: string
+      responses:
+        "200":
+          description: Advisor response
+        "400":
+          description: Validation error
+        "401":
+          description: Invalid or expired credentials
+        "429":
+          description: Daily allowance exhausted or short-term rate limit reached
+
+  /api/mentors:
+    get:
+      tags: [Mentors]
+      summary: List verified mentor profiles
+      parameters:
+        - in: query
+          name: domain
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Paginated list of mentor profiles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mentors:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/MentorProfile'
+
+  /api/mentors/{id}/slots:
+    get:
+      tags: [Mentors]
+      summary: Get available time slots for a mentor
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: days
+          schema:
+            type: integer
+            default: 14
+        - in: query
+          name: duration
+          schema:
+            type: integer
+            default: 45
+      responses:
+        "200":
+          description: Available UTC slots array
+
+  /api/compliance/deadlines:
+    get:
+      tags: [Compliance]
+      summary: List active, verified statutory compliance deadlines
+      description: |
+        Returns only deadlines that have an official HTTPS source URL, a valid
+        statutory due date, and have been reviewed within 180 days.
+      responses:
+        "200":
+          description: List of compliance deadlines
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deadlines:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ComplianceDeadline'
+
+  /api/compliance/deadlines/admin:
+    get:
+      tags: [Compliance]
+      summary: List all deadlines (admin view, including inactive/unverified)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: All compliance deadline records
+        "403":
+          description: Admin access required
+
+  /api/capex/preview:
+    post:
+      tags: [CapEx]
+      summary: Preview a CapEx model calculation
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: CapEx calculation result
+
+  /api/dashboard/integrations/status:
+    get:
+      tags: [Dashboard]
+      summary: Check integration readiness (admin)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Integration status map
+
+  /api/users/admin/audit-logs:
+    get:
+      tags: [Users]
+      summary: Retrieve audit log entries (admin)
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 50
+        - in: query
+          name: action
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Paginated audit log entries
+        "403":
+          description: Admin access required
+
+  /api/support/contact:
+    post:
+      tags: [Support]
+      summary: Submit a support contact request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, message]
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                subject:
+                  type: string
+                message:
+                  type: string
+      responses:
+        "200":
+          description: Contact request received
+        "400":
+          description: Validation error

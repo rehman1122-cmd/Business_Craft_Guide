@@ -1,0 +1,21 @@
+{
+  "name": "business-craft-guide",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Business Craft Guide \u2014 SME support platform \u2014 feasibility lab, CapEx models, and regional outreach.",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c green,blue \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "seed": "npm run seed --prefix server",
+    "bootstrap:prod": "npm run bootstrap:prod --prefix server",
+    "test": "npm test --prefix server",
+    "package": "node scripts/package.js",
+    "start": "npm start --prefix server",
+    "lint": "npm run lint --prefix server && npm run lint --prefix client",
+    "format:check": "npm run format:check --prefix server && npm run format:check --prefix client",
+    "test:all": "npm test --prefix server && npm test --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

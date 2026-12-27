@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keep secondary copy readable against the paper and sand surfaces. */
+:where(html:not(.dark)) :is(.text-ink\/35, .text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55, .text-ink\/60, .text-ink\/65) {
+  color: rgb(20 34 28 / 72%);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(176, 141, 74, 0.16), transparent 50%),
+    radial-gradient(900px 400px at 100% 0%, rgba(31, 107, 74, 0.1), transparent 45%),
+    #f3efe6;
+  color: #14221c;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(176, 141, 74, 0.07), transparent 50%),
+    radial-gradient(900px 400px at 100% 0%, rgba(31, 107, 74, 0.07), transparent 45%),
+    #0d1710;
+  color: #d4e8db;
+}
+
+::selection {
+  background: #0c3b2e;
+  color: #f3efe6;
+}
+
+.dark ::selection {
+  background: #1f6b4a;
+  color: #f3efe6;
+}
+
+/* Smooth theme transition for all elements */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Professional Animation Suite */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes cardGlow {
+  0%, 100% {
+    border-color: rgba(12, 59, 46, 0.15);
+    box-shadow: 0 10px 30px -10px rgba(12, 59, 46, 0.08);
+  }
+  50% {
+    border-color: rgba(176, 141, 74, 0.35);
+    box-shadow: 0 16px 36px -8px rgba(176, 141, 74, 0.14);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.animate-card-glow {
+  animation: cardGlow 5s ease-in-out infinite;
+}
+
+/* Smooth reveal transitions */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide scrollbar cleanly across browsers including Firefox and Safari */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+
+.venture-print { display: none; }
+@media print {
+  body:has(> .venture-print) { background: white; color: #14221c; }
+  body:has(> .venture-print) > :not(.venture-print) { display: none !important; }
+  .venture-print { display: block; overflow-wrap: anywhere; font: 12pt/1.6 system-ui, sans-serif; white-space: pre-wrap; }
+  .venture-print h1 { font: 600 22pt/1.25 Georgia, serif; padding-bottom: 12pt; margin-bottom: 18pt; border-bottom: 2px solid #0c3b2e; }
+}

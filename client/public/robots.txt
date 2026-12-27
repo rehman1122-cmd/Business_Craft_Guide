@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /toolkits
+Allow: /about
+Allow: /faq
+Allow: /contact
+Allow: /terms
+Allow: /privacy
+Allow: /refund-policy
+Disallow: /app/
+Disallow: /api/
+
+Sitemap: https://businesscraftguide.com/sitemap.xml
