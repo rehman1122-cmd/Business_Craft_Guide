@@ -272,8 +272,12 @@ app.use('/api', async (req, res, next) => {
   try {
     if (!dbInitializationPromise) {
       dbInitializationPromise = connectDb()
-        .then(() => { dbInitialized = true })
-        .finally(() => { dbInitializationPromise = null })
+        .then(() => {
+          dbInitialized = true
+        })
+        .finally(() => {
+          dbInitializationPromise = null
+        })
     }
     await dbInitializationPromise
     return next()
