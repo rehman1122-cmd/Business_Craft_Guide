@@ -121,6 +121,9 @@ try {
 }
 
 const app = express()
+const isVercel = process.env.VERCEL === '1'
+let dbInitializationPromise = null
+let dbInitialized = false
 app.set('query parser', 'simple')
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'private, no-store')
@@ -261,6 +264,25 @@ const authLimiter = rateLimit({
 
 app.use('/api', globalApiLimiter)
 
+// Wait for MongoDB before routing requests in Vercel's exported Express app.
+app.use('/api', async (req, res, next) => {
+  if (!isVercel || req.method === 'OPTIONS') return next()
+  if (dbInitialized && mongoose.connection.readyState === 1) return next()
+
+  try {
+    if (!dbInitializationPromise) {
+      dbInitializationPromise = connectDb()
+        .then(() => { dbInitialized = true })
+        .finally(() => { dbInitializationPromise = null })
+    }
+    await dbInitializationPromise
+    return next()
+  } catch (error) {
+    logger.error({ err: error }, 'Database connection failed')
+    return res.status(503).json({ message: 'Database is temporarily unavailable.' })
+  }
+})
+
 // Comprehensive Health Check (includes DB status)
 app.get('/api/health', (req, res) => {
   const isDbConnected = mongoose.connection.readyState === 1
@@ -352,7 +374,11 @@ app.use((error, req, res, next) => {
 
 const port = Number(process.env.PORT || 5001)
 
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && isVercel) {
+  initSentry().catch((error) => logger.error({ err: error }, 'Sentry initialization failed'))
+}
+
+if (process.env.NODE_ENV !== 'test' && !isVercel) {
   // Initialize Sentry before connecting (async, non-blocking)
   initSentry().then(async () => {
     try {
