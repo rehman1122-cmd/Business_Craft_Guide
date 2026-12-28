@@ -8,6 +8,8 @@ import { Sector } from '../models/Sector.js'
 import { Template } from '../models/Template.js'
 import mongoose from 'mongoose'
 import { Booking } from '../models/Booking.js'
+import { Region } from '../models/Region.js'
+import { regions } from '../seed/data.js'
 
 async function migrateBookingSlotIndex() {
   let indexes = []
@@ -48,8 +50,17 @@ export async function connectDb() {
   // Quota upserts and workspace ownership depend on unique indexes. On a new
   // database Mongoose may still be building them after connect() resolves.
   await Promise.all(
-    [AdvisorUsage, Studio, Survey, User, UserTask, BusinessProfile, Sector, Template].map((model) => model.init())
+    [AdvisorUsage, Studio, Survey, User, UserTask, BusinessProfile, Sector, Template, Region].map((model) => model.init())
   )
+  // A fresh production database has no region choices, which blocks registration.
+  // Insert only missing reference records; never alter existing region data.
+  if ((await Region.countDocuments()) === 0) {
+    await Region.bulkWrite(
+      regions.map((region) => ({
+        updateOne: { filter: { code: region.code }, update: { $setOnInsert: region }, upsert: true },
+      }))
+    )
+  }
   // Upgrade existing installations without reseeding or changing local price overrides.
   for (const template of microVentures) {
     const { slug, title, summary } = template
