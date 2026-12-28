@@ -10,12 +10,20 @@ function loadIdentity() {
       const script = document.createElement('script')
       script.src = 'https://accounts.google.com/gsi/client'
       script.async = true
-      script.onload = () => resolve(window.google?.accounts?.id)
-      script.onerror = () => {
+      const fail = () => {
+        clearTimeout(timeout)
         loading = null
         script.remove()
         reject(new Error('Google sign-in unavailable'))
       }
+      const timeout = setTimeout(fail, 10000)
+      script.onload = () => {
+        clearTimeout(timeout)
+        const identity = window.google?.accounts?.id
+        if (!identity) return fail()
+        resolve(identity)
+      }
+      script.onerror = fail
       document.head.appendChild(script)
     })
   return loading
@@ -67,6 +75,7 @@ export function GoogleSignIn({ registration, onSession, busy, setBusy }) {
     let active = true
     const node = target.current
     let observer
+    setUnavailable(false)
     api('/auth/google/config')
       .then(async ({ clientId, nonce }) => {
         if (!active) return
@@ -123,7 +132,21 @@ export function GoogleSignIn({ registration, onSession, busy, setBusy }) {
         inert={blocked ? '' : undefined}
         className={`mx-auto w-full max-w-[360px] ${blocked ? 'pointer-events-none opacity-50' : ''}`}
       />
-      {unavailable && <p role="status">Google sign-in is unavailable. Please use email.</p>}
+      {unavailable && (
+        <div role="status">
+          <p>Google sign-in could not load. You can try again or use email.</p>
+          <button
+            type="button"
+            className="font-semibold underline"
+            onClick={() => {
+              setUnavailable(false)
+              setRetry((current) => current + 1)
+            }}
+          >
+            Try Google again
+          </button>
+        </div>
+      )}
       {link && (
         <div className="space-y-2 text-left">
           <p>
