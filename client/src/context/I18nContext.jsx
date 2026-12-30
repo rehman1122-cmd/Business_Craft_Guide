@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { translateUi } from '../lib/urduLanding'
 
 const STORAGE_KEY = 'bcg_lang'
 
@@ -79,7 +80,7 @@ const DICTIONARY = {
     dismissTour: 'فہرست چھپائیں',
     signOut: 'سائن آؤٹ',
     langSwitchLabel: 'EN',
-    langSwitchTitle: 'Switch to English (LTR)',
+    langSwitchTitle: 'انگریزی میں تبدیل کریں',
     calculatorsOfflineBadge: 'آف لائن دستیاب کیلکولیٹرز',
     calculatorsHeading: 'مالیاتی ٹول کٹس اور معاہدے',
   },
@@ -91,6 +92,7 @@ const I18nContext = createContext({
   setLang: () => {},
   toggleLang: () => {},
   t: (key) => DICTIONARY.en[key] || key,
+  tr: (text) => text,
 })
 
 export function I18nProvider({ children }) {
@@ -123,7 +125,11 @@ export function I18nProvider({ children }) {
     return DICTIONARY[lang]?.[key] ?? DICTIONARY.en[key] ?? key
   }
 
-  return <I18nContext.Provider value={{ lang, dir, setLang, toggleLang, t }}>{children}</I18nContext.Provider>
+  return (
+    <I18nContext.Provider value={{ lang, dir, setLang, toggleLang, t, tr: (text) => translateUi(lang, text) }}>
+      {children}
+    </I18nContext.Provider>
+  )
 }
 
 export function useI18n() {

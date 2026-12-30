@@ -1,3 +1,4 @@
+import { useI18n } from '../context/I18nContext'
 import { api } from '../api'
 import { useEffect, useRef, useState } from 'react'
 import { Bot, Check, ChevronRight, Copy, Maximize2, MessageSquare, Minimize2, Minus, Send, X, Zap } from 'lucide-react'
@@ -39,6 +40,7 @@ const POWER_TOOLS = [
 ]
 
 export function ChatWidget() {
+  const { tr } = useI18n()
   const { token } = useAuth()
   const { language, setLanguage } = useAdvisorLanguage()
   const [open, setOpen] = useState(false)
@@ -121,7 +123,7 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3">
       {/* Chat panel */}
       {open && (
         <div
@@ -141,10 +143,10 @@ export function ChatWidget() {
               </div>
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide">
-                  <span>AI Business Advisor</span>
+                  <span>{tr('AI Business Advisor')}</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 </div>
-                <div className="text-[10px] text-sand/60">Business planning and costs</div>
+                <div className="text-[10px] text-sand/60">{tr('Business planning and costs')}</div>
               </div>
             </div>
 
@@ -152,21 +154,21 @@ export function ChatWidget() {
               <button
                 onClick={() => setExpanded((p) => !p)}
                 className="hidden rounded-full p-1.5 text-sand/70 transition hover:bg-white/10 hover:text-sand sm:block"
-                aria-label={expanded ? 'Compress' : 'Expand'}
+                aria-label={tr(expanded ? 'Compress' : 'Expand')}
               >
                 {expanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
               </button>
               <button
                 onClick={() => setMinimised((p) => !p)}
                 className="rounded-full p-1.5 text-sand/70 transition hover:bg-white/10 hover:text-sand"
-                aria-label="Minimise"
+                aria-label={tr('Minimise')}
               >
                 <Minus size={14} />
               </button>
               <button
                 onClick={() => setOpen(false)}
                 className="rounded-full p-1.5 text-sand/70 transition hover:bg-white/10 hover:text-sand"
-                aria-label="Close"
+                aria-label={tr('Close')}
               >
                 <X size={14} />
               </button>
@@ -177,8 +179,8 @@ export function ChatWidget() {
             <>
               {/* Quick Power Tools Toolbar */}
               <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-line/60 bg-sand/60 px-3 py-2 scrollbar-none dark:border-white/10 dark:bg-white/5">
-                <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-pine dark:text-moss flex items-center gap-1">
-                  <Zap size={11} /> Power:
+                <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-pine dark:text-green-200 flex items-center gap-1">
+                  <Zap size={11} /> {tr('Power:')}
                 </span>
                 {POWER_TOOLS.map((tool) => (
                   <button
@@ -187,7 +189,7 @@ export function ChatWidget() {
                     disabled={loading}
                     className="shrink-0 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] font-medium text-ink/75 transition hover:border-pine hover:text-pine disabled:opacity-50 dark:border-white/10 dark:bg-white/8 dark:text-sand/80 dark:hover:border-moss dark:hover:text-sand"
                   >
-                    {tool.label}
+                    {tr(tool.label)}
                   </button>
                 ))}
               </div>
@@ -204,7 +206,7 @@ export function ChatWidget() {
                             : 'bg-brass/20 text-brass-ink dark:bg-brass/30 dark:text-yellow-200'
                         }`}
                       >
-                        {msg.role === 'user' ? 'You' : <Bot size={13} />}
+                        {msg.role === 'user' ? tr('You') : <Bot size={13} />}
                       </div>
 
                       <div className="group relative max-w-[85%]">
@@ -231,8 +233,8 @@ export function ChatWidget() {
                         {msg.role === 'assistant' && (
                           <button
                             onClick={() => copyMessage(msg.content, i)}
-                            className="absolute -bottom-2 right-2 rounded-full border border-line bg-paper p-1 text-ink/50 opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:text-pine dark:border-white/15 dark:bg-[#1a2e22] dark:text-sand/50 dark:hover:text-sand"
-                            title="Copy response"
+                            className="absolute -bottom-2 end-2 rounded-full border border-line bg-paper p-1 text-ink/50 opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:text-pine dark:border-white/15 dark:bg-[#1a2e22] dark:text-sand/50 dark:hover:text-sand"
+                            title={tr('Copy response')}
                           >
                             {copiedIndex === i ? <Check size={11} className="text-green-500" /> : <Copy size={11} />}
                           </button>
@@ -248,9 +250,9 @@ export function ChatWidget() {
                             key={s}
                             onClick={() => sendMessage(s)}
                             disabled={loading}
-                            className="flex items-center gap-1 rounded-full border border-pine/25 bg-pine/5 px-2.5 py-1 text-[10px] font-medium text-pine transition hover:bg-pine hover:text-sand disabled:opacity-50 dark:border-moss/30 dark:bg-moss/10 dark:text-moss dark:hover:bg-moss dark:hover:text-white"
+                            className="flex items-center gap-1 rounded-full border border-pine/25 bg-pine/5 px-2.5 py-1 text-[10px] font-medium text-pine transition hover:bg-pine hover:text-sand disabled:opacity-50 dark:border-moss/30 dark:bg-moss/10 dark:text-green-200 dark:hover:bg-moss dark:hover:text-white"
                           >
-                            <ChevronRight size={10} />
+                            <ChevronRight size={10} className="rtl:rotate-180" />
                             {s}
                           </button>
                         ))}
@@ -291,7 +293,7 @@ export function ChatWidget() {
                 <LanguagePicker
                   language={language}
                   setLanguage={setLanguage}
-                  label="Chat language"
+                  label={tr('Chat language')}
                   disabled={loading}
                 />
                 <div className="flex gap-2">
@@ -310,13 +312,13 @@ export function ChatWidget() {
                     onClick={() => sendMessage()}
                     disabled={loading || !input.trim()}
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine text-sand shadow-sm transition hover:bg-moss disabled:opacity-50 dark:bg-moss dark:hover:bg-pine"
-                    aria-label="Send"
+                    aria-label={tr('Send')}
                   >
                     <Send size={14} />
                   </button>
                 </div>
                 <div className="mt-2 text-center text-[10px] text-ink/40 dark:text-sand/40">
-                  Check estimates before making a decision.
+                  {tr('Check estimates before making a decision.')}
                 </div>
               </div>
             </>
@@ -331,13 +333,13 @@ export function ChatWidget() {
           setMinimised(false)
         }}
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-pine text-sand shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-moss active:scale-95 dark:bg-moss dark:hover:bg-pine"
-        aria-label="Open AI Business Advisor"
+        aria-label={tr('Open AI Business Advisor')}
       >
         {open ? <X size={22} /> : <MessageSquare size={22} />}
 
         {/* Subtle Online Pulse Ring */}
         {!open && (
-          <span className="absolute -top-1 -right-1 flex h-4 w-4">
+          <span className="absolute -top-1 -end-1 flex h-4 w-4">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-4 w-4 rounded-full bg-emerald-500 text-[9px] font-bold text-white items-center justify-center">
               AI

@@ -1,10 +1,12 @@
+import { useI18n } from '../context/I18nContext'
 import { languages } from '../lib/advisorLanguage'
 
 export function LanguagePicker({ language, setLanguage, disabled, label = 'Response language' }) {
+  const { tr } = useI18n()
   return (
     <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-ink dark:text-sand">
       <label className="inline-flex items-center gap-2">
-        {label}
+        {tr(label)}
         <select
           dir="ltr"
           className="rounded-lg border border-line bg-paper p-1.5 text-ink dark:bg-[#192f25] dark:text-sand"
@@ -14,7 +16,7 @@ export function LanguagePicker({ language, setLanguage, disabled, label = 'Respo
         >
           {languages.map((option) => (
             <option key={option} value={option}>
-              {option}
+              {tr(option)}
             </option>
           ))}
         </select>
@@ -25,8 +27,8 @@ export function LanguagePicker({ language, setLanguage, disabled, label = 'Respo
           : language === 'Roman Urdu'
             ? 'Agla jawab Roman Urdu mein hoga.'
             : language === 'English'
-              ? 'Next reply in English.'
-              : 'Matches your question.'}
+              ? tr('Next reply in English.')
+              : tr('Matches your question.')}
       </span>
     </div>
   )

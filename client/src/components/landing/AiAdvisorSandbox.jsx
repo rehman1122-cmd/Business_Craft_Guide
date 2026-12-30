@@ -1,3 +1,4 @@
+import { useI18n } from '../../context/I18nContext'
 import { api } from '../../api'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -31,6 +32,7 @@ const PRESET_DEMOS = [
 ]
 
 export function AiAdvisorSandbox() {
+  const { tr } = useI18n()
   const { language, setLanguage } = useAdvisorLanguage()
   const [query, setQuery] = useState(PRESET_DEMOS[0].prompt)
   const [loading, setLoading] = useState(false)
@@ -38,7 +40,7 @@ export function AiAdvisorSandbox() {
   const [activePrompt, setActivePrompt] = useState('Business Stress Test')
 
   async function triggerSandbox(promptText) {
-    const text = promptText || query
+    const text = tr(promptText || query)
     if (!text.trim() || loading) return
     setLoading(true)
 
@@ -88,10 +90,10 @@ export function AiAdvisorSandbox() {
           </div>
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pine dark:text-green-200">
-              <span>AI Business Advisor</span>
+              <span>{tr('AI Business Advisor')}</span>
             </div>
             <div className="text-[11px] text-ink/50 dark:text-sand/70">
-              Practical planning support · Verify current legal and funding details with official sources
+              {tr('Practical planning support · Verify current legal and funding details with official sources')}
             </div>
           </div>
         </div>
@@ -106,14 +108,14 @@ export function AiAdvisorSandbox() {
             to="/register"
             className="rounded-full bg-pine px-4 py-1.5 text-xs font-semibold text-sand shadow-sm transition hover:bg-moss dark:bg-moss dark:hover:bg-pine"
           >
-            Save Model
+            {tr('Save Model')}
           </Link>
         </div>
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto border-b border-line/60 bg-paper px-6 py-3 scrollbar-none dark:border-white/10 dark:bg-white/[0.02]">
         <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-ink/50 dark:text-sand/70">
-          Try Live:
+          {tr('Try Live:')}
         </span>
         {PRESET_DEMOS.map((demo) => (
           <button
@@ -130,7 +132,7 @@ export function AiAdvisorSandbox() {
                 : 'border-line bg-white text-ink/75 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand dark:hover:border-green-300/60 dark:hover:bg-white/15'
             }`}
           >
-            {demo.label}
+            {tr(demo.label)}
           </button>
         ))}
       </div>
@@ -141,9 +143,11 @@ export function AiAdvisorSandbox() {
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pine/10 text-pine dark:bg-moss/20 dark:text-green-200">
               <Bot size={24} className="animate-spin" />
             </div>
-            <div className="mt-4 font-serif text-lg font-medium text-pine dark:text-sand">Preparing an answer…</div>
+            <div className="mt-4 font-serif text-lg font-medium text-pine dark:text-sand">
+              {tr('Preparing an answer…')}
+            </div>
             <p className="mt-1 text-xs text-ink/50 dark:text-sand/70">
-              The advisor will state when it needs more information or cannot verify a current fact.
+              {tr('The advisor will state when it needs more information or cannot verify a current fact.')}
             </p>
           </div>
         ) : result ? (
@@ -155,7 +159,9 @@ export function AiAdvisorSandbox() {
 
             {result.suggestions && (
               <div className="mt-6 flex flex-wrap gap-2 border-t border-line/60 pt-4 dark:border-white/10">
-                <span className="text-[11px] font-semibold text-ink/50 dark:text-sand/70">Follow-up inquiries:</span>
+                <span className="text-[11px] font-semibold text-ink/50 dark:text-sand/70">
+                  {tr('Follow-up inquiries:')}
+                </span>
                 {result.suggestions.map((s) => (
                   <button
                     key={s}
@@ -164,7 +170,7 @@ export function AiAdvisorSandbox() {
                     onClick={() => triggerSandbox(s)}
                     className="flex items-center gap-1 rounded-full border border-pine/30 bg-pine/5 px-3 py-1 text-[11px] font-medium text-pine transition hover:bg-pine hover:text-sand dark:border-moss/40 dark:bg-moss/10 dark:text-green-200 dark:hover:bg-moss dark:hover:text-white"
                   >
-                    <ChevronRight size={11} /> {s}
+                    <ChevronRight size={11} className="rtl:rotate-180" /> {s}
                   </button>
                 ))}
               </div>
@@ -176,7 +182,7 @@ export function AiAdvisorSandbox() {
               <Bot size={24} />
             </div>
             <p className="mt-4 max-w-sm text-xs text-ink/60 dark:text-sand/75">
-              Pick a scenario above or type your own question, then press Analyze to see the advisor&apos;s answer.
+              {tr("Pick a scenario above or type your own question, then press Analyze to see the advisor's answer.")}
             </p>
           </div>
         )}
@@ -187,8 +193,8 @@ export function AiAdvisorSandbox() {
         <div className="flex flex-col gap-2 min-[380px]:flex-row">
           <input
             dir="auto"
-            aria-label="Ask the AI Business Advisor"
-            value={query}
+            aria-label={tr('Ask the AI Business Advisor')}
+            value={tr(query)}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
@@ -196,7 +202,9 @@ export function AiAdvisorSandbox() {
                 triggerSandbox()
               }
             }}
-            placeholder="Type your business idea, industry or capital (e.g. Solar installation firm with 40 lakh PKR)..."
+            placeholder={tr(
+              'Type your business idea, industry or capital (e.g. Solar installation firm with 40 lakh PKR)...'
+            )}
             className="min-w-0 flex-1 rounded-2xl border border-line bg-white px-4 py-3 text-xs text-ink outline-none transition focus:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand dark:placeholder-sand/65 dark:focus:border-green-300/60"
           />
           <button
@@ -205,7 +213,7 @@ export function AiAdvisorSandbox() {
             disabled={loading || !query.trim()}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-pine px-5 py-3 text-xs font-semibold text-sand shadow-sm transition hover:bg-moss disabled:opacity-50 dark:bg-moss dark:hover:bg-pine"
           >
-            <span>Analyze</span>
+            <span>{tr('Analyze')}</span>
             <Send size={13} />
           </button>
         </div>

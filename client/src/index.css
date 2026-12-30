@@ -116,3 +116,20 @@ body {
   .venture-print { display: block; overflow-wrap: anywhere; font: 12pt/1.6 system-ui, sans-serif; white-space: pre-wrap; }
   .venture-print h1 { font: 600 22pt/1.25 Georgia, serif; padding-bottom: 12pt; margin-bottom: 18pt; border-bottom: 2px solid #0c3b2e; }
 }
+
+
+/* Keep Urdu glyphs legible, with logical text alignment and normal Arabic-script spacing. */
+html[lang='ur'] body,
+html[lang='ur'] .font-sans,
+html[lang='ur'] .font-serif {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', 'Geeza Pro', 'Arial', sans-serif;
+}
+html[lang='ur'] [class*='tracking-'] {
+  letter-spacing: normal;
+}
+html[lang='ur'] h1,
+html[lang='ur'] h2,
+html[lang='ur'] h3,
+html[lang='ur'] h4 {
+  line-height: 1.55;
+}
