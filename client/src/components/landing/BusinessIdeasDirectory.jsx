@@ -1,3 +1,5 @@
+import { useI18n } from '../../context/I18nContext'
+import { localizedIdea, ideaMatchesSearch } from '../../lib/urduLanding'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -878,6 +880,7 @@ const LEVEL_FILTERS = [
 ]
 
 export function BusinessIdeasDirectory() {
+  const { lang, tr } = useI18n()
   const [activeTab, setActiveTab] = useState('all')
   const [activeCapital, setActiveCapital] = useState('all')
   const [activeLevel, setActiveLevel] = useState('all')
@@ -888,11 +891,7 @@ export function BusinessIdeasDirectory() {
     const matchesSector = activeTab === 'all' || idea.sector === activeTab
     const matchesCapital = activeCapital === 'all' || idea.capitalTier === activeCapital
     const matchesLevel = activeLevel === 'all' || getIdeaBusinessLevelKey(idea) === activeLevel
-    const matchesSearch =
-      !searchQuery.trim() ||
-      `${idea.title} ${idea.summary} ${idea.sectorName} ${idea.tags.join(' ')}`
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase())
+    const matchesSearch = ideaMatchesSearch(idea, searchQuery)
     return matchesSector && matchesCapital && matchesLevel && matchesSearch
   })
 
@@ -906,31 +905,35 @@ export function BusinessIdeasDirectory() {
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-pine dark:text-moss">
-            <Compass size={14} /> Curated Industry Blueprints
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-pine dark:text-green-200">
+            <Compass size={14} /> {tr('Curated Industry Blueprints')}
           </span>
           <h2 className="mt-3 font-serif text-3xl text-pine dark:text-green-100 sm:text-5xl">
-            High-Viability Business Ideas Directory
+            {tr('High-Viability Business Ideas Directory')}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink/75 dark:text-sand/70 sm:text-base">
-            Explore {allBusinessIdeas.length} illustrative business blueprints across 8 sectors. Each includes estimated
-            CapEx, gross margin, and payback assumptions to review in the AI Advisor.
+            {lang === 'ur'
+              ? `مجموعی طور پر ${allBusinessIdeas.length} منصوبے، `
+              : `Explore ${allBusinessIdeas.length} `}
+            {tr(
+              'illustrative business blueprints across 8 sectors. Each includes estimated CapEx, gross margin, and payback assumptions to review in the AI Advisor.'
+            )}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
           <div className="rounded-2xl border border-line bg-paper px-4 py-2 text-center shadow-sm dark:border-white/10 dark:bg-white/5">
-            <div className="font-mono text-xl font-bold text-pine dark:text-moss">{allBusinessIdeas.length}</div>
-            <div className="text-[10px] uppercase tracking-wider text-ink/60 dark:text-sand/60">Blueprints</div>
+            <div className="font-mono text-xl font-bold text-pine dark:text-green-200">{allBusinessIdeas.length}</div>
+            <div className="text-[10px] uppercase tracking-wider text-ink/60 dark:text-sand/60">{tr('Blueprints')}</div>
           </div>
           <div className="rounded-2xl border border-line bg-paper px-4 py-2 text-center shadow-sm dark:border-white/10 dark:bg-white/5">
-            <div className="font-mono text-xl font-bold text-pine dark:text-moss">8</div>
-            <div className="text-[10px] uppercase tracking-wider text-ink/60 dark:text-sand/60">Sectors</div>
+            <div className="font-mono text-xl font-bold text-pine dark:text-green-200">8</div>
+            <div className="text-[10px] uppercase tracking-wider text-ink/60 dark:text-sand/60">{tr('Sectors')}</div>
           </div>
           <div className="rounded-2xl border border-line bg-paper px-4 py-2 text-center shadow-sm dark:border-white/10 dark:bg-white/5">
-            <div className="font-mono text-xl font-bold text-pine dark:text-moss">Sample</div>
+            <div className="font-mono text-xl font-bold text-pine dark:text-green-200">{tr('Sample')}</div>
             <div className="text-[10px] uppercase tracking-wider text-ink/60 dark:text-sand/60">
-              Illustrative Ranges
+              {tr('Illustrative Ranges')}
             </div>
           </div>
         </div>
@@ -938,21 +941,23 @@ export function BusinessIdeasDirectory() {
 
       <div className="space-y-4 rounded-3xl border border-line bg-paper p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
         <div className="relative">
-          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/40 dark:text-sand/40" />
+          <Search size={16} className="absolute start-4 top-1/2 -translate-y-1/2 text-ink/40 dark:text-sand/40" />
           <input
-            aria-label="Search business ideas directory"
+            aria-label={tr('Search business ideas directory')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search all business ideas by name, keyword, or equipment (e.g. coffee, solar, whatsapp, clinic, honey)..."
-            className="w-full rounded-2xl border border-line bg-white py-3 pl-11 pr-4 text-xs text-ink outline-none transition focus:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand dark:placeholder-sand/40 dark:focus:border-moss"
+            placeholder={tr(
+              'Search all business ideas by name, keyword, or equipment (e.g. coffee, solar, whatsapp, clinic, honey)...'
+            )}
+            className="w-full rounded-2xl border border-line bg-white py-3 ps-11 pe-20 text-xs text-ink outline-none transition focus:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand dark:placeholder-sand/40 dark:focus:border-moss"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ink/40 hover:text-ink dark:text-sand/40 dark:hover:text-sand"
+              className="absolute end-4 top-1/2 -translate-y-1/2 text-xs text-ink/40 hover:text-ink dark:text-sand/40 dark:hover:text-sand"
             >
-              Clear
+              {tr('Clear')}
             </button>
           )}
         </div>
@@ -972,7 +977,7 @@ export function BusinessIdeasDirectory() {
                     : 'border border-line bg-white/60 text-ink/70 hover:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand/70'
                 }`}
               >
-                <span>{tab.label}</span>
+                <span>{tr(tab.label)}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${
                     activeTab === tab.id
@@ -989,7 +994,7 @@ export function BusinessIdeasDirectory() {
 
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-line/60 dark:border-white/10">
           <span className="text-[11px] font-bold uppercase tracking-wider text-ink/50 dark:text-sand/50">
-            Initial Capital:
+            {tr('Initial Capital:')}
           </span>
           {CAPITAL_FILTERS.map((f) => {
             const count =
@@ -1011,19 +1016,21 @@ export function BusinessIdeasDirectory() {
                     : 'border border-line bg-white text-ink/65 hover:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand/65'
                 }`}
               >
-                <span>{f.label}</span>
+                <span>{tr(f.label)}</span>
                 <span className="font-mono text-[10px]">({count})</span>
               </button>
             )
           })}
-          <span className="ml-auto text-[11px] text-ink/50 dark:text-sand/40">
-            Showing {filtered.length} of {allBusinessIdeas.length} blueprints
+          <span className="ms-auto text-[11px] text-ink/50 dark:text-sand/40">
+            {lang === 'ur'
+              ? `${allBusinessIdeas.length} میں سے ${filtered.length} منصوبے دکھائے جا رہے ہیں`
+              : `Showing ${filtered.length} of ${allBusinessIdeas.length} blueprints`}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-line/60 dark:border-white/10">
           <span className="text-[11px] font-bold uppercase tracking-wider text-ink/50 dark:text-sand/50">
-            Business Level:
+            {tr('Business Level:')}
           </span>
           {LEVEL_FILTERS.map((lvl) => {
             const count =
@@ -1043,7 +1050,7 @@ export function BusinessIdeasDirectory() {
                     : 'border border-line bg-white text-ink/65 hover:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand/65'
                 }`}
               >
-                <span>{lvl.label}</span>
+                <span>{tr(lvl.label)}</span>
                 <span className="font-mono text-[10px]">({count})</span>
               </button>
             )
@@ -1054,7 +1061,7 @@ export function BusinessIdeasDirectory() {
       {filtered.length === 0 ? (
         <div className="rounded-3xl border border-line bg-paper p-12 text-center dark:border-white/10 dark:bg-white/5">
           <p className="font-serif text-lg text-ink/70 dark:text-sand/70">
-            No business ideas match the selected filters.
+            {tr('No business ideas match the selected filters.')}
           </p>
           <button
             type="button"
@@ -1064,15 +1071,16 @@ export function BusinessIdeasDirectory() {
               setActiveLevel('all')
               setSearchQuery('')
             }}
-            className="mt-3 text-xs font-semibold text-pine underline dark:text-moss"
+            className="mt-3 text-xs font-semibold text-pine underline dark:text-green-200"
           >
-            Reset all filters
+            {tr('Reset all filters')}
           </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((idea) => {
             const levelProfile = getIdeaBusinessLevel(idea)
+            const display = localizedIdea(lang, idea)
             return (
               <div
                 key={idea.id}
@@ -1081,11 +1089,11 @@ export function BusinessIdeasDirectory() {
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-sand px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-pine dark:bg-white/10 dark:text-moss">
-                        {idea.sectorName}
+                      <span className="rounded-full bg-sand px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-pine dark:bg-white/10 dark:text-green-200">
+                        {display.sectorName}
                       </span>
-                      <span className="rounded-full border border-pine/25 bg-pine/5 px-2.5 py-0.5 text-[10px] font-semibold text-pine dark:border-moss/30 dark:bg-moss/15 dark:text-moss">
-                        {levelProfile.shortLabel} Level
+                      <span className="rounded-full border border-pine/25 bg-pine/5 px-2.5 py-0.5 text-[10px] font-semibold text-pine dark:border-moss/30 dark:bg-moss/15 dark:text-green-200">
+                        {lang === 'ur' ? `سطح: ${tr(levelProfile.shortLabel)}` : `${levelProfile.shortLabel} Level`}
                       </span>
                     </div>
                     <span className="font-mono text-[11px] font-bold text-brass-ink dark:text-yellow-400">
@@ -1094,33 +1102,39 @@ export function BusinessIdeasDirectory() {
                   </div>
 
                   <h3 className="mt-4 font-serif text-xl font-bold leading-snug text-ink transition-colors group-hover:text-pine dark:text-sand dark:group-hover:text-green-200">
-                    {idea.title}
+                    {display.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ink/70 dark:text-sand/65">{idea.summary}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-ink/70 dark:text-sand/65">{display.summary}</p>
 
                   <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-sand/70 p-3 text-center dark:bg-white/[0.04]">
                     <div>
                       <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                        Est. CapEx
+                        {tr('Est. CapEx')}
                       </div>
-                      <div className="mt-0.5 font-mono text-xs font-bold text-pine dark:text-moss">{idea.capex}</div>
+                      <div className="mt-0.5 font-mono text-xs font-bold text-pine dark:text-green-200">
+                        {idea.capex}
+                      </div>
                     </div>
                     <div className="border-x border-line/60 dark:border-white/10">
                       <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                        Target Margin
+                        {tr('Target Margin')}
                       </div>
-                      <div className="mt-0.5 font-mono text-xs font-bold text-pine dark:text-moss">{idea.margin}</div>
+                      <div className="mt-0.5 font-mono text-xs font-bold text-pine dark:text-green-200">
+                        {idea.margin}
+                      </div>
                     </div>
                     <div>
                       <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                        Est. Payback
+                        {tr('Est. Payback')}
                       </div>
-                      <div className="mt-0.5 font-mono text-xs font-bold text-pine dark:text-moss">{idea.payback}</div>
+                      <div className="mt-0.5 font-mono text-xs font-bold text-pine dark:text-green-200">
+                        {display.payback}
+                      </div>
                     </div>
                   </div>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {idea.tags.map((tag) => (
+                    {display.tags.map((tag) => (
                       <span
                         key={tag}
                         className="rounded-full border border-line bg-white/70 px-2.5 py-0.5 text-[10px] font-medium text-ink/75 dark:border-white/10 dark:bg-white/5 dark:text-sand/70"
@@ -1138,7 +1152,7 @@ export function BusinessIdeasDirectory() {
                     className="inline-flex items-center justify-center gap-1.5 rounded-full border border-pine/30 bg-pine/10 px-3.5 py-2.5 text-xs font-semibold text-pine transition hover:bg-pine/15 dark:border-moss/35 dark:bg-moss/20 dark:text-green-200 dark:hover:bg-moss/30"
                   >
                     <Briefcase size={13} />
-                    <span>Business Model</span>
+                    <span>{tr('Business Model')}</span>
                   </button>
                   <button
                     type="button"
@@ -1146,12 +1160,12 @@ export function BusinessIdeasDirectory() {
                     className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-pine px-4 py-2.5 text-xs font-semibold text-sand shadow-sm transition hover:bg-moss dark:bg-moss dark:hover:bg-pine"
                   >
                     <Bot size={13} />
-                    <span>Model in AI</span>
+                    <span>{tr('Model in AI')}</span>
                   </button>
                   <Link
                     to="/register"
                     className="inline-flex items-center justify-center rounded-full border border-line bg-white p-2.5 text-ink/70 transition hover:border-pine hover:text-pine dark:border-white/10 dark:bg-white/8 dark:text-sand/70 dark:hover:text-sand"
-                    title="Open full roadmap plan"
+                    title={tr('Open full roadmap plan')}
                   >
                     <ArrowUpRight size={15} />
                   </Link>
@@ -1168,47 +1182,53 @@ export function BusinessIdeasDirectory() {
         eyebrow={
           selectedModelBlueprint ? `${selectedModelBlueprint.sectorName} · ${selectedModelBlueprint.level.tierTag}` : ''
         }
-        title={selectedIdeaForModel?.title || ''}
+        title={localizedIdea(lang, selectedIdeaForModel)?.title || ''}
         subtitle={selectedModelBlueprint?.archetype}
         maxWidth="max-w-4xl"
       >
         {selectedIdeaForModel && selectedModelBlueprint ? (
           <div className="mt-4 space-y-5 text-xs">
+            {lang === 'ur' && (
+              <p className="rounded-xl border border-line px-3 py-2 text-ink/75 dark:border-white/15 dark:text-sand/80">
+                تفصیلی کاروباری ماڈل کا تکنیکی مواد انگریزی میں ہے۔ اردو میں وضاحت کے لیے نیچے اے آئی سے ماڈل بنائیں کا
+                بٹن دبائیں۔
+              </p>
+            )}
             {/* Value Proposition & Business Level Specs */}
             <div className="rounded-2xl border border-pine/20 bg-sand/70 p-4 dark:border-white/10 dark:bg-white/[0.04]">
-              <div className="font-semibold uppercase tracking-wider text-pine dark:text-moss">
-                Core Value Proposition & Revenue Model
+              <div className="font-semibold uppercase tracking-wider text-pine dark:text-green-200">
+                {tr('Core Value Proposition & Revenue Model')}
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-ink dark:text-sand/90">
                 {selectedModelBlueprint.valueProposition}
               </p>
               <p className="mt-2 text-xs font-medium text-ink/70 dark:text-sand/65">
-                Revenue Structure: {selectedModelBlueprint.revenueModelType}
+                {tr('Revenue Structure:')} {selectedModelBlueprint.revenueModelType}
               </p>
             </div>
 
             {/* Active Business Level Architecture */}
             <div className="rounded-2xl border border-line bg-white/70 p-4 dark:border-white/10 dark:bg-white/[0.03]">
               <div className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-brass-ink dark:text-yellow-400">
-                <Layers size={13} /> {selectedModelBlueprint.level.label} Governance Profile
+                <Layers size={13} /> {tr(selectedModelBlueprint.level.label)} {tr('Governance Profile')}
               </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <div>
-                  <span className="font-semibold text-ink/65 dark:text-sand/60">Legal Entity: </span>
+                  <span className="font-semibold text-ink/65 dark:text-sand/60">{tr('Legal Entity:')} </span>
                   <span className="text-ink dark:text-sand/90">
                     {selectedModelBlueprint.level.recommendedLegalEntity}
                   </span>
                 </div>
                 <div>
-                  <span className="font-semibold text-ink/65 dark:text-sand/60">Organization Size: </span>
+                  <span className="font-semibold text-ink/65 dark:text-sand/60">{tr('Organization Size:')} </span>
                   <span className="text-ink dark:text-sand/90">{selectedModelBlueprint.level.teamBand}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-ink/65 dark:text-sand/60">Financing Strategy: </span>
+                  <span className="font-semibold text-ink/65 dark:text-sand/60">{tr('Financing Strategy:')} </span>
                   <span className="text-ink dark:text-sand/90">{selectedModelBlueprint.level.financingMix}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-ink/65 dark:text-sand/60">Financial Controls: </span>
+                  <span className="font-semibold text-ink/65 dark:text-sand/60">{tr('Financial Controls:')} </span>
                   <span className="text-ink dark:text-sand/90">
                     {selectedModelBlueprint.level.governanceAndControls}
                   </span>
@@ -1219,7 +1239,7 @@ export function BusinessIdeasDirectory() {
             {/* Monetization Mix */}
             <div>
               <div className="font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/55">
-                Revenue Streams & Pricing Mechanics
+                {tr('Revenue Streams & Pricing Mechanics')}
               </div>
               <div className="mt-2 grid gap-3 sm:grid-cols-3">
                 {selectedModelBlueprint.revenueMechanics.map((rev) => (
@@ -1229,7 +1249,7 @@ export function BusinessIdeasDirectory() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold text-pine dark:text-sand">{rev.stream}</span>
-                      <span className="rounded-full bg-pine/10 px-2 py-0.5 font-mono text-[10px] font-bold text-pine dark:bg-moss/25 dark:text-moss">
+                      <span className="rounded-full bg-pine/10 px-2 py-0.5 font-mono text-[10px] font-bold text-pine dark:bg-moss/25 dark:text-green-200">
                         {rev.share}
                       </span>
                     </div>
@@ -1243,7 +1263,7 @@ export function BusinessIdeasDirectory() {
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-line bg-sand/40 p-3.5 dark:border-white/10 dark:bg-white/[0.03]">
                 <div className="font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/55">
-                  Target Customer Segments
+                  {tr('Target Customer Segments')}
                 </div>
                 <ul className="mt-2 space-y-1.5 text-ink/85 dark:text-sand/80">
                   {selectedModelBlueprint.customerSegments.map((item) => (
@@ -1257,7 +1277,7 @@ export function BusinessIdeasDirectory() {
 
               <div className="rounded-2xl border border-line bg-sand/40 p-3.5 dark:border-white/10 dark:bg-white/[0.03]">
                 <div className="font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/55">
-                  Go-To-Market & Distribution Channels
+                  {tr('Go-To-Market & Distribution Channels')}
                 </div>
                 <ul className="mt-2 space-y-1.5 text-ink/85 dark:text-sand/80">
                   {selectedModelBlueprint.channels.map((item) => (
@@ -1271,7 +1291,7 @@ export function BusinessIdeasDirectory() {
 
               <div className="rounded-2xl border border-line bg-sand/40 p-3.5 dark:border-white/10 dark:bg-white/[0.03]">
                 <div className="font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/55">
-                  Primary Cost Drivers & Unit Economics
+                  {tr('Primary Cost Drivers & Unit Economics')}
                 </div>
                 <ul className="mt-2 space-y-1.5 text-ink/85 dark:text-sand/80">
                   {selectedModelBlueprint.costDrivers.map((item) => (
@@ -1285,7 +1305,7 @@ export function BusinessIdeasDirectory() {
 
               <div className="rounded-2xl border border-line bg-sand/40 p-3.5 dark:border-white/10 dark:bg-white/[0.03]">
                 <div className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/55">
-                  <ShieldCheck size={13} className="text-moss" /> Execution & Regulatory Risk Controls
+                  <ShieldCheck size={13} className="text-moss" /> {tr('Execution & Regulatory Risk Controls')}
                 </div>
                 <ul className="mt-2 space-y-1.5 text-ink/85 dark:text-sand/80">
                   {selectedModelBlueprint.riskControls.map((item) => (
@@ -1301,7 +1321,7 @@ export function BusinessIdeasDirectory() {
             {/* 4-Stage Scale Progression Path */}
             <div>
               <div className="font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/55">
-                Multi-Level Expansion Path (Micro → Large)
+                {tr('Multi-Level Expansion Path (Micro → Large)')}
               </div>
               <div className="mt-2 grid gap-2.5 sm:grid-cols-4">
                 {selectedModelBlueprint.scalePath.map((stage) => (
@@ -1314,10 +1334,10 @@ export function BusinessIdeasDirectory() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <span className="font-semibold text-pine dark:text-sand">{stage.shortLabel}</span>
+                      <span className="font-semibold text-pine dark:text-sand">{tr(stage.shortLabel)}</span>
                       {stage.isCurrentTarget ? (
                         <span className="rounded-full bg-pine px-2 py-0.5 text-[9px] font-bold uppercase text-sand dark:bg-moss">
-                          Entry Tier
+                          {tr('Entry Tier')}
                         </span>
                       ) : null}
                     </div>
@@ -1333,7 +1353,7 @@ export function BusinessIdeasDirectory() {
                 onClick={() => setSelectedIdeaForModel(null)}
                 className="rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink/70 hover:bg-sand dark:border-white/15 dark:text-sand/80 dark:hover:bg-white/10"
               >
-                Close
+                {tr('Close')}
               </button>
               <button
                 type="button"
@@ -1345,7 +1365,7 @@ export function BusinessIdeasDirectory() {
                 className="inline-flex items-center gap-1.5 rounded-full bg-pine px-4 py-2 text-xs font-semibold text-sand hover:bg-moss dark:bg-moss dark:hover:bg-pine"
               >
                 <Bot size={13} />
-                <span>Model This Business in AI</span>
+                <span>{tr('Model This Business in AI')}</span>
               </button>
             </div>
           </div>
@@ -1354,11 +1374,11 @@ export function BusinessIdeasDirectory() {
 
       <div className="rounded-3xl border border-line bg-sand/60 p-6 text-center dark:border-white/10 dark:bg-white/[0.03]">
         <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
-          <Sparkles size={16} className="text-pine dark:text-moss" />
+          <Sparkles size={16} className="text-pine dark:text-green-200" />
           <p className="text-xs text-ink/75 dark:text-sand/75">
-            Have a custom venture idea not listed in the directory? Type it into the{' '}
-            <strong>AI Advisor Live Terminal</strong> above to generate an immediate CapEx model and 90-day execution
-            plan.
+            {tr('Have a custom venture idea not listed in the directory? Type it into the')}{' '}
+            <strong>{tr('AI Advisor Live Terminal')}</strong>{' '}
+            {tr('above to generate an immediate CapEx model and 90-day execution plan.')}
           </p>
         </div>
       </div>

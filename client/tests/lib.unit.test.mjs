@@ -7,6 +7,7 @@
 import { describe, it, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
+import { URDU_IDEAS, translateUi, localizedIdea, ideaMatchesSearch } from '../src/lib/urduLanding.js'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
@@ -146,5 +147,52 @@ describe('UT-CLI: client formatting helpers', () => {
     assert.equal(fmt.formatExactPKR(-0.25), '−PKR 0.25')
     assert.equal(fmt.formatExactPKR(900), 'PKR 900')
     assert.equal(fmt.formatExactPKR(-0), 'PKR 0')
+  })
+})
+
+describe('Urdu landing localization', () => {
+  it('translates the navigation and directory filters while preserving English and unknown labels', () => {
+    for (const text of [
+      'Sign in',
+      'Start Free',
+      'All Sectors',
+      'All Capital',
+      'All Levels',
+      'Business Level:',
+      'Analyze',
+    ]) {
+      assert.equal(translateUi('en', text), text)
+      assert.match(translateUi('ur', text), /[\u0600-\u06ff]/)
+    }
+    assert.equal(translateUi('ur', 'Custom technical data'), 'Custom technical data')
+    assert.equal(translateUi('ur', 'constructor'), 'constructor')
+  })
+  it('contains Urdu display content for all 50 business ideas and keeps financial data and prompts intact', () => {
+    assert.equal(Object.keys(URDU_IDEAS).length, 50)
+    for (const value of Object.values(URDU_IDEAS)) {
+      assert.match(value.title, /[\u0600-\u06ff]/)
+      assert.match(value.summary, /[\u0600-\u06ff]/)
+      assert.ok(value.tags.length)
+    }
+    const original = {
+      id: 'saas-crm',
+      title: 'WhatsApp CRM',
+      summary: 'Automation',
+      sectorName: 'Tech & SaaS',
+      tags: ['CRM'],
+      payback: '12 Mo',
+      capexNum: 450000,
+      prompt: 'Build plan',
+    }
+    const localized = localizedIdea('ur', original)
+    assert.match(localized.title, /واٹس ایپ/)
+    assert.equal(localized.payback, '12 ماہ')
+    assert.equal(localized.capexNum, original.capexNum)
+    assert.equal(localized.prompt, original.prompt)
+    assert.strictEqual(localizedIdea('en', original), original)
+    assert.equal(original.title, 'WhatsApp CRM')
+    assert.ok(ideaMatchesSearch(original, 'واٹس ایپ'))
+    assert.ok(ideaMatchesSearch(original, 'whatsapp'))
+    assert.ok(!ideaMatchesSearch(original, 'xyz123'))
   })
 })

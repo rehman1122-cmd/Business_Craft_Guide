@@ -1,7 +1,9 @@
+import { useI18n } from '../context/I18nContext'
 // Business Craft Guide — brand mark + wordmark.
 // tone="dark" is for dark backgrounds (sidebar); tone="auto" follows light/dark theme.
 
 export function LogoMark({ size = 40, className = '' }) {
+  const { tr } = useI18n()
   return (
     <svg
       width={size}
@@ -9,7 +11,7 @@ export function LogoMark({ size = 40, className = '' }) {
       viewBox="0 0 64 64"
       className={className}
       role="img"
-      aria-label="Business Craft Guide logo"
+      aria-label={tr('Business Craft Guide logo')}
     >
       <defs>
         <linearGradient id="bcg-bg" x1="0" y1="0" x2="1" y2="1">
@@ -42,16 +44,19 @@ export function LogoMark({ size = 40, className = '' }) {
 }
 
 export function Logo({ tone = 'auto', size = 40, tagline = true }) {
+  const { tr } = useI18n()
   const name = tone === 'dark' ? 'text-sand' : 'text-pine dark:text-green-300'
   const sub = tone === 'dark' ? 'text-sand/60' : 'text-ink/50 dark:text-sand/50'
   return (
     <div className="flex min-w-0 items-center gap-2 sm:gap-3">
       <LogoMark size={size} className="shrink-0" />
       <div className="min-w-0 leading-tight">
-        <div className={`truncate font-serif text-base tracking-tight sm:text-xl ${name}`}>Business Craft Guide</div>
+        <div className={`truncate font-serif text-base tracking-tight sm:text-xl ${name}`}>
+          {tr('Business Craft Guide')}
+        </div>
         {tagline ? (
           <div className={`hidden sm:block text-[10px] uppercase tracking-[0.18em] ${sub}`}>
-            Digital Business &amp; Mentorship
+            {tr('Digital Business & Mentorship')}
           </div>
         ) : null}
       </div>
