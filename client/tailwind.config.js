@@ -4,6 +4,9 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      opacity: {
+        8: '0.08',
+      },
       colors: {
         pine: '#0c3b2e',
         moss: '#1f6b4a',

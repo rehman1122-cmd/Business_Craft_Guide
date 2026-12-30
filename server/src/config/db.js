@@ -50,7 +50,9 @@ export async function connectDb() {
   // Quota upserts and workspace ownership depend on unique indexes. On a new
   // database Mongoose may still be building them after connect() resolves.
   await Promise.all(
-    [AdvisorUsage, Studio, Survey, User, UserTask, BusinessProfile, Sector, Template, Region].map((model) => model.init())
+    [AdvisorUsage, Studio, Survey, User, UserTask, BusinessProfile, Sector, Template, Region].map((model) =>
+      model.init()
+    )
   )
   // A fresh production database has no region choices, which blocks registration.
   // Insert only missing reference records; never alter existing region data.
