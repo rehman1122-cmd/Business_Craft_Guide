@@ -87,10 +87,10 @@ export function AiAdvisorSandbox() {
             <Bot size={18} />
           </div>
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pine dark:text-moss">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pine dark:text-green-200">
               <span>AI Business Advisor</span>
             </div>
-            <div className="text-[11px] text-ink/50 dark:text-sand/50">
+            <div className="text-[11px] text-ink/50 dark:text-sand/70">
               Practical planning support · Verify current legal and funding details with official sources
             </div>
           </div>
@@ -98,7 +98,7 @@ export function AiAdvisorSandbox() {
 
         <div className="flex items-center gap-2">
           {result?.provider && (
-            <span className="hidden sm:inline-block rounded-full border border-pine/20 bg-pine/5 px-3 py-1 text-[11px] font-medium text-pine dark:border-moss/20 dark:bg-moss/10 dark:text-moss">
+            <span className="hidden sm:inline-block rounded-full border border-pine/20 bg-pine/5 px-3 py-1 text-[11px] font-medium text-pine dark:border-moss/20 dark:bg-moss/10 dark:text-green-200">
               {result.provider}
             </span>
           )}
@@ -112,7 +112,7 @@ export function AiAdvisorSandbox() {
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto border-b border-line/60 bg-paper px-6 py-3 scrollbar-none dark:border-white/10 dark:bg-white/[0.02]">
-        <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-ink/50 dark:text-sand/50">
+        <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-ink/50 dark:text-sand/70">
           Try Live:
         </span>
         {PRESET_DEMOS.map((demo) => (
@@ -127,7 +127,7 @@ export function AiAdvisorSandbox() {
             className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition ${
               activePrompt === demo.label
                 ? 'border-pine bg-pine text-sand dark:border-moss dark:bg-moss'
-                : 'border-line bg-white text-ink/75 hover:border-pine dark:border-white/10 dark:bg-white/8 dark:text-sand/75'
+                : 'border-line bg-white text-ink/75 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand dark:hover:border-green-300/60 dark:hover:bg-white/15'
             }`}
           >
             {demo.label}
@@ -138,11 +138,11 @@ export function AiAdvisorSandbox() {
       <div className="relative min-h-[300px] max-h-[460px] overflow-y-auto p-6 text-xs leading-relaxed">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pine/10 text-pine dark:bg-moss/20 dark:text-moss">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pine/10 text-pine dark:bg-moss/20 dark:text-green-200">
               <Bot size={24} className="animate-spin" />
             </div>
             <div className="mt-4 font-serif text-lg font-medium text-pine dark:text-sand">Preparing an answer…</div>
-            <p className="mt-1 text-xs text-ink/50 dark:text-sand/50">
+            <p className="mt-1 text-xs text-ink/50 dark:text-sand/70">
               The advisor will state when it needs more information or cannot verify a current fact.
             </p>
           </div>
@@ -155,14 +155,14 @@ export function AiAdvisorSandbox() {
 
             {result.suggestions && (
               <div className="mt-6 flex flex-wrap gap-2 border-t border-line/60 pt-4 dark:border-white/10">
-                <span className="text-[11px] font-semibold text-ink/50 dark:text-sand/50">Follow-up inquiries:</span>
+                <span className="text-[11px] font-semibold text-ink/50 dark:text-sand/70">Follow-up inquiries:</span>
                 {result.suggestions.map((s) => (
                   <button
                     key={s}
                     type="button"
                     disabled={loading}
                     onClick={() => triggerSandbox(s)}
-                    className="flex items-center gap-1 rounded-full border border-pine/30 bg-pine/5 px-3 py-1 text-[11px] font-medium text-pine transition hover:bg-pine hover:text-sand dark:border-moss/40 dark:bg-moss/10 dark:text-moss dark:hover:bg-moss dark:hover:text-white"
+                    className="flex items-center gap-1 rounded-full border border-pine/30 bg-pine/5 px-3 py-1 text-[11px] font-medium text-pine transition hover:bg-pine hover:text-sand dark:border-moss/40 dark:bg-moss/10 dark:text-green-200 dark:hover:bg-moss dark:hover:text-white"
                   >
                     <ChevronRight size={11} /> {s}
                   </button>
@@ -172,10 +172,10 @@ export function AiAdvisorSandbox() {
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pine/10 text-pine dark:bg-moss/20 dark:text-moss">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pine/10 text-pine dark:bg-moss/20 dark:text-green-200">
               <Bot size={24} />
             </div>
-            <p className="mt-4 max-w-sm text-xs text-ink/60 dark:text-sand/60">
+            <p className="mt-4 max-w-sm text-xs text-ink/60 dark:text-sand/75">
               Pick a scenario above or type your own question, then press Analyze to see the advisor&apos;s answer.
             </p>
           </div>
@@ -197,7 +197,7 @@ export function AiAdvisorSandbox() {
               }
             }}
             placeholder="Type your business idea, industry or capital (e.g. Solar installation firm with 40 lakh PKR)..."
-            className="min-w-0 flex-1 rounded-2xl border border-line bg-white px-4 py-3 text-xs text-ink outline-none transition focus:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand dark:placeholder-sand/40 dark:focus:border-moss"
+            className="min-w-0 flex-1 rounded-2xl border border-line bg-white px-4 py-3 text-xs text-ink outline-none transition focus:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand dark:placeholder-sand/65 dark:focus:border-green-300/60"
           />
           <button
             type="button"
