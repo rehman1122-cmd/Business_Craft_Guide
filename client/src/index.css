@@ -155,22 +155,28 @@ body {
 .dark .landing-hero-ambient {
   opacity: 0.5;
 }
-.landing-hero-copy h1::after {
-  content: '';
-  display: block;
-  width: 72px;
-  height: 3px;
-  margin-top: 22px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #1f6b4a, #b08d4a);
-  transform-origin: left;
+.landing-hero-copy > span:first-child {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 6px 18px -12px rgb(12 59 46 / 32%);
 }
-[dir='rtl'] .landing-hero-copy h1::after { transform-origin: right; }
+.landing-hero-copy > span:first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 28%, rgb(255 255 255 / 38%) 50%, transparent 72%);
+  transform: translateX(-130%);
+}
+.dark .landing-hero-copy > span:first-child::after {
+  background: linear-gradient(110deg, transparent 28%, rgb(255 255 255 / 12%) 50%, transparent 72%);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .landing-hero-ambient { animation: landing-ambient 12s ease-in-out infinite alternate; }
-  .landing-hero-copy.is-visible h1::after {
-    animation: landing-line 0.85s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .landing-hero-copy.is-visible > span:first-child::after {
+    animation: landing-badge-shine 1.3s 0.55s ease-out both;
   }
   .landing-feature-card.is-visible:not(:focus-within) {
     animation: landing-card-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
@@ -183,9 +189,9 @@ body {
   from { transform: translate3d(-1%, 0, 0) scale(1); }
   to { transform: translate3d(2%, -1%, 0) scale(1.05); }
 }
-@keyframes landing-line {
-  from { transform: scaleX(0); opacity: 0; }
-  to { transform: scaleX(1); opacity: 1; }
+@keyframes landing-badge-shine {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(130%); }
 }
 @keyframes landing-card-enter {
   from { opacity: 0; transform: translateY(28px) scale(0.98); }
