@@ -144,6 +144,60 @@ body {
   }
 }
 
+/* A soft ambient backdrop and staggered card entrances give the landing page a considered rhythm. */
+.landing-hero-ambient {
+  position: absolute;
+  inset: -22% -10%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 78% 42%, rgb(31 107 74 / 14%), transparent 35%),
+    radial-gradient(ellipse at 18% 65%, rgb(176 141 74 / 13%), transparent 34%);
+}
+.dark .landing-hero-ambient {
+  opacity: 0.5;
+}
+.landing-hero-copy h1::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1f6b4a, #b08d4a);
+  transform-origin: left;
+}
+[dir='rtl'] .landing-hero-copy h1::after { transform-origin: right; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-hero-ambient { animation: landing-ambient 12s ease-in-out infinite alternate; }
+  .landing-hero-copy.is-visible h1::after {
+    animation: landing-line 0.85s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .landing-feature-card.is-visible:not(:focus-within) {
+    animation: landing-card-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .landing-feature-card.is-visible:nth-child(2) { animation-delay: 90ms; }
+  .landing-feature-card.is-visible:nth-child(3) { animation-delay: 180ms; }
+  .landing-feature-card.is-visible:nth-child(4) { animation-delay: 270ms; }
+}
+@keyframes landing-ambient {
+  from { transform: translate3d(-1%, 0, 0) scale(1); }
+  to { transform: translate3d(2%, -1%, 0) scale(1.05); }
+}
+@keyframes landing-line {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes landing-card-enter {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .landing-feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 50px -24px rgb(12 59 46 / 30%);
+  }
+}
+
 /* Hide scrollbar cleanly across browsers including Firefox and Safari */
 .scrollbar-none {
   -ms-overflow-style: none;

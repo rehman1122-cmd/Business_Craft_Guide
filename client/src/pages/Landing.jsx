@@ -420,7 +420,7 @@ export function Landing() {
       {/* Main Content Area */}
       <main id="top" className="pt-20">
         {/* ─── ACT 1: HERO SECTION ─── */}
-        <section id="hero" className="relative overflow-hidden px-5 py-12 lg:py-20">
+        <section id="hero" className="landing-hero relative overflow-hidden px-5 py-12 lg:py-20">
           <div
             className="pointer-events-none absolute inset-0 -z-10 opacity-60 dark:opacity-25"
             style={{
@@ -428,7 +428,9 @@ export function Landing() {
             }}
           />
 
-          <div className="mx-auto max-w-7xl">
+          <div aria-hidden="true" className="landing-hero-ambient" />
+
+          <div className="relative z-10 mx-auto max-w-7xl">
             <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
               {/* Left Column: Hero Copy & Actions */}
               <div className="landing-hero-copy scroll-reveal flex flex-col items-start">
@@ -658,7 +660,7 @@ export function Landing() {
                 return (
                   <article
                     key={pillar.title}
-                    className="scroll-reveal group flex flex-col justify-between rounded-3xl border border-line bg-paper p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-pine hover:shadow-card dark:border-white/10 dark:bg-white/5 dark:hover:border-moss"
+                    className="landing-feature-card scroll-reveal group flex flex-col justify-between rounded-3xl border border-line bg-paper p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-pine hover:shadow-card dark:border-white/10 dark:bg-white/5 dark:hover:border-moss"
                   >
                     <div>
                       <div className="flex items-center justify-between">
