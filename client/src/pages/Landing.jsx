@@ -163,6 +163,7 @@ function TiltCard({ children, className = '' }) {
   const [transform, setTransform] = useState('')
 
   function handleMouseMove(e) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return
     const rect = e.currentTarget.getBoundingClientRect()
     const x = e.clientX - rect.left - rect.width / 2
     const y = e.clientY - rect.top - rect.height / 2
@@ -183,7 +184,7 @@ function TiltCard({ children, className = '' }) {
         transform,
         transition: transform ? 'transform 0.08s ease-out' : 'transform 0.4s ease-out',
       }}
-      className={`will-change-transform ${className}`}
+      className={`landing-tilt-card ${className}`}
     >
       {children}
     </div>
@@ -196,6 +197,10 @@ function StatNumber({ value, suffix = '', duration = 1200, trigger = false }) {
 
   useEffect(() => {
     if (!trigger) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(value)
+      return
+    }
     let startTime = null
     let frameId
 
@@ -257,6 +262,7 @@ function FaqSection() {
           <button
             type="button"
             onClick={() => setOpenIdx(openIdx === i ? -1 : i)}
+            aria-expanded={openIdx === i}
             className="flex w-full items-center justify-between p-5 text-start text-sm font-medium text-ink transition hover:text-pine dark:text-sand dark:hover:text-green-200"
           >
             <span>{tr(faq.q)}</span>
@@ -281,29 +287,42 @@ export function Landing() {
   const { toggleLang, t, tr } = useI18n()
   const [statsVisible, setStatsVisible] = useState(false)
   const statsRef = useRef(null)
+  const landingRef = useRef(null)
 
-  // IntersectionObserver for fast, crisp scroll reveals
+  // Content remains visible when motion is reduced or observers are unavailable.
   useEffect(() => {
-    const elements = document.querySelectorAll('.scroll-reveal')
+    const root = landingRef.current
+    if (!root || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return
+    const elements = root.querySelectorAll('.scroll-reveal')
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
           }
         })
       },
       { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     )
 
+    root.classList.add('motion-ready')
     elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      root.classList.remove('motion-ready')
+    }
   }, [])
 
   // Observer for stats countup
   useEffect(() => {
     const el = statsRef.current
     if (!el) return
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setStatsVisible(true)
+      return
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -318,7 +337,10 @@ export function Landing() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-sand text-ink transition-colors duration-300 dark:bg-[#0d1710] dark:text-sand">
+    <div
+      ref={landingRef}
+      className="landing-experience relative min-h-screen bg-sand text-ink transition-colors duration-300 dark:bg-[#0d1710] dark:text-sand"
+    >
       <Seo
         title="Business Craft Guide — Digital Advisory & Startup Operating System"
         description="Structured business operating system for Pakistani founders. Dynamic 4-stage roadmaps, CapEx and feasibility models, verified mentors, and compliance guidance."
@@ -409,7 +431,7 @@ export function Landing() {
           <div className="mx-auto max-w-7xl">
             <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
               {/* Left Column: Hero Copy & Actions */}
-              <div className="scroll-reveal flex flex-col items-start">
+              <div className="landing-hero-copy scroll-reveal flex flex-col items-start">
                 <span className="inline-flex items-center gap-2 rounded-full border border-pine/20 bg-pine/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-pine dark:border-moss/30 dark:bg-moss/10 dark:text-green-200">
                   <Sparkles size={13} className="text-pine dark:text-green-200" />{' '}
                   {tr('Digital Advisory & Startup Mentorship')}

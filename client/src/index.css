@@ -86,17 +86,62 @@ body {
   animation: cardGlow 5s ease-in-out infinite;
 }
 
-/* Smooth reveal transitions */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+/* Landing content is visible by default, even without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .landing-experience.motion-ready .scroll-reveal {
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .landing-experience.motion-ready .scroll-reveal:not(.is-visible):not(:focus-within) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .landing-hero-copy.is-visible > * {
+    animation: landing-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .landing-hero-copy.is-visible > :nth-child(2) { animation-delay: 60ms; }
+  .landing-hero-copy.is-visible > :nth-child(3) { animation-delay: 120ms; }
+  .landing-hero-copy.is-visible > :nth-child(4) { animation-delay: 180ms; }
+  .landing-hero-copy.is-visible > :nth-child(5) { animation-delay: 240ms; }
 }
 
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes landing-enter {
+  from { opacity: 0.65; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .landing-experience .landing-hero-copy a svg {
+    transition: transform 0.25s ease;
+  }
+  .landing-experience .landing-hero-copy a:hover svg {
+    transform: translateX(4px);
+  }
+  .landing-experience [dir='rtl'] .landing-hero-copy a:hover svg,
+  [dir='rtl'] .landing-experience .landing-hero-copy a:hover svg {
+    transform: translateX(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-experience .animate-float,
+  .landing-experience .animate-pulse-glow,
+  .landing-experience .animate-card-glow {
+    animation: none;
+  }
+  .landing-experience .landing-tilt-card {
+    transform: none !important;
+    transition: none !important;
+  }
+  .landing-experience *, .landing-experience *::before, .landing-experience *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* Hide scrollbar cleanly across browsers including Firefox and Safari */
