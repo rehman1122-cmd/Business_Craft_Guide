@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { ExpenseEditor } from '../components/ExpenseEditor'
 import { expenseInputs } from '../lib/expenseInputs'
 import { AlertTriangle, Minus, Plus } from 'lucide-react'
@@ -20,6 +21,7 @@ const sizes = [
 ]
 
 export function Modeler() {
+  const { tr: translateStaticUi } = useI18n()
   const { token, user } = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -186,11 +188,14 @@ export function Modeler() {
         noindex
       />
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink">Feasibility Lab</p>
-        <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">Feasibility Lab</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink">
+          <UiText text="Feasibility Lab" />
+        </p>
+        <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">
+          <UiText text="Feasibility Lab" />
+        </h1>
         <p className="mt-2 max-w-2xl text-sm text-ink/70 dark:text-sand/60">
-          Select a sector template, adjust scale and inputs, and get instant financial projections. Save your plan to
-          your Business Craft Guide portfolio.
+          <UiText text="Select a sector template, adjust scale and inputs, and get instant financial projections. Save your plan to your Business Craft Guide portfolio." />
         </p>
       </div>
 
@@ -199,12 +204,8 @@ export function Modeler() {
         <div className="flex items-start gap-2.5">
           <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-700 dark:text-amber-400" />
           <div className="space-y-1">
-            <strong>CapEx &amp; Feasibility Estimation Disclaimer [REVIEW WITH A FINANCIAL ADVISOR]:</strong>
-            <p className="leading-relaxed">
-              These initial CapEx breakdowns, working capital estimates, and projected payback periods are based on
-              pre-compiled sector templates and user-adjusted parameters. They are designed for high-level preliminary
-              planning and do not substitute for a bankable feasibility study or formal audited pro-forma statements.
-            </p>
+            <strong><UiText text={"CapEx & Feasibility Estimation Disclaimer [REVIEW WITH A FINANCIAL ADVISOR]:"} /></strong>
+            <p className="leading-relaxed"> <UiText text={"These initial CapEx breakdowns, working capital estimates, and projected payback periods are based on pre-compiled sector templates and user-adjusted parameters. They are designed for high-level preliminary planning and do not substitute for a bankable feasibility study or formal audited pro-forma statements."} /> </p>
           </div>
         </div>
       </div>
@@ -216,7 +217,7 @@ export function Modeler() {
               <select className={inputClass} value={templateId} onChange={(event) => setTemplateId(event.target.value)}>
                 {templates.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.title}
+                    <UiText text={item.title} />
                   </option>
                 ))}
               </select>
@@ -226,14 +227,14 @@ export function Modeler() {
                 className={inputClass}
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="e.g. TechFlow SaaS, Phase 1"
+                placeholder={translateStaticUi("e.g. TechFlow SaaS, Phase 1")}
               />
             </Field>
             <Field label="Region">
               <select className={inputClass} value={regionId} onChange={(event) => setRegionId(event.target.value)}>
                 {regions.map((region) => (
                   <option key={region.id} value={region.id}>
-                    {region.name} · {region.province}
+                    <UiText text={region.name} /> · <UiText text={region.province} />
                   </option>
                 ))}
               </select>
@@ -354,16 +355,16 @@ export function Modeler() {
             </Field>
             {missingNumber && (
               <p className="text-sm text-rust dark:text-red-300" role="status">
-                Fill all numeric fields. Enter 0 for expenses that do not apply.
+                <UiText text="Fill all numeric fields. Enter 0 for expenses that do not apply." />
               </p>
             )}
             <Button className="w-full" onClick={save} disabled={saving || !result}>
-              {saving ? 'Saving…' : 'Save this plan'}
+              {saving ? <UiText text={"Saving…"} /> : <UiText text={"Save this plan"} />}
             </Button>
           </Panel>
           {Object.entries(grouped).map(([category, items]) => (
             <Panel key={category} className="p-5">
-              <h2 className="font-serif text-xl dark:text-green-100">{CATEGORY_LABELS[category]}</h2>
+              <h2 className="font-serif text-xl dark:text-green-100">{translateStaticUi(CATEGORY_LABELS[category])}</h2>
               <ul className="mt-3 space-y-3">
                 {items.map((item) => (
                   <li key={item.key} className="flex items-center justify-between gap-3">
@@ -419,7 +420,7 @@ export function Modeler() {
           ) : (
             <Panel className="p-8 text-sm text-ink/60">
               {missingNumber
-                ? 'Complete the empty fields to see your projection.'
+                ? <UiText text={"Complete the empty fields to see your projection."} />
                 : template
                   ? 'Updating projection…'
                   : 'Choose a sector template to calculate your projection.'}

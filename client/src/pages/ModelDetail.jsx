@@ -1,3 +1,4 @@
+import { UiText } from '../context/I18nContext'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Calculator, Download, Trash2 } from 'lucide-react'
@@ -47,7 +48,7 @@ export function ModelDetail() {
   }
 
   if (error) return <Notice>{error}</Notice>
-  if (!model) return <p className="text-sm text-ink/60 dark:text-sand/50">Opening your plan…</p>
+  if (!model) return <p className="text-sm text-ink/60 dark:text-sand/50"><UiText text={"Opening your plan…"} /></p>
 
   const canDelete = user.role === 'admin' || user.id === model.owner?.id
   const res = model.result || {}
@@ -60,17 +61,15 @@ export function ModelDetail() {
         path={`/app/models/${id}`}
         noindex
       />
-      <Link to="/app/models" className="text-sm text-pine hover:underline dark:text-moss">
-        ← Back to Saved Plans
-      </Link>
+      <Link to="/app/models" className="text-sm text-pine hover:underline dark:text-moss"> <UiText text={"← Back to Saved Plans"} /> </Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="rounded-full bg-pine/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-pine dark:bg-moss/20 dark:text-moss">
-            {model.facilitySize} Scale · {model.sectorName}
+            {model.facilitySize} <UiText text={"Scale ·"} /> {model.sectorName}
           </span>
           <h1 className="mt-2 font-serif text-4xl text-pine dark:text-green-100">{model.title}</h1>
           <p className="mt-1 text-sm text-ink/60 dark:text-sand/50">
-            {model.region?.name}, {model.region?.province} · Prepared by {model.owner?.name} ·{' '}
+            {model.region?.name}, {model.region?.province} <UiText text={"· Prepared by"} /> {model.owner?.name} ·{' '}
             {formatDate(model.createdAt)}
           </p>
           {model.notes ? <p className="mt-3 max-w-2xl text-sm text-ink/75 dark:text-sand/65">{model.notes}</p> : null}
@@ -78,16 +77,16 @@ export function ModelDetail() {
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={exportPdf} disabled={exportingPdf}>
             <Download size={14} className={exportingPdf ? 'animate-bounce' : ''} />
-            {exportingPdf ? 'Generating PDF…' : 'Download Feasibility PDF'}
+            {exportingPdf ? <UiText text={"Generating PDF…"} /> : <UiText text={"Download Feasibility PDF"} />}
           </Button>
           <Link to="/app/lab">
             <Button variant="secondary">
-              <Calculator size={14} /> New Model in Lab
-            </Button>
+              <Calculator size={14} /> <UiText text={"New Model in Lab"} /> </Button>
           </Link>
           {canDelete ? (
             <Button variant="danger" onClick={remove}>
-              <Trash2 size={14} /> Delete
+              <Trash2 size={14} />
+              <UiText text="Delete" />
             </Button>
           ) : null}
         </div>
@@ -96,23 +95,23 @@ export function ModelDetail() {
       {/* Operating Parameters Snapshot */}
       <Panel className="grid grid-cols-2 gap-3 p-4 text-xs sm:grid-cols-5">
         <div>
-          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45">Staffing</div>
-          <div className="mt-0.5 font-semibold text-ink dark:text-sand">{res.employees || 1} FTE</div>
+          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45"><UiText text={"Staffing"} /></div>
+          <div className="mt-0.5 font-semibold text-ink dark:text-sand">{res.employees || 1} <UiText text={"FTE"} /></div>
         </div>
         <div>
-          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45">Avg Monthly Wage</div>
+          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45"><UiText text={"Avg Monthly Wage"} /></div>
           <div className="mt-0.5 font-semibold text-ink dark:text-sand">{formatPKR(res.avgSalary || 0)}</div>
         </div>
         <div>
-          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45">Utilization</div>
+          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45"><UiText text={"Utilization"} /></div>
           <div className="mt-0.5 font-semibold text-ink dark:text-sand">{res.utilization || 70}%</div>
         </div>
         <div>
-          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45">WC Cash Buffer</div>
-          <div className="mt-0.5 font-semibold text-ink dark:text-sand">{res.wcMonths || 3} Months</div>
+          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45"><UiText text={"WC Cash Buffer"} /></div>
+          <div className="mt-0.5 font-semibold text-ink dark:text-sand">{res.wcMonths || 3} <UiText text={"Months"} /></div>
         </div>
         <div>
-          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45">Unit Price</div>
+          <div className="uppercase tracking-wider text-ink/50 dark:text-sand/45"><UiText text={"Unit Price"} /></div>
           <div className="mt-0.5 font-semibold text-ink dark:text-sand">
             {formatExactPKR(res.pricePerUnit || 0, 2)} / {res.unitLabel || 'unit'}
           </div>

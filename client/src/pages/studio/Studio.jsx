@@ -13,7 +13,7 @@ import {
   Store,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
-import { useI18n } from '../../context/I18nContext'
+import { useI18n, UiText } from '../../context/I18nContext'
 import { api } from '../../api'
 import { Button, Field, inputClass } from '../../components/ui'
 import { Discover, Stress } from './Planning'
@@ -32,6 +32,7 @@ const sections = [
   ['team', 'Team & reminders', 'ٹیم اور یاد دہانی', Users, Team, true],
 ]
 export default function Studio() {
+  const { tr: translateStaticUi } = useI18n()
   const { user } = useAuth(),
     { lang } = useI18n(),
     { section } = useParams()
@@ -102,7 +103,7 @@ export default function Studio() {
   if (!data)
     return (
       <div className="p-4" role="status">
-        {error || 'Opening Venture Studio…'} {error && <Button onClick={() => refresh()}>Retry</Button>}
+        {error || 'Opening Venture Studio…'} {error && <Button onClick={() => refresh()}><UiText text={"Retry"} /></Button>}
       </div>
     )
   const { space, summary, models } = data
@@ -139,20 +140,20 @@ export default function Studio() {
           <p className="text-xs uppercase tracking-[.16em] text-amber-200">
             {summary.profile?.businessName || 'Business Craft Guide'}
           </p>
-          <h1 className="mt-1 font-serif text-3xl sm:text-4xl">{ur ? 'کاروباری مرکز' : 'Venture Studio'}</h1>
+          <h1 className="mt-1 font-serif text-3xl sm:text-4xl">{ur ? 'کاروباری مرکز' : <UiText text={"Venture Studio"} />}</h1>
           <p className="mt-2">
             {ur
               ? 'اپنے کاروبار کا انتخاب کریں، اخراجات جانچیں اور فروخت درج کریں۔'
-              : 'Choose an idea, test the numbers and track your first sales.'}
+              : <UiText text={"Choose an idea, test the numbers and track your first sales."} />}
           </p>
         </div>
         <Link to="/app/health" className="rounded-2xl bg-white/10 px-4 py-3 hover:bg-white/20">
-          <span className="block text-xs">My business health</span>
+          <span className="block text-xs"><UiText text={"My business health"} /></span>
           <strong className="font-serif text-2xl">{summary.readinessIndex} / 100</strong>
           <span className="block text-xs">{summary.readinessTier} →</span>
         </Link>
       </div>
-      <nav aria-label="Studio sections" className="flex flex-wrap gap-2">
+      <nav aria-label={translateStaticUi("Studio sections")} className="flex flex-wrap gap-2">
         {sections.map(([slug, en, urdu, Icon]) => (
           <Link
             key={slug}
@@ -189,10 +190,9 @@ export default function Studio() {
           </Field>
         )}
         <Button size="sm" variant="ghost" onClick={() => refresh(choice)} disabled={busy}>
-          <RefreshCw size={14} /> Refresh
-        </Button>
+          <RefreshCw size={14} /> <UiText text={"Refresh"} /> </Button>
         <span role="status" className="py-1">
-          {busy ? 'Updating…' : info}
+          {busy ? <UiText text={"Updating…"} /> : info}
         </span>
       </div>
       {error && (
@@ -201,13 +201,10 @@ export default function Studio() {
         </div>
       )}
       {!mine && (
-        <p className="rounded-2xl bg-black/5 dark:bg-white/10 p-3">
-          Shared workspace · {data.workspace.name} · {space.role}. Models, surveys, health and reminders stay private to
-          their owner.
-        </p>
+        <p className="rounded-2xl bg-black/5 dark:bg-white/10 p-3"> <UiText text={"Shared workspace ·"} /> {data.workspace.name} · {space.role}<UiText text={". Models, surveys, health and reminders stay private to their owner."} /> </p>
       )}
       {!mine && !shared ? (
-        <Button onClick={() => refresh(data.mine)}>Switch to my business to use this tool</Button>
+        <Button onClick={() => refresh(data.mine)}><UiText text={"Switch to my business to use this tool"} /></Button>
       ) : (
         <View key={space.id + '-' + key} {...props} />
       )}

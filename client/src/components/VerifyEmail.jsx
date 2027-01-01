@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useState } from 'react'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
@@ -6,6 +7,7 @@ import { Button, Field, Notice, inputClass } from './ui'
 export function VerifyEmail({ email, initial, onBack }) {
   const admin = initial.requiresAdminCode
   const { accept } = useAuth()
+  const { tr } = useI18n()
   const [code, setCode] = useState('')
   const [info, setInfo] = useState(initial)
   const [busy, setBusy] = useState(false)
@@ -38,10 +40,10 @@ export function VerifyEmail({ email, initial, onBack }) {
         submit(false)
       }}
     >
-      <h2 className="font-serif text-2xl">{admin ? 'Confirm admin sign-in' : 'Verify your email'}</h2>
+      <h2 className="font-serif text-2xl">{tr(admin ? 'Confirm admin sign-in' : 'Verify your email')}</h2>
       <p className="text-sm break-words">{email}</p>
       <Notice tone="success">{info.message}</Notice>
-      {import.meta.env.DEV && info.devCode && <p>Local demo code · {info.devCode}</p>}
+      {import.meta.env.DEV && info.devCode && <p><UiText text={"Local demo code ·"} /> {info.devCode}</p>}
       {!info.requiresSignIn && (
         <Field
           label="Six-digit code"
@@ -64,15 +66,19 @@ export function VerifyEmail({ email, initial, onBack }) {
         </Field>
       )}
       {error && <Notice>{error}</Notice>}
-      {!info.requiresSignIn && <Button disabled={busy || code.length !== 6}>Verify and sign in</Button>}
+      {!info.requiresSignIn && (
+        <Button disabled={busy || code.length !== 6}>
+          <UiText text="Verify and sign in" />
+        </Button>
+      )}
       <div className="flex flex-wrap gap-2">
         {!admin && !info.requiresSignIn && (
           <Button type="button" variant="secondary" disabled={busy} onClick={() => submit(true)}>
-            Resend code
+            <UiText text="Resend code" />
           </Button>
         )}
         <Button type="button" variant="ghost" disabled={busy} onClick={onBack}>
-          Back
+          <UiText text="Back" />
         </Button>
       </div>
     </form>

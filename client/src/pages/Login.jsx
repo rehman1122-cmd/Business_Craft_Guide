@@ -1,3 +1,5 @@
+import { UiText, useI18n } from '../context/I18nContext'
+import { LanguageToggle } from '../components/LanguageToggle'
 import { GoogleSignIn } from '../components/GoogleSignIn'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
@@ -14,6 +16,7 @@ import { Seo } from '../components/Seo'
 export function Login() {
   const { user, accept } = useAuth()
   const { dark, toggle } = useTheme()
+  const { tr } = useI18n()
   const navigate = useNavigate()
 
   // Mode: 'password' | 'forgot-password'
@@ -166,7 +169,8 @@ export function Login() {
         path="/login"
       />
       {/* Theme toggle — top right */}
-      <div className="absolute right-5 top-5">
+      <div className="absolute end-5 top-5 z-10 flex items-center gap-2">
+        <LanguageToggle />
         <button
           onClick={toggle}
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -182,17 +186,18 @@ export function Login() {
             <Logo size={44} />
           </Link>
           <h1 className="mt-6 font-serif text-4xl sm:text-5xl leading-tight text-pine dark:text-green-100">
-            Sign in to Business Craft Guide.
+            <UiText text="Sign in to Business Craft Guide." />
           </h1>
           <p className="mt-3 max-w-md text-ink/70 dark:text-sand/60">
-            Use your email and password. Your account role opens the right panel automatically.
+            <UiText text="Use your email and password. Your account role opens the right panel automatically." />
           </p>
           <div className="mt-8 rounded-2xl border border-line bg-paper p-5 dark:border-white/10 dark:bg-white/5 space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-pine dark:text-moss">
-              <ShieldCheck size={18} /> Account security
+              <ShieldCheck size={18} />
+              <UiText text="Account security" />
             </div>
             <p className="text-xs text-ink/70 dark:text-sand/70 leading-relaxed">
-              We’ll never ask you to share a sign-in code. You can review signed-in browsers in your account settings.
+              <UiText text="We’ll never ask you to share a sign-in code. You can review signed-in browsers in your account settings." />
             </p>
           </div>
         </div>
@@ -245,7 +250,7 @@ export function Login() {
                       }}
                       className="text-xs text-pine hover:underline dark:text-moss"
                     >
-                      Forgot password?
+                      <UiText text="Forgot password?" />
                     </button>
                   </div>
 
@@ -258,20 +263,22 @@ export function Login() {
 
                   {error ? <Notice>{error}</Notice> : null}
                   <Button className="w-full" disabled={busy}>
-                    {busy ? 'Signing in…' : 'Sign in'}
+                    {tr(busy ? 'Signing in…' : 'Sign in')}
                   </Button>
                 </div>
 
                 <p className="mt-4 text-sm text-ink/60 dark:text-sand/40">
-                  New here?{' '}
+                  <UiText text="New here?" />{' '}
                   <Link to="/register" className="text-pine underline dark:text-moss">
-                    Create a free account
+                    <UiText text="Create a free account" />
                   </Link>
                 </p>
               </form>
               <div className="flex items-center gap-3 pt-1 text-xs text-ink/45 dark:text-sand/45" aria-hidden="true">
                 <span className="h-px flex-1 bg-line dark:bg-white/15" />
-                <span>or</span>
+                <span>
+                  <UiText text="or" />
+                </span>
                 <span className="h-px flex-1 bg-line dark:bg-white/15" />
               </div>
               <section className="rounded-2xl border border-line bg-white/70 px-4 py-4 dark:border-white/10 dark:bg-white/[0.035]">
@@ -296,20 +303,23 @@ export function Login() {
           {authMode === 'forgot-password' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-line pb-3 dark:border-white/10">
-                <h3 className="font-serif text-lg font-bold dark:text-sand">Reset Password</h3>
+                <h3 className="font-serif text-lg font-bold dark:text-sand">
+                  <UiText text="Reset Password" />
+                </h3>
                 <button
                   type="button"
                   onClick={leaveResetFlow}
                   className="text-xs text-ink/50 hover:underline flex items-center gap-1"
                 >
-                  <ArrowLeft size={13} /> Back to Sign in
+                  <ArrowLeft size={13} />
+                  <UiText text="Back to Sign in" />
                 </button>
               </div>
 
               {!resetCodeSent ? (
                 <form onSubmit={onSendResetCode} className="space-y-4">
                   <p className="text-xs text-ink/70 dark:text-sand/60">
-                    Enter your account email. We will dispatch a 6-digit verification code to reset your password.
+                    <UiText text="Enter your account email. We will dispatch a 6-digit verification code to reset your password." />
                   </p>
                   <Field label="Account Email">
                     <input
@@ -328,7 +338,7 @@ export function Login() {
                   />
                   {error ? <Notice>{error}</Notice> : null}
                   <Button className="w-full" disabled={busy}>
-                    {busy ? 'Sending code...' : 'Send Password Reset Code'}
+                    {tr(busy ? 'Sending code...' : 'Send Password Reset Code')}
                   </Button>
                 </form>
               ) : (
@@ -355,7 +365,7 @@ export function Login() {
                   </Field>
                   {error ? <Notice>{error}</Notice> : null}
                   <Button className="w-full" disabled={busy || resetCode.length < 6 || newPassword.length < 8}>
-                    {busy ? 'Updating...' : 'Set New Password & Sign In'}
+                    {tr(busy ? 'Updating...' : 'Set New Password & Sign In')}
                   </Button>
                   <div className="pt-1 text-center">
                     <button
@@ -363,7 +373,7 @@ export function Login() {
                       onClick={restartReset}
                       className="text-xs text-pine hover:underline dark:text-moss"
                     >
-                      Code not received or expired? Request a new code
+                      <UiText text="Code not received or expired? Request a new code" />
                     </button>
                   </div>
                 </form>

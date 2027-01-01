@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useEffect, useState } from 'react'
 import { api, downloadWithAuth } from '../api'
 import { Button, Field, Notice, Panel, inputClass } from '../components/ui'
@@ -78,6 +79,7 @@ const STAGE_CONFIG = [
 ]
 
 export function Admin() {
+  const { tr: translateStaticUi } = useI18n()
   const { token, user: currentUser } = useAuth()
   const [roleFilter, setRoleFilter] = useState('all')
   const [refreshingUsers, setRefreshingUsers] = useState(false)
@@ -867,7 +869,9 @@ export function Admin() {
     return (
       <div className="flex min-h-[400px] flex-col items-center justify-center space-y-3">
         <RefreshCw className="h-6 w-6 animate-spin text-pine dark:text-moss" />
-        <p className="text-sm text-ink/60 dark:text-sand/60">Loading administration dataset…</p>
+        <p className="text-sm text-ink/60 dark:text-sand/60">
+          <UiText text="Loading administration dataset…" />
+        </p>
       </div>
     )
   }
@@ -884,18 +888,18 @@ export function Admin() {
       <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 dark:border-white/10 md:flex-row md:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400">
-            Admin panel
+            <UiText text="Admin panel" />
           </p>
           <h1 className="mt-1 font-serif text-3xl text-pine dark:text-green-100 md:text-4xl">
-            Platform Administration
+            <UiText text="Platform Administration" />
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-ink/70 dark:text-sand/60">
-            Manage accounts, review mentor applications, update tasks and deadlines, and record payments.
+            <UiText text="Manage accounts, review mentor applications, update tasks and deadlines, and record payments." />
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs text-ink/60 dark:text-sand/50">
           <Clock size={14} />
-          <span>Database seeded: {seededAt ? new Date(seededAt).toLocaleDateString('en-PK') : 'Production live'}</span>
+          <span><UiText text={"Database seeded:"} /> {seededAt ? new Date(seededAt).toLocaleDateString('en-PK') : <UiText text={"Production live"} />}</span>
         </div>
       </div>
 
@@ -959,7 +963,7 @@ export function Admin() {
               }`}
             >
               <Icon size={15} />
-              <span>{tab.label}</span>
+              <span><UiText text={tab.label} /></span>
               {tab.badge ? (
                 <span
                   className={`ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
@@ -985,11 +989,10 @@ export function Admin() {
         <div className="space-y-4">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-serif text-2xl text-pine dark:text-sand">Registered Accounts</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/60">
-                Filter by current role. Last sign-in shows the role used at that time, including initial registration.
-                Background activity does not count as a sign-in.
-              </p>
+              <h2 className="font-serif text-2xl text-pine dark:text-sand">
+                <UiText text="Registered Accounts" />
+              </h2>
+              <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Filter by current role. Last sign-in shows the role used at that time, including initial registration. Background activity does not count as a sign-in."} /> </p>
             </div>
             <div className="relative w-full max-w-xs">
               <Search size={14} className="absolute left-3 top-3 text-ink/40 dark:text-sand/40" />
@@ -997,14 +1000,14 @@ export function Admin() {
                 type="text"
                 value={userQuery}
                 onChange={(e) => setUserQuery(e.target.value)}
-                aria-label="Search accounts"
-                placeholder="Search by name, email, org…"
+                aria-label={translateStaticUi("Search accounts")}
+                placeholder={translateStaticUi("Search by name, email, org…")}
                 className={`${inputClass} pl-9 text-xs`}
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2" aria-label="Filter accounts by role" role="group">
+          <div className="flex flex-wrap gap-2" aria-label={translateStaticUi("Filter accounts by role")} role="group">
             {Object.entries({ all: 'All', ...ROLE_LABELS }).map(([key, label]) => (
               <Button
                 key={key}
@@ -1018,21 +1021,29 @@ export function Admin() {
             ))}
             <Button variant="secondary" size="sm" disabled={refreshingUsers} onClick={refreshUsers}>
               <RefreshCw size={14} />
-              Refresh accounts
+              <UiText text="Refresh accounts" />
             </Button>
           </div>
-          <p className="text-xs text-ink/80 dark:text-sand/80">
-            Use Mentor Approvals to grant or revoke mentor access. Older accounts may have no recorded login.
-          </p>
+          <p className="text-xs text-ink/80 dark:text-sand/80"> <UiText text={"Use Mentor Approvals to grant or revoke mentor access. Older accounts may have no recorded login."} /> </p>
           <Panel className="overflow-x-auto p-2">
             <table className="w-full min-w-[850px] text-sm">
               <thead className="text-left text-xs uppercase tracking-[0.12em] text-ink/45 dark:text-sand/40">
                 <tr>
-                  <th className="px-3 py-3 font-medium">Name & Organization</th>
-                  <th className="px-3 py-3 font-medium">Email</th>
-                  <th className="px-3 py-3 font-medium">Region</th>
-                  <th className="px-3 py-3 font-medium">Last sign-in · PKT</th>
-                  <th className="px-3 py-3 font-medium">Current role</th>
+                  <th className="px-3 py-3 font-medium">
+                    <UiText text="Name & Organization" />
+                  </th>
+                  <th className="px-3 py-3 font-medium">
+                    <UiText text="Email" />
+                  </th>
+                  <th className="px-3 py-3 font-medium">
+                    <UiText text="Region" />
+                  </th>
+                  <th className="px-3 py-3 font-medium">
+                    <UiText text="Last sign-in · PKT" />
+                  </th>
+                  <th className="px-3 py-3 font-medium">
+                    <UiText text="Current role" />
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -1061,7 +1072,7 @@ export function Admin() {
                           </span>
                         </>
                       ) : (
-                        'Not recorded'
+                        <UiText text={"Not recorded"} />
                       )}
                     </td>
                     <td className="px-3 py-3">
@@ -1086,7 +1097,7 @@ export function Admin() {
                 {filteredUsers.length === 0 && (
                   <tr>
                     <td colSpan={5} className="py-8 text-center text-sm text-ink/50 dark:text-sand/50">
-                      No matching user accounts found.
+                      <UiText text="No matching user accounts found." />
                     </td>
                   </tr>
                 )}
@@ -1103,11 +1114,10 @@ export function Admin() {
         <div className="space-y-4">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
-              <h2 className="font-serif text-2xl text-pine dark:text-sand">Mentor Approvals & Governance</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/60">
-                Review advisor applications. Verified mentors appear in the public booking directory and are enabled to
-                host paid consultations.
-              </p>
+              <h2 className="font-serif text-2xl text-pine dark:text-sand">
+                <UiText text="Mentor Approvals & Governance" />
+              </h2>
+              <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Review advisor applications. Verified mentors appear in the public booking directory and are enabled to host paid consultations."} /> </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex rounded-full border border-line bg-paper p-1 dark:border-white/10 dark:bg-white/5">
@@ -1127,7 +1137,7 @@ export function Admin() {
                         : 'text-ink/60 hover:text-ink dark:text-sand/60 dark:hover:text-sand'
                     }`}
                   >
-                    {f.label} ({f.count})
+                    <UiText text={f.label} /> ({f.count})
                   </button>
                 ))}
               </div>
@@ -1137,7 +1147,7 @@ export function Admin() {
                   type="text"
                   value={mentorSearch}
                   onChange={(e) => setMentorSearch(e.target.value)}
-                  placeholder="Search mentors…"
+                  placeholder={translateStaticUi("Search mentors…")}
                   className={`${inputClass} py-1.5 pl-8 text-xs`}
                 />
               </div>
@@ -1149,14 +1159,11 @@ export function Admin() {
               <Award className="mx-auto h-10 w-10 text-ink/30 dark:text-sand/30" />
               <p className="mt-3 text-sm font-medium text-ink dark:text-sand">
                 {mentorFilter === 'pending'
-                  ? 'No mentor applications pending approval.'
-                  : 'No mentor profiles match the selected filter.'}
+                  ? <UiText text={"No mentor applications pending approval."} />
+                  : <UiText text={"No mentor profiles match the selected filter."} />}
               </p>
-              <p className="mt-1 text-xs text-ink/50 dark:text-sand/50">
-                When candidates submit onboarding at{' '}
-                <code className="rounded bg-sand/60 px-1 py-0.5 dark:bg-white/10">/app/mentors/onboard</code>, their
-                profiles appear here for admin sign-off.
-              </p>
+              <p className="mt-1 text-xs text-ink/50 dark:text-sand/50"> <UiText text={"When candidates submit onboarding at"} />{' '}
+                <code className="rounded bg-sand/60 px-1 py-0.5 dark:bg-white/10">/app/mentors/onboard</code><UiText text={", their profiles appear here for admin sign-off."} /> </p>
             </Panel>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
@@ -1179,19 +1186,23 @@ export function Admin() {
                             <h3 className="font-serif text-lg font-medium text-pine dark:text-sand">{mentor.name}</h3>
                             {mentor.isVerified ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-moss/15 px-2 py-0.5 text-[11px] font-semibold text-moss dark:bg-moss/20 dark:text-green-300">
-                                <CheckCircle size={11} /> Verified & Active
+                                <CheckCircle size={11} />
+                                <UiText text="Verified & Active" />
                               </span>
                             ) : mentor.status === 'RE_REVIEW' ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-brass/25 px-2 py-0.5 text-[11px] font-semibold text-brass-ink dark:bg-yellow-500/20 dark:text-yellow-300">
-                                <AlertCircle size={11} /> Re-Review Required
+                                <AlertCircle size={11} />
+                                <UiText text="Re-Review Required" />
                               </span>
                             ) : mentor.status === 'REJECTED' ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-rust/15 px-2 py-0.5 text-[11px] font-semibold text-rust dark:bg-red-500/20 dark:text-red-300">
-                                <AlertCircle size={11} /> Application Rejected
+                                <AlertCircle size={11} />
+                                <UiText text="Application Rejected" />
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 rounded-full bg-sand/60 px-2 py-0.5 text-[11px] font-semibold text-ink/75 dark:bg-white/10 dark:text-sand/75">
-                                <AlertCircle size={11} /> Pending Initial Review
+                                <AlertCircle size={11} />
+                                <UiText text="Pending Initial Review" />
                               </span>
                             )}
                           </div>
@@ -1204,7 +1215,7 @@ export function Admin() {
                           <div className="font-serif text-base font-semibold text-pine dark:text-moss">
                             {formatPKR(mentor.hourlyRate || 0)}
                           </div>
-                          <div className="text-[10px] text-ink/50 dark:text-sand/50">per consultation hr</div>
+                          <div className="text-[10px] text-ink/50 dark:text-sand/50"><UiText text={"per consultation hr"} /></div>
                         </div>
                       </div>
 
@@ -1228,18 +1239,27 @@ export function Admin() {
                       {/* User & Experience Metadata */}
                       <div className="mt-3 space-y-1 rounded-2xl bg-paper/60 p-2.5 text-[11px] text-ink/65 dark:bg-white/5 dark:text-sand/65">
                         <div className="flex justify-between">
-                          <span className="font-medium text-ink/50 dark:text-sand/50">Associated User:</span>
+                          <span className="font-medium text-ink/50 dark:text-sand/50">
+                            <UiText text="Associated User:" />
+                          </span>
                           <span className="font-mono">{mentor.user?.email || 'System Seed'}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="font-medium text-ink/50 dark:text-sand/50">Experience & Location:</span>
+                          <span className="font-medium text-ink/50 dark:text-sand/50">
+                            <UiText text="Experience & Location:" />
+                          </span>
                           <span>
                             {mentor.experience || '5+ years'} · {mentor.location || 'Remote'}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="font-medium text-ink/50 dark:text-sand/50">Weekly Availability:</span>
-                          <span>{mentor.availability?.length || 0} slots configured</span>
+                          <span className="font-medium text-ink/50 dark:text-sand/50">
+                            <UiText text="Weekly Availability:" />
+                          </span>
+                          <span>
+                            {mentor.availability?.length || 0}
+                            <UiText text="slots configured" />
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -1247,7 +1267,9 @@ export function Admin() {
                     {/* Rejection notice if present */}
                     {mentor.status === 'REJECTED' && mentor.rejectionReason && (
                       <div className="mt-3 rounded-xl border border-rust/30 bg-rust/5 p-2 text-xs text-rust dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
-                        <span className="font-bold uppercase tracking-wider text-[10px]">Rejection Reason:</span>{' '}
+                        <span className="font-bold uppercase tracking-wider text-[10px]">
+                          <UiText text="Rejection Reason:" />
+                        </span>{' '}
                         {mentor.rejectionReason}
                       </div>
                     )}
@@ -1262,7 +1284,8 @@ export function Admin() {
                             onClick={() => approveMentor(mentor._id)}
                             className="text-xs"
                           >
-                            <Check size={14} /> Approve & Verify
+                            <Check size={14} />
+                            <UiText text="Approve & Verify" />
                           </Button>
                           {mentor.status !== 'REJECTED' && (
                             <Button
@@ -1279,7 +1302,7 @@ export function Admin() {
                               }
                               className="text-xs text-rust hover:bg-rust/10 dark:text-red-400"
                             >
-                              Reject Application
+                              <UiText text="Reject Application" />
                             </Button>
                           )}
                         </>
@@ -1298,7 +1321,7 @@ export function Admin() {
                           }
                           className="text-xs text-rust hover:bg-rust/10 dark:text-red-400"
                         >
-                          Revoke Verification
+                          <UiText text="Revoke Verification" />
                         </Button>
                       )}
                     </div>
@@ -1317,15 +1340,15 @@ export function Admin() {
         <div className="space-y-4">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
-              <h2 className="font-serif text-2xl text-pine dark:text-sand">Roadmap Master Tasks Engine</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/60">
-                Manage institutional tasks powering the 4-stage founder engine. Stage gating strictly enforces that
-                Stage N+1 unlocks only after 80% completion of Mandatory tasks in Stage N.
-              </p>
+              <h2 className="font-serif text-2xl text-pine dark:text-sand">
+                <UiText text="Roadmap Master Tasks Engine" />
+              </h2>
+              <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Manage institutional tasks powering the 4-stage founder engine. Stage gating strictly enforces that Stage N+1 unlocks only after 80% completion of Mandatory tasks in Stage N."} /> </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Button size="sm" variant="primary" onClick={openNewTaskModal} className="text-xs">
-                <Plus size={14} /> Add Master Task
+                <Plus size={14} />
+                <UiText text="Add Master Task" />
               </Button>
             </div>
           </div>
@@ -1334,7 +1357,7 @@ export function Admin() {
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sand/40 p-3 dark:bg-white/5">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                Filter Stage:
+                <UiText text="Filter Stage:" />
               </span>
               {[
                 { id: 'all', label: 'All Stages' },
@@ -1363,7 +1386,7 @@ export function Admin() {
                 type="text"
                 value={taskSearch}
                 onChange={(e) => setTaskSearch(e.target.value)}
-                placeholder="Search by title, ID, or description…"
+                placeholder={translateStaticUi("Search by title, ID, or description…")}
                 className={`${inputClass} py-1.5 pl-8 text-xs`}
               />
             </div>
@@ -1374,11 +1397,19 @@ export function Admin() {
             <table className="w-full min-w-[840px] text-sm">
               <thead className="text-left text-xs uppercase tracking-[0.12em] text-ink/45 dark:text-sand/40">
                 <tr>
-                  <th className="px-3 py-3 font-medium">Stage & Order</th>
-                  <th className="px-3 py-3 font-medium">Task Identifier & Title</th>
-                  <th className="px-3 py-3 font-medium">Classification</th>
-                  <th className="px-3 py-3 font-medium">Sprint Micro-Form</th>
-                  <th className="px-3 py-3 text-right font-medium">Actions</th>
+                  <th className="px-3 py-3 font-medium">
+                    <UiText text="Stage & Order" />
+                  </th>
+                  <th className="px-3 py-3 font-medium">
+                    <UiText text="Task Identifier & Title" />
+                  </th>
+                  <th className="px-3 py-3 font-medium">
+                    <UiText text="Classification" />
+                  </th>
+                  <th className="px-3 py-3 font-medium"><UiText text={"Sprint Micro-Form"} /></th>
+                  <th className="px-3 py-3 text-right font-medium">
+                    <UiText text="Actions" />
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line dark:divide-white/10">
@@ -1386,9 +1417,13 @@ export function Admin() {
                   <tr key={task._id} className="hover:bg-sand/20 dark:hover:bg-white/5">
                     <td className="px-3 py-3 align-top">
                       <span className="inline-block rounded-md bg-sand px-2 py-0.5 text-xs font-semibold text-pine dark:bg-white/10 dark:text-moss">
-                        Stage {task.stageNumber}
+                        <UiText text="Stage" />
+                        {task.stageNumber}
                       </span>
-                      <div className="mt-1 text-[11px] text-ink/45 dark:text-sand/40">Order #{task.order ?? 0}</div>
+                      <div className="mt-1 text-[11px] text-ink/45 dark:text-sand/40">
+                        <UiText text="Order #" />
+                        {task.order ?? 0}
+                      </div>
                     </td>
 
                     <td className="px-3 py-3 align-top max-w-md">
@@ -1414,18 +1449,20 @@ export function Admin() {
                       >
                         {task.isMandatory !== false ? (
                           <>
-                            <Check size={12} /> Mandatory (80% Gate)
+                            <Check size={12} />
+                            <UiText text="Mandatory (80% Gate)" />
                           </>
                         ) : (
-                          <>Optional Sprint Card</>
+                          <>
+                            <UiText text="Optional Sprint Card" />
+                          </>
                         )}
                       </button>
                     </td>
 
                     <td className="px-3 py-3 align-top">
                       <div className="text-xs text-ink/80 dark:text-sand/80">
-                        {task.sprintQuestions?.length || 0} question(s)
-                      </div>
+                        {task.sprintQuestions?.length || 0} <UiText text={"question(s)"} /> </div>
                       {task.sprintQuestions && task.sprintQuestions.length > 0 && (
                         <div className="mt-1 text-[11px] text-ink/50 dark:text-sand/50">
                           {task.sprintQuestions[0].question.slice(0, 45)}…
@@ -1441,7 +1478,8 @@ export function Admin() {
                           onClick={() => openEditTaskModal(task)}
                           className="px-2.5 py-1 text-xs"
                         >
-                          <Edit3 size={13} /> Edit
+                          <Edit3 size={13} />
+                          <UiText text="Edit" />
                         </Button>
                         <button
                           onClick={() => deleteMasterTask(task)}
@@ -1457,7 +1495,7 @@ export function Admin() {
                 {filteredMasterTasks.length === 0 && (
                   <tr>
                     <td colSpan={5} className="py-8 text-center text-sm text-ink/50 dark:text-sand/50">
-                      No master tasks found matching criteria.
+                      <UiText text="No master tasks found matching criteria." />
                     </td>
                   </tr>
                 )}
@@ -1472,10 +1510,10 @@ export function Admin() {
                 <div className="flex items-center justify-between border-b border-line pb-3 dark:border-white/10">
                   <div>
                     <h3 className="font-serif text-xl font-medium text-pine dark:text-sand">
-                      {editingTask === 'new' ? 'Create New Master Task' : `Edit Master Task: ${taskFormData.title}`}
+                      {editingTask === 'new' ? <UiText text={"Create New Master Task"} /> : `Edit Master Task: ${taskFormData.title}`}
                     </h3>
                     <p className="text-xs text-ink/60 dark:text-sand/60">
-                      Configure stage sequence, institutional instructions, and sprint card questions.
+                      <UiText text="Configure stage sequence, institutional instructions, and sprint card questions." />
                     </p>
                   </div>
                   <button
@@ -1497,7 +1535,7 @@ export function Admin() {
                       >
                         {STAGE_CONFIG.map((s) => (
                           <option key={s.id} value={s.id}>
-                            Stage {s.id}: {s.name}
+                            <UiText text="Stage" /> {s.id}: <UiText text={s.name} />
                           </option>
                         ))}
                       </select>
@@ -1509,7 +1547,7 @@ export function Admin() {
                         className={inputClass}
                         value={taskFormData.taskId}
                         onChange={(e) => setTaskFormData((prev) => ({ ...prev, taskId: e.target.value }))}
-                        placeholder="e.g. val-market-validation"
+                        placeholder={translateStaticUi("e.g. val-market-validation")}
                         required
                         disabled={editingTask !== 'new'}
                       />
@@ -1522,7 +1560,7 @@ export function Admin() {
                       className={inputClass}
                       value={taskFormData.title}
                       onChange={(e) => setTaskFormData((prev) => ({ ...prev, title: e.target.value }))}
-                      placeholder="e.g. Conduct 15 Customer Problem Discovery Interviews"
+                      placeholder={translateStaticUi("e.g. Conduct 15 Customer Problem Discovery Interviews")}
                       required
                     />
                   </Field>
@@ -1533,7 +1571,7 @@ export function Admin() {
                       className={inputClass}
                       value={taskFormData.description}
                       onChange={(e) => setTaskFormData((prev) => ({ ...prev, description: e.target.value }))}
-                      placeholder="Specify the exact actionable outcome required from the founder..."
+                      placeholder={translateStaticUi("Specify the exact actionable outcome required from the founder...")}
                       required
                     />
                   </Field>
@@ -1547,7 +1585,7 @@ export function Admin() {
                       className={inputClass}
                       value={taskFormData.tooltip}
                       onChange={(e) => setTaskFormData((prev) => ({ ...prev, tooltip: e.target.value }))}
-                      placeholder="e.g. Rule 14 SECP Companies Act 2017 applies."
+                      placeholder={translateStaticUi("e.g. Rule 14 SECP Companies Act 2017 applies.")}
                     />
                   </Field>
 
@@ -1560,7 +1598,7 @@ export function Admin() {
                           onChange={(e) => setTaskFormData((prev) => ({ ...prev, isMandatory: e.target.checked }))}
                           className="h-4 w-4 rounded border-line text-pine focus:ring-pine dark:border-white/20"
                         />
-                        <span>Mandatory task (Counts toward 80% Stage Gate unlock)</span>
+                        <span><UiText text={"Mandatory task (Counts toward 80% Stage Gate unlock)"} /></span>
                       </label>
                     </Field>
 
@@ -1580,14 +1618,15 @@ export function Admin() {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-semibold uppercase tracking-wider text-pine dark:text-sand">
-                          Sprint Micro-Form Questions
+                          <UiText text="Sprint Micro-Form Questions" />
                         </div>
                         <p className="text-[11px] text-ink/60 dark:text-sand/50">
-                          Structured inputs the founder fills in when completing this sprint card.
+                          <UiText text="Structured inputs the founder fills in when completing this sprint card." />
                         </p>
                       </div>
                       <Button type="button" size="sm" variant="ghost" onClick={addQuestionRow} className="text-xs">
-                        <Plus size={12} /> Add Field
+                        <Plus size={12} />
+                        <UiText text="Add Field" />
                       </Button>
                     </div>
 
@@ -1623,10 +1662,10 @@ export function Admin() {
 
                   <div className="flex items-center justify-end gap-3 pt-3">
                     <Button type="button" variant="ghost" onClick={closeTaskModal}>
-                      Cancel
+                      <UiText text="Cancel" />
                     </Button>
                     <Button type="submit" disabled={savingTask}>
-                      {savingTask ? 'Saving…' : editingTask === 'new' ? 'Create Master Task' : 'Save Changes'}
+                      {savingTask ? <UiText text={"Saving…"} /> : editingTask === 'new' ? 'Create Master Task' : 'Save Changes'}
                     </Button>
                   </div>
                 </form>
@@ -1651,42 +1690,39 @@ export function Admin() {
           return (
             <section className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl text-pine dark:text-sand">Compliance Radar Rules</h2>
-                <p className="text-xs text-ink/60 dark:text-sand/60">
-                  Only active rules with an official source URL, valid due date, and verified review timestamp are
-                  visible to founders and monitored by the compliance worker.
-                </p>
+                <h2 className="font-serif text-2xl text-pine dark:text-sand">
+                  <UiText text="Compliance Radar Rules" />
+                </h2>
+                <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Only active rules with an official source URL, valid due date, and verified review timestamp are visible to founders and monitored by the compliance worker."} /> </p>
               </div>
 
               {/* Compliance Audit Metrics */}
               <div className="grid gap-3 sm:grid-cols-3">
                 <Panel className="p-4">
                   <div className="text-xs font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/45">
-                    Total Deadlines
+                    <UiText text="Total Deadlines" />
                   </div>
                   <div className="mt-1 font-serif text-2xl text-pine dark:text-sand">{deadlines.length}</div>
-                  <div className="mt-0.5 text-xs text-ink/50 dark:text-sand/50">Configured statutory rules</div>
+                  <div className="mt-0.5 text-xs text-ink/50 dark:text-sand/50">
+                    <UiText text="Configured statutory rules" />
+                  </div>
                 </Panel>
                 <Panel className="p-4 border-l-4 border-l-emerald-600 dark:border-l-emerald-500">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
-                    Active for Founders
-                  </div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400"> <UiText text={"Active for Founders"} /> </div>
                   <div className="mt-1 font-serif text-2xl text-emerald-800 dark:text-emerald-400">
                     {visibleDeadlines.length}
                   </div>
                   <div className="mt-0.5 text-xs text-ink/50 dark:text-sand/50">
-                    Verified source, valid date & active
+                    <UiText text="Verified source, valid date & active" />
                   </div>
                 </Panel>
                 <Panel className="p-4 border-l-4 border-l-amber-500 dark:border-l-amber-400">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-400">
-                    Hidden from Founders
-                  </div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-400"> <UiText text={"Hidden from Founders"} /> </div>
                   <div className="mt-1 font-serif text-2xl text-amber-800 dark:text-amber-400">
                     {hiddenDeadlines.length}
                   </div>
                   <div className="mt-0.5 text-xs text-ink/50 dark:text-sand/50">
-                    Missing source, due date, or review
+                    <UiText text="Missing source, due date, or review" />
                   </div>
                 </Panel>
               </div>
@@ -1696,15 +1732,13 @@ export function Admin() {
                 <div className="flex items-center justify-between gap-2 border-b border-line pb-3 dark:border-white/10">
                   <div>
                     <h3 className="text-sm font-semibold uppercase tracking-wider text-pine dark:text-sand">
-                      Hidden Deadlines Checklist
+                      <UiText text="Hidden Deadlines Checklist" />
                     </h3>
-                    <p className="text-xs text-ink/60 dark:text-sand/60">
-                      Audit of statutory deadlines withheld from founders until required verification standards are
-                      satisfied.
-                    </p>
+                    <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Audit of statutory deadlines withheld from founders until required verification standards are satisfied."} /> </p>
                   </div>
                   <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
-                    {hiddenDeadlines.length} Hidden
+                    {hiddenDeadlines.length}
+                    <UiText text="Hidden" />
                   </span>
                 </div>
 
@@ -1712,12 +1746,9 @@ export function Admin() {
                   <div className="flex flex-col items-center justify-center py-8 text-center">
                     <CheckCircle className="h-10 w-10 text-emerald-600 dark:text-emerald-400" />
                     <p className="mt-3 text-sm font-medium text-ink dark:text-sand">
-                      All compliance rules are verified and active
+                      <UiText text="All compliance rules are verified and active" />
                     </p>
-                    <p className="mt-1 max-w-md text-xs text-ink/60 dark:text-sand/60">
-                      Every statutory deadline has a valid HTTPS source URL, parseable due date, and verified review
-                      timestamp. None are currently hidden from founders.
-                    </p>
+                    <p className="mt-1 max-w-md text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Every statutory deadline has a valid HTTPS source URL, parseable due date, and verified review timestamp. None are currently hidden from founders."} /> </p>
                   </div>
                 ) : (
                   <div className="mt-3 divide-y divide-line dark:divide-white/10">
@@ -1730,7 +1761,7 @@ export function Admin() {
                               <span className="text-xs text-ink/50 dark:text-sand/50">· {item.agency}</span>
                             </div>
                             <div className="text-xs text-ink/60 dark:text-sand/60">
-                              Due date:{' '}
+                              <UiText text="Due date:" />{' '}
                               <span className="font-mono text-ink/80 dark:text-sand/80">
                                 {item.dueDate || 'Missing'}
                               </span>
@@ -1756,7 +1787,7 @@ export function Admin() {
                             disabled={!item.active && (!item.sourceUrl || !item.reviewedAt)}
                             onClick={() => toggleDeadline(item)}
                           >
-                            {item.active ? 'Pause Rule' : 'Activate Rule'}
+                            {item.active ? <UiText text={"Pause Rule"} /> : <UiText text={"Activate Rule"} />}
                           </Button>
                         </div>
                       </div>
@@ -1768,7 +1799,7 @@ export function Admin() {
               {/* Register New Reviewed Deadline */}
               <Panel className="p-5">
                 <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-pine dark:text-sand">
-                  Register New Reviewed Deadline
+                  <UiText text="Register New Reviewed Deadline" />
                 </h3>
                 <form onSubmit={createDeadline} className="grid gap-3 md:grid-cols-2">
                   <Field label="Deadline title">
@@ -1797,9 +1828,9 @@ export function Admin() {
                       value={deadlineRecurrence}
                       onChange={(e) => setDeadlineRecurrence(e.target.value)}
                     >
-                      <option value="monthly">Monthly Recurring (e.g. 15th of each month)</option>
-                      <option value="yearly">Yearly Recurring (e.g. 30 September)</option>
-                      <option value="one-time">One-time Specific Date</option>
+                      <option value="monthly"><UiText text={"Monthly Recurring (e.g. 15th of each month)"} /></option>
+                      <option value="yearly"><UiText text={"Yearly Recurring (e.g. 30 September)"} /></option>
+                      <option value="one-time"><UiText text={"One-time Specific Date"} /></option>
                     </select>
                   </Field>
 
@@ -1874,8 +1905,7 @@ export function Admin() {
                   {/* Live Preview Display */}
                   <div className="md:col-span-2 rounded-lg border border-line bg-paper/60 px-4 py-2.5 dark:border-white/10 dark:bg-white/5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-ink/70 dark:text-sand/70">
-                        Rule String:{' '}
+                      <span className="font-medium text-ink/70 dark:text-sand/70"> <UiText text={"Rule String:"} />{' '}
                         <span className="font-mono text-pine dark:text-moss">
                           {getCalculatedDeadlineDueDate() || '—'}
                         </span>
@@ -1918,15 +1948,16 @@ export function Admin() {
                     </Field>
                   </div>
                   <div className="md:col-span-2">
-                    <Button type="submit">Add Reviewed Deadline</Button>
+                    <Button type="submit">
+                      <UiText text="Add Reviewed Deadline" />
+                    </Button>
                   </div>
                 </form>
               </Panel>
 
               {/* All Configured Deadlines */}
               <Panel className="p-5">
-                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-pine dark:text-sand">
-                  All Configured Compliance Rules ({deadlines.length})
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-pine dark:text-sand"> <UiText text={"All Configured Compliance Rules ("} />{deadlines.length})
                 </h3>
                 <div className="divide-y divide-line dark:divide-white/10">
                   {deadlines.map((deadline) => {
@@ -1939,17 +1970,16 @@ export function Admin() {
                             <span className="text-xs text-ink/50 dark:text-sand/50">· {deadline.agency}</span>
                             {audit.isVisible ? (
                               <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
-                                <CheckCircle size={10} /> Active for Founders
-                              </span>
+                                <CheckCircle size={10} /> <UiText text={"Active for Founders"} /> </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                                <EyeOff size={10} /> Hidden from Founders
-                              </span>
+                                <EyeOff size={10} /> <UiText text={"Hidden from Founders"} /> </span>
                             )}
                           </div>
                           <div className="flex flex-wrap items-center gap-3 text-xs text-ink/60 dark:text-sand/60">
                             <span>
-                              Due: <span className="font-mono">{deadline.dueDate}</span>
+                              <UiText text="Due:" />
+                              <span className="font-mono">{deadline.dueDate}</span>
                             </span>
                             {deadline.sourceUrl ? (
                               <a
@@ -1958,14 +1988,17 @@ export function Admin() {
                                 target="_blank"
                                 rel="noreferrer"
                               >
-                                <ExternalLink size={11} /> Official source
+                                <ExternalLink size={11} />
+                                <UiText text="Official source" />
                               </a>
                             ) : (
-                              <span className="text-amber-700 dark:text-amber-400">No source URL</span>
+                              <span className="text-amber-700 dark:text-amber-400">
+                                <UiText text="No source URL" />
+                              </span>
                             )}
                             <span>
-                              Reviewed{' '}
-                              {deadline.reviewedAt ? new Date(deadline.reviewedAt).toLocaleDateString() : 'never'}
+                              <UiText text="Reviewed" />{' '}
+                              {deadline.reviewedAt ? new Date(deadline.reviewedAt).toLocaleDateString() : <UiText text={"never"} />}
                             </span>
                           </div>
                         </div>
@@ -1975,14 +2008,14 @@ export function Admin() {
                           disabled={!deadline.active && (!deadline.sourceUrl || !deadline.reviewedAt)}
                           onClick={() => toggleDeadline(deadline)}
                         >
-                          {deadline.active ? 'Pause Rule' : 'Activate Rule'}
+                          {deadline.active ? <UiText text={"Pause Rule"} /> : <UiText text={"Activate Rule"} />}
                         </Button>
                       </div>
                     )
                   })}
                   {deadlines.length === 0 ? (
                     <p className="py-6 text-center text-sm text-ink/50 dark:text-sand/50">
-                      No rules configured. Seeded rules remain inactive until verified against official sources.
+                      <UiText text="No rules configured. Seeded rules remain inactive until verified against official sources." />
                     </p>
                   ) : null}
                 </div>
@@ -1997,11 +2030,10 @@ export function Admin() {
       {activeTab === 'outcomes' && (
         <section className="space-y-4">
           <div>
-            <h2 className="font-serif text-2xl text-pine dark:text-sand">Measured Platform Outcomes</h2>
-            <p className="text-xs text-ink/60 dark:text-sand/60">
-              Live database counts as of {outcomes ? new Date(outcomes.asOf).toLocaleString() : 'now'}. Cohort
-              definitions and sample sizes are calculated dynamically without mock interpolation.
-            </p>
+            <h2 className="font-serif text-2xl text-pine dark:text-sand">
+              <UiText text="Measured Platform Outcomes" />
+            </h2>
+            <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Live database counts as of"} /> {outcomes ? new Date(outcomes.asOf).toLocaleString() : <UiText text={"now"} />}<UiText text={". Cohort definitions and sample sizes are calculated dynamically without mock interpolation."} /> </p>
           </div>
 
           {outcomes ? (
@@ -2052,11 +2084,10 @@ export function Admin() {
       {activeTab === 'finance' && (
         <section className="space-y-4">
           <div>
-            <h2 className="font-serif text-2xl text-pine dark:text-sand">Session Refunds & Mentor Payouts</h2>
-            <p className="text-xs text-ink/60 dark:text-sand/60">
-              Perform refunds and transfers in your merchant/bank portal first, then record the provider reference here.
-              This panel maintains operational audit logs for dispute resolution.
-            </p>
+            <h2 className="font-serif text-2xl text-pine dark:text-sand">
+              <UiText text="Session Refunds & Mentor Payouts" />
+            </h2>
+            <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Perform refunds and transfers in your merchant/bank portal first, then record the provider reference here. This panel maintains operational audit logs for dispute resolution."} /> </p>
           </div>
 
           <Panel className="divide-y divide-line p-4 dark:divide-white/10">
@@ -2080,16 +2111,18 @@ export function Admin() {
                     </div>
                     {booking.refundStatus !== 'NOT_REQUESTED' ? (
                       <div className="text-xs font-medium text-rust dark:text-red-400">
-                        Refund: {booking.refundStatus} {booking.refundReason ? `· ${booking.refundReason}` : ''}
+                        <UiText text="Refund:" />
+                        {booking.refundStatus} {booking.refundReason ? `· ${booking.refundReason}` : ''}
                       </div>
                     ) : null}
                     {booking.payoutStatus !== 'NOT_DUE' ? (
                       <div className="text-xs text-ink/55 dark:text-sand/50">
-                        Mentor payout: {booking.payoutStatus} · {formatPKR(booking.mentorPayoutAmount || 0)}
+                        <UiText text="Mentor payout:" />
+                        {booking.payoutStatus} · {formatPKR(booking.mentorPayoutAmount || 0)}
                       </div>
                     ) : null}
                     {booking.meetingProvisioningStatus === 'FAILED' ? (
-                      <div className="text-xs font-medium text-rust dark:text-red-400">Zoom room setup failed.</div>
+                      <div className="text-xs font-medium text-rust dark:text-red-400"><UiText text={"Zoom room setup failed."} /></div>
                     ) : null}
                   </div>
 
@@ -2102,27 +2135,25 @@ export function Admin() {
                             variant="ghost"
                             onClick={() => updatePaymentBooking(booking._id, 'refund', { action: 'PROCESSING' })}
                           >
-                            Mark Processing
+                            <UiText text="Mark Processing" />
                           </Button>
                         ) : null}
                         <Button size="sm" variant="danger" onClick={() => recordRefund(booking)}>
-                          Record Refund
+                          <UiText text="Record Refund" />
                         </Button>
                         <Button
                           size="sm"
                           variant="ghost"
                           onClick={() => updatePaymentBooking(booking._id, 'refund', { action: 'REJECTED' })}
                         >
-                          Reject Refund
+                          <UiText text="Reject Refund" />
                         </Button>
                       </>
                     ) : null}
                     {booking.status === 'COMPLETED' &&
                     booking.paymentStatus === 'CONFIRMED' &&
                     booking.payoutStatus !== 'PAID' ? (
-                      <Button size="sm" onClick={() => recordPayout(booking)}>
-                        Record Mentor Payout
-                      </Button>
+                      <Button size="sm" onClick={() => recordPayout(booking)}> <UiText text={"Record Mentor Payout"} /> </Button>
                     ) : null}
                     {booking.meetingProvisioningStatus === 'FAILED' ? (
                       <Button
@@ -2130,8 +2161,7 @@ export function Admin() {
                         variant="ghost"
                         onClick={() => updatePaymentBooking(booking._id, 'meeting/retry', {})}
                       >
-                        <Video size={13} /> Retry Zoom Setup
-                      </Button>
+                        <Video size={13} /> <UiText text={"Retry Zoom Setup"} /> </Button>
                     ) : null}
                   </div>
                 </div>
@@ -2143,7 +2173,7 @@ export function Admin() {
                 booking.meetingProvisioningStatus !== 'FAILED'
             ) ? (
               <p className="py-3 text-sm text-ink/50 dark:text-sand/50">
-                No refunds or payouts currently require administrator action.
+                <UiText text="No refunds or payouts currently require administrator action." />
               </p>
             ) : null}
           </Panel>
@@ -2153,12 +2183,9 @@ export function Admin() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="font-serif text-lg font-bold text-pine dark:text-sand">
-                  Completed Consultations & Mentor Payout Ledger
+                  <UiText text="Completed Consultations & Mentor Payout Ledger" />
                 </h3>
-                <p className="text-xs text-ink/60 dark:text-sand/50">
-                  Institutional 15% platform commission and 85% mentor disbursement calculations across completed
-                  sessions.
-                </p>
+                <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Institutional 15% platform commission and 85% mentor disbursement calculations across completed sessions."} /> </p>
               </div>
               <Button
                 size="sm"
@@ -2168,7 +2195,7 @@ export function Admin() {
                 className="gap-1.5 text-xs"
               >
                 <Download size={14} />
-                {isExportingPayouts ? 'Exporting…' : 'Export Payout Ledger (JSON)'}
+                {isExportingPayouts ? <UiText text={"Exporting…"} /> : <UiText text={"Export Payout Ledger (JSON)"} />}
               </Button>
             </div>
 
@@ -2176,22 +2203,40 @@ export function Admin() {
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-line bg-sand/60 text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:border-white/10 dark:bg-white/5 dark:text-sand/50">
                   <tr>
-                    <th className="px-4 py-3">Session Date</th>
-                    <th className="px-4 py-3">Mentor</th>
-                    <th className="px-4 py-3">Founder</th>
-                    <th className="px-4 py-3">Gross Paid (PKR)</th>
-                    <th className="px-4 py-3">Platform Fee (15%)</th>
-                    <th className="px-4 py-3">Net Payout (85%)</th>
-                    <th className="px-4 py-3">Payout Status</th>
-                    <th className="px-4 py-3">Transfer Reference</th>
-                    <th className="px-4 py-3 text-right">Action</th>
+                    <th className="px-4 py-3">
+                      <UiText text="Session Date" />
+                    </th>
+                    <th className="px-4 py-3">
+                      <UiText text="Mentor" />
+                    </th>
+                    <th className="px-4 py-3">
+                      <UiText text="Founder" />
+                    </th>
+                    <th className="px-4 py-3">
+                      <UiText text="Gross Paid (PKR)" />
+                    </th>
+                    <th className="px-4 py-3">
+                      <UiText text="Platform Fee (15%)" />
+                    </th>
+                    <th className="px-4 py-3">
+                      <UiText text="Net Payout (85%)" />
+                    </th>
+                    <th className="px-4 py-3">
+                      <UiText text="Payout Status" />
+                    </th>
+                    <th className="px-4 py-3">
+                      <UiText text="Transfer Reference" />
+                    </th>
+                    <th className="px-4 py-3 text-right">
+                      <UiText text="Action" />
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line/60 dark:divide-white/5">
                   {paymentBookings.filter((b) => b.status === 'COMPLETED').length === 0 ? (
                     <tr>
                       <td colSpan={9} className="px-4 py-8 text-center text-ink/50 dark:text-sand/40">
-                        No completed consultations on ledger yet.
+                        <UiText text="No completed consultations on ledger yet." />
                       </td>
                     </tr>
                   ) : (
@@ -2239,10 +2284,12 @@ export function Admin() {
                             <td className="whitespace-nowrap px-4 py-3 text-right">
                               {!isSettled ? (
                                 <Button size="sm" onClick={() => recordPayout(booking)} className="text-xs">
-                                  Record Payout
+                                  <UiText text="Record Payout" />
                                 </Button>
                               ) : (
-                                <span className="text-[11px] text-ink/40 dark:text-sand/40">Settled</span>
+                                <span className="text-[11px] text-ink/40 dark:text-sand/40">
+                                  <UiText text="Settled" />
+                                </span>
                               )}
                             </td>
                           </tr>
@@ -2263,11 +2310,10 @@ export function Admin() {
         <section className="space-y-4">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
-              <h2 className="font-serif text-2xl font-bold dark:text-sand">Institutional Support Desk</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Triage founder inquiries, dispatch official responses via email, and maintain customer operational audit
-                trails.
-              </p>
+              <h2 className="font-serif text-2xl font-bold dark:text-sand">
+                <UiText text="Institutional Support Desk" />
+              </h2>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Triage founder inquiries, dispatch official responses via email, and maintain customer operational audit trails."} /> </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex rounded-full border border-line bg-paper p-1 dark:border-white/10 dark:bg-white/5">
@@ -2290,7 +2336,7 @@ export function Admin() {
                         : 'text-ink/60 hover:text-ink dark:text-sand/60 dark:hover:text-sand'
                     }`}
                   >
-                    {f.label} ({f.count})
+                    <UiText text={f.label} /> ({f.count})
                   </button>
                 ))}
               </div>
@@ -2299,12 +2345,12 @@ export function Admin() {
                 onChange={(e) => setTicketCategoryFilter(e.target.value)}
                 className={`${inputClass} w-36 py-1 text-xs`}
               >
-                <option value="ALL">All Categories</option>
-                <option value="general">General</option>
-                <option value="technical">Technical</option>
-                <option value="billing">Billing</option>
-                <option value="mentor">Mentor</option>
-                <option value="compliance">Compliance</option>
+                <option value="ALL"><UiText text={"All Categories"} /></option>
+                <option value="general"><UiText text={"General"} /></option>
+                <option value="technical"><UiText text={"Technical"} /></option>
+                <option value="billing"><UiText text={"Billing"} /></option>
+                <option value="mentor"><UiText text={"Mentor"} /></option>
+                <option value="compliance"><UiText text={"Compliance"} /></option>
               </select>
               <div className="relative w-44">
                 <Search size={14} className="absolute left-3 top-2.5 text-ink/40 dark:text-sand/40" />
@@ -2312,7 +2358,7 @@ export function Admin() {
                   type="text"
                   value={ticketSearch}
                   onChange={(e) => setTicketSearch(e.target.value)}
-                  placeholder="Search subject/email…"
+                  placeholder={translateStaticUi("Search subject/email…")}
                   className={`${inputClass} py-1.5 pl-8 text-xs`}
                 />
               </div>
@@ -2323,20 +2369,34 @@ export function Admin() {
             <table className="w-full text-left text-xs">
               <thead className="border-b border-line bg-sand/60 text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:border-white/10 dark:bg-white/5 dark:text-sand/50">
                 <tr>
-                  <th className="px-4 py-3">Date</th>
-                  <th className="px-4 py-3">Sender</th>
-                  <th className="px-4 py-3">Category</th>
-                  <th className="px-4 py-3">Subject & Message</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Replies</th>
-                  <th className="px-4 py-3 text-right">Action</th>
+                  <th className="px-4 py-3">
+                    <UiText text="Date" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Sender" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Category" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Subject & Message" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Status" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Replies" />
+                  </th>
+                  <th className="px-4 py-3 text-right">
+                    <UiText text="Action" />
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line/60 dark:divide-white/5">
                 {filteredTickets.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-ink/50 dark:text-sand/40">
-                      No support tickets found matching current criteria.
+                      <UiText text="No support tickets found matching current criteria." />
                     </td>
                   </tr>
                 ) : (
@@ -2392,7 +2452,7 @@ export function Admin() {
                           }
                           className="text-xs"
                         >
-                          View & Reply
+                          <UiText text="View & Reply" />
                         </Button>
                       </td>
                     </tr>
@@ -2412,11 +2472,9 @@ export function Admin() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
               <h2 className="font-serif text-2xl font-bold dark:text-sand">
-                Regional Outreach &amp; Field Engagements
+                <UiText text="Regional Outreach & Field Engagements" />
               </h2>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Coordinate SME field workshops, track provincial engagement, and monitor regional business enablement.
-              </p>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Coordinate SME field workshops, track provincial engagement, and monitor regional business enablement."} /> </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <select
@@ -2424,7 +2482,7 @@ export function Admin() {
                 onChange={(e) => setOutreachRegionFilter(e.target.value)}
                 className={`${inputClass} w-44 py-1.5 text-xs`}
               >
-                <option value="ALL">All Provinces / Regions</option>
+                <option value="ALL"><UiText text={"All Provinces / Regions"} /></option>
                 {regions.map((reg) => (
                   <option key={reg.id || reg._id} value={reg.id || reg._id}>
                     {reg.name}
@@ -2437,7 +2495,7 @@ export function Admin() {
                   type="text"
                   value={outreachSearch}
                   onChange={(e) => setOutreachSearch(e.target.value)}
-                  placeholder="Search title/venue…"
+                  placeholder={translateStaticUi("Search title/venue…")}
                   className={`${inputClass} py-1.5 pl-8 text-xs`}
                 />
               </div>
@@ -2461,7 +2519,8 @@ export function Admin() {
                 }
                 className="gap-1 text-xs"
               >
-                <Plus size={14} /> Schedule Event
+                <Plus size={14} />
+                <UiText text="Schedule Event" />
               </Button>
             </div>
           </div>
@@ -2470,23 +2529,39 @@ export function Admin() {
             <table className="w-full text-left text-xs">
               <thead className="border-b border-line bg-sand/60 text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:border-white/10 dark:bg-white/5 dark:text-sand/50">
                 <tr>
-                  <th className="px-4 py-3">Date</th>
-                  <th className="px-4 py-3">Event Title</th>
-                  <th className="px-4 py-3">Province / Region</th>
-                  <th className="px-4 py-3">Venue</th>
-                  <th className="px-4 py-3">Service Type</th>
-                  <th className="px-4 py-3">SMEs Impacted</th>
-                  <th className="px-4 py-3">Women-Led</th>
-                  <th className="px-4 py-3">Capacity</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3">
+                    <UiText text="Date" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Event Title" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Province / Region" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Venue" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Service Type" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="SMEs Impacted" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Women-Led" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Capacity" />
+                  </th>
+                  <th className="px-4 py-3 text-right">
+                    <UiText text="Actions" />
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line/60 dark:divide-white/5">
                 {filteredOutreachEvents.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-4 py-8 text-center text-ink/50 dark:text-sand/40">
-                      No outreach events found. Click "Schedule Event" to register an SME field engagement.
-                    </td>
+                    <td colSpan={9} className="px-4 py-8 text-center text-ink/50 dark:text-sand/40"> <UiText text={"No outreach events found. Click \"Schedule Event\" to register an SME field engagement."} /> </td>
                   </tr>
                 ) : (
                   filteredOutreachEvents.map((event) => (
@@ -2530,7 +2605,7 @@ export function Admin() {
                             }
                             className="text-xs"
                           >
-                            Edit
+                            <UiText text="Edit" />
                           </Button>
                           <Button
                             size="sm"
@@ -2558,14 +2633,14 @@ export function Admin() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-serif text-2xl font-bold dark:text-sand">Immutable Audit Trail</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Chronological record of sensitive operational events (roadmap generation, task answers, bookings, admin
-                role updates, and deletions).
-              </p>
+              <h2 className="font-serif text-2xl font-bold dark:text-sand">
+                <UiText text="Immutable Audit Trail" />
+              </h2>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Chronological record of sensitive operational events (roadmap generation, task answers, bookings, admin role updates, and deletions)."} /> </p>
             </div>
             <span className="text-xs font-mono text-ink/50 dark:text-sand/40">
-              Total Recorded Events: {auditLogs.length}
+              <UiText text="Total Recorded Events:" />
+              {auditLogs.length}
             </span>
           </div>
 
@@ -2574,59 +2649,59 @@ export function Admin() {
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-5">
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Action
+                  <UiText text="Action" />
                 </label>
                 <select
                   value={auditActionFilter}
                   onChange={(e) => setAuditActionFilter(e.target.value)}
                   className={`${inputClass} mt-1 py-1.5 text-xs`}
                 >
-                  <option value="">All Actions</option>
-                  <option value="ROADMAP_CREATED">ROADMAP_CREATED</option>
-                  <option value="ROADMAP_TASK_ANSWERED">ROADMAP_TASK_ANSWERED</option>
-                  <option value="ROADMAP_DELETED">ROADMAP_DELETED</option>
-                  <option value="USER_ROLE_CHANGED">USER_ROLE_CHANGED</option>
-                  <option value="MENTOR_APPLICATION_SUBMITTED">MENTOR_APPLICATION_SUBMITTED</option>
-                  <option value="MENTOR_APPROVED">MENTOR_APPROVED</option>
-                  <option value="MENTOR_REJECTED">MENTOR_REJECTED</option>
-                  <option value="CONSULTATION_BOOKING_CREATED">CONSULTATION_BOOKING_CREATED</option>
-                  <option value="OUTREACH_EVENT_CREATED">OUTREACH_EVENT_CREATED</option>
-                  <option value="OUTREACH_EVENT_UPDATED">OUTREACH_EVENT_UPDATED</option>
-                  <option value="OUTREACH_EVENT_DELETED">OUTREACH_EVENT_DELETED</option>
-                  <option value="USER_EXPORT_DATA">USER_EXPORT_DATA</option>
-                  <option value="USER_ACCOUNT_DELETED">USER_ACCOUNT_DELETED</option>
+                  <option value=""><UiText text={"All Actions"} /></option>
+                  <option value="ROADMAP_CREATED"><UiText text={"ROADMAP_CREATED"} /></option>
+                  <option value="ROADMAP_TASK_ANSWERED"><UiText text={"ROADMAP_TASK_ANSWERED"} /></option>
+                  <option value="ROADMAP_DELETED"><UiText text={"ROADMAP_DELETED"} /></option>
+                  <option value="USER_ROLE_CHANGED"><UiText text={"USER_ROLE_CHANGED"} /></option>
+                  <option value="MENTOR_APPLICATION_SUBMITTED"><UiText text={"MENTOR_APPLICATION_SUBMITTED"} /></option>
+                  <option value="MENTOR_APPROVED"><UiText text={"MENTOR_APPROVED"} /></option>
+                  <option value="MENTOR_REJECTED"><UiText text={"MENTOR_REJECTED"} /></option>
+                  <option value="CONSULTATION_BOOKING_CREATED"><UiText text={"CONSULTATION_BOOKING_CREATED"} /></option>
+                  <option value="OUTREACH_EVENT_CREATED"><UiText text={"OUTREACH_EVENT_CREATED"} /></option>
+                  <option value="OUTREACH_EVENT_UPDATED"><UiText text={"OUTREACH_EVENT_UPDATED"} /></option>
+                  <option value="OUTREACH_EVENT_DELETED"><UiText text={"OUTREACH_EVENT_DELETED"} /></option>
+                  <option value="USER_EXPORT_DATA"><UiText text={"USER_EXPORT_DATA"} /></option>
+                  <option value="USER_ACCOUNT_DELETED"><UiText text={"USER_ACCOUNT_DELETED"} /></option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Actor Email
+                  <UiText text="Actor Email" />
                 </label>
                 <input
                   type="text"
                   value={auditActorFilter}
                   onChange={(e) => setAuditActorFilter(e.target.value)}
-                  placeholder="Filter by email…"
+                  placeholder={translateStaticUi("Filter by email…")}
                   className={`${inputClass} mt-1 py-1.5 text-xs`}
                 />
               </div>
 
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Target (Type or ID)
+                  <UiText text="Target (Type or ID)" />
                 </label>
                 <input
                   type="text"
                   value={auditTargetFilter}
                   onChange={(e) => setAuditTargetFilter(e.target.value)}
-                  placeholder="e.g. Mentor or ID…"
+                  placeholder={translateStaticUi("e.g. Mentor or ID…")}
                   className={`${inputClass} mt-1 py-1.5 text-xs`}
                 />
               </div>
 
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Start Date
+                  <UiText text="Start Date" />
                 </label>
                 <input
                   type="date"
@@ -2638,7 +2713,7 @@ export function Admin() {
 
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  End Date
+                  <UiText text="End Date" />
                 </label>
                 <input
                   type="date"
@@ -2651,7 +2726,7 @@ export function Admin() {
 
             <div className="mt-3 flex items-center justify-end gap-2 border-t border-line/50 pt-3 dark:border-white/10">
               <Button size="sm" variant="ghost" onClick={handleResetAuditFilters} className="text-xs">
-                Reset Filters
+                <UiText text="Reset Filters" />
               </Button>
               <Button
                 size="sm"
@@ -2660,7 +2735,7 @@ export function Admin() {
                 disabled={isFilteringAudit}
                 className="text-xs"
               >
-                {isFilteringAudit ? 'Filtering…' : 'Apply Filters'}
+                {isFilteringAudit ? <UiText text={"Filtering…"} /> : <UiText text={"Apply Filters"} />}
               </Button>
             </div>
           </Panel>
@@ -2669,19 +2744,31 @@ export function Admin() {
             <table className="w-full text-left text-xs">
               <thead className="border-b border-line bg-sand/60 text-[11px] font-semibold uppercase tracking-wider text-ink/60 dark:border-white/10 dark:bg-white/5 dark:text-sand/50">
                 <tr>
-                  <th className="px-4 py-3">Timestamp (PKT)</th>
-                  <th className="px-4 py-3">Event Action</th>
-                  <th className="px-4 py-3">Actor</th>
-                  <th className="px-4 py-3">Target</th>
-                  <th className="px-4 py-3">IP Address</th>
-                  <th className="px-4 py-3">Details</th>
+                  <th className="px-4 py-3">
+                    <UiText text="Timestamp (PKT)" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Event Action" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Actor" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Target" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="IP Address" />
+                  </th>
+                  <th className="px-4 py-3">
+                    <UiText text="Details" />
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line/60 dark:divide-white/5">
                 {auditLogs.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="px-4 py-8 text-center text-ink/50 dark:text-sand/40">
-                      No audit events recorded yet.
+                      <UiText text="No audit events recorded yet." />
                     </td>
                   </tr>
                 ) : (
@@ -2727,11 +2814,9 @@ export function Admin() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-serif text-2xl font-bold dark:text-sand">
-                Integration Diagnostics &amp; Booking Gate
+                <UiText text="Integration Diagnostics & Booking Gate" />
               </h2>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Live verification of payment gateway, video provider, mailer, and institutional advisory parameters.
-              </p>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Live verification of payment gateway, video provider, mailer, and institutional advisory parameters."} /> </p>
             </div>
             <a
               href="/docs/SETUP_INTEGRATIONS.md"
@@ -2739,7 +2824,8 @@ export function Admin() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-4 py-2 text-xs font-semibold text-pine transition hover:border-pine dark:border-white/10 dark:bg-white/5 dark:text-moss"
             >
-              <ExternalLink size={13} /> Setup Instructions Guide
+              <ExternalLink size={13} />
+              <UiText text="Setup Instructions Guide" />
             </a>
           </div>
 
@@ -2753,23 +2839,23 @@ export function Admin() {
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider">Master Consultation Gate</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider">
+                  <UiText text="Master Consultation Gate" />
+                </span>
                 <h3 className="mt-1 font-serif text-lg font-bold">
                   {integrationStatus?.booking?.enabled
-                    ? 'Mentor Consultation Booking is LIVE'
-                    : 'Mentor Consultation Booking is currently PAUSED'}
+                    ? <UiText text={"Mentor Consultation Booking is LIVE"} />
+                    : <UiText text={"Mentor Consultation Booking is currently PAUSED"} />}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed opacity-90">
                   {integrationStatus?.booking?.enabled
-                    ? 'All required payment, video, terms, and payout policies are configured. Founders can select slots and proceed to hosted checkout.'
-                    : 'Booking remains disabled until every payment credential, meeting provider, public terms URL, and manual payout acknowledgment is active.'}
+                    ? <UiText text={"All required payment, video, terms, and payout policies are configured. Founders can select slots and proceed to hosted checkout."} />
+                    : <UiText text={"Booking remains disabled until every payment credential, meeting provider, public terms URL, and manual payout acknowledgment is active."} />}
                 </p>
 
                 {integrationStatus?.booking?.reasonsNotReady?.length > 0 && (
                   <div className="mt-3 space-y-1.5 border-t border-amber-500/20 pt-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider">
-                      Blocking Conditions Required to Enable:
-                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider"> <UiText text={"Blocking Conditions Required to Enable:"} /> </span>
                     <ul className="list-disc pl-5 text-xs space-y-1">
                       {integrationStatus.booking.reasonsNotReady.map((reason) => (
                         <li key={reason}>{reason}</li>
@@ -2796,7 +2882,7 @@ export function Admin() {
             {/* Card 1: JazzCash */}
             <Panel className="space-y-3 p-5">
               <div className="flex items-center justify-between">
-                <span className="font-serif text-sm font-bold dark:text-sand">JazzCash Checkout</span>
+                <span className="font-serif text-sm font-bold dark:text-sand"><UiText text={"JazzCash Checkout"} /></span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                     integrationStatus?.integrations?.jazzCash?.configured
@@ -2804,45 +2890,43 @@ export function Admin() {
                       : 'bg-rust/20 text-rust'
                   }`}
                 >
-                  {integrationStatus?.integrations?.jazzCash?.configured ? 'Configured' : 'Incomplete'}
+                  {integrationStatus?.integrations?.jazzCash?.configured ? <UiText text={"Configured"} /> : <UiText text={"Incomplete"} />}
                 </span>
               </div>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Merchant account credentials and return URL for hosted payment processing.
-              </p>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Merchant account credentials and return URL for hosted payment processing."} /> </p>
               <div className="space-y-1 border-t border-line/60 pt-2 text-[11px] font-mono dark:border-white/10">
                 <div className="flex justify-between">
-                  <span>Merchant ID:</span>
+                  <span><UiText text={"Merchant ID:"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.jazzCash?.details?.merchantIdConfigured ? 'Present' : 'Missing'}
+                    {integrationStatus?.integrations?.jazzCash?.details?.merchantIdConfigured ? <UiText text={"Present"} /> : <UiText text={"Missing"} />}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>API Password:</span>
+                  <span><UiText text={"API Password:"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.jazzCash?.details?.passwordConfigured ? 'Present' : 'Missing'}
+                    {integrationStatus?.integrations?.jazzCash?.details?.passwordConfigured ? <UiText text={"Present"} /> : <UiText text={"Missing"} />}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Integrity Salt:</span>
+                  <span><UiText text={"Integrity Salt:"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.jazzCash?.details?.saltConfigured ? 'Present' : 'Missing'}
+                    {integrationStatus?.integrations?.jazzCash?.details?.saltConfigured ? <UiText text={"Present"} /> : <UiText text={"Missing"} />}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Payment URL:</span>
+                  <span><UiText text={"Payment URL:"} /></span>
                   <span>
                     {integrationStatus?.integrations?.jazzCash?.details?.paymentUrlConfigured
-                      ? 'HTTPS set'
-                      : 'Check URL'}
+                      ? <UiText text={"HTTPS set"} />
+                      : <UiText text={"Check URL"} />}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Return API:</span>
+                  <span><UiText text={"Return API:"} /></span>
                   <span>
                     {integrationStatus?.integrations?.jazzCash?.details?.publicApiUrlConfigured
-                      ? 'HTTPS set'
-                      : 'Check URL'}
+                      ? <UiText text={"HTTPS set"} />
+                      : <UiText text={"Check URL"} />}
                   </span>
                 </div>
               </div>
@@ -2851,41 +2935,39 @@ export function Admin() {
             {/* Card 2: Zoom Meetings */}
             <Panel className="space-y-3 p-5">
               <div className="flex items-center justify-between">
-                <span className="font-serif text-sm font-bold dark:text-sand">Zoom Server OAuth</span>
+                <span className="font-serif text-sm font-bold dark:text-sand"><UiText text={"Zoom Server OAuth"} /></span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                     integrationStatus?.integrations?.zoom?.configured ? 'bg-moss/20 text-moss' : 'bg-rust/20 text-rust'
                   }`}
                 >
-                  {integrationStatus?.integrations?.zoom?.configured ? 'Configured' : 'Incomplete'}
+                  {integrationStatus?.integrations?.zoom?.configured ? <UiText text={"Configured"} /> : <UiText text={"Incomplete"} />}
                 </span>
               </div>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Server-to-Server OAuth app authorized to create waiting-room protected meetings.
-              </p>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Server-to-Server OAuth app authorized to create waiting-room protected meetings."} /> </p>
               <div className="space-y-1 border-t border-line/60 pt-2 text-[11px] font-mono dark:border-white/10">
                 <div className="flex justify-between">
-                  <span>Account ID:</span>
+                  <span><UiText text={"Account ID:"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.zoom?.details?.accountIdConfigured ? 'Present' : 'Missing'}
+                    {integrationStatus?.integrations?.zoom?.details?.accountIdConfigured ? <UiText text={"Present"} /> : <UiText text={"Missing"} />}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Client ID:</span>
+                  <span><UiText text={"Client ID:"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.zoom?.details?.clientIdConfigured ? 'Present' : 'Missing'}
+                    {integrationStatus?.integrations?.zoom?.details?.clientIdConfigured ? <UiText text={"Present"} /> : <UiText text={"Missing"} />}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Client Secret:</span>
+                  <span><UiText text={"Client Secret:"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.zoom?.details?.clientSecretConfigured ? 'Present' : 'Missing'}
+                    {integrationStatus?.integrations?.zoom?.details?.clientSecretConfigured ? <UiText text={"Present"} /> : <UiText text={"Missing"} />}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Host User ID:</span>
+                  <span><UiText text={"Host User ID:"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.zoom?.details?.hostUserIdConfigured ? 'Present' : 'Missing'}
+                    {integrationStatus?.integrations?.zoom?.details?.hostUserIdConfigured ? <UiText text={"Present"} /> : <UiText text={"Missing"} />}
                   </span>
                 </div>
               </div>
@@ -2896,8 +2978,8 @@ export function Admin() {
               <div className="flex items-center justify-between">
                 <span className="font-serif text-sm font-bold dark:text-sand">
                   {integrationStatus?.integrations?.smtp?.details?.gmailApiConfigured
-                    ? 'Gmail API (OAuth2)'
-                    : 'Email / OTP Mailer'}
+                    ? <UiText text={"Gmail API (OAuth2)"} />
+                    : <UiText text={"Email / OTP Mailer"} />}
                 </span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
@@ -2906,30 +2988,31 @@ export function Admin() {
                       : 'bg-brass/20 text-brass-ink dark:text-yellow-300'
                   }`}
                 >
-                  {integrationStatus?.integrations?.smtp?.configured ? 'Active Dispatch' : 'Database Logging'}
+                  {integrationStatus?.integrations?.smtp?.configured ? <UiText text={"Active Dispatch"} /> : <UiText text={"Database Logging"} />}
                 </span>
               </div>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Transactional email provider (Gmail API OAuth2 or SMTP) for OTP codes, password resets, and compliance
-                alerts.
-              </p>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Transactional email provider (Gmail API OAuth2 or SMTP) for OTP codes, password resets, and compliance alerts."} /> </p>
               <div className="space-y-1 border-t border-line/60 pt-2 text-[11px] font-mono dark:border-white/10">
                 <div className="flex justify-between">
-                  <span>Active Provider:</span>
+                  <span>
+                    <UiText text="Active Provider:" />
+                  </span>
                   <span>{integrationStatus?.integrations?.smtp?.details?.provider || 'none'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Gmail API (OAuth2):</span>
+                  <span><UiText text={"Gmail API (OAuth2):"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.smtp?.details?.gmailApiConfigured ? 'Configured' : 'Empty'}
+                    {integrationStatus?.integrations?.smtp?.details?.gmailApiConfigured ? <UiText text={"Configured"} /> : <UiText text={"Empty"} />}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>SMTP Fallback:</span>
-                  <span>{integrationStatus?.integrations?.smtp?.details?.hostConfigured ? 'Configured' : 'Empty'}</span>
+                  <span><UiText text={"SMTP Fallback:"} /></span>
+                  <span>{integrationStatus?.integrations?.smtp?.details?.hostConfigured ? <UiText text={"Configured"} /> : <UiText text={"Empty"} />}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>From Address:</span>
+                  <span>
+                    <UiText text="From Address:" />
+                  </span>
                   <span className="truncate max-w-[140px]">
                     {integrationStatus?.integrations?.smtp?.details?.fromAddress}
                   </span>
@@ -2940,7 +3023,9 @@ export function Admin() {
             {/* Card 4: Gemini AI Advisor */}
             <Panel className="space-y-3 p-5">
               <div className="flex items-center justify-between">
-                <span className="font-serif text-sm font-bold dark:text-sand">AI Business Advisor</span>
+                <span className="font-serif text-sm font-bold dark:text-sand">
+                  <UiText text="AI Business Advisor" />
+                </span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                     integrationStatus?.integrations?.aiAdvisor?.configured
@@ -2948,24 +3033,26 @@ export function Admin() {
                       : 'bg-brass/20 text-brass-ink dark:text-yellow-300'
                   }`}
                 >
-                  {integrationStatus?.integrations?.aiAdvisor?.configured ? 'Provider-Backed' : 'Institutional'}
+                  {integrationStatus?.integrations?.aiAdvisor?.configured ? <UiText text={"Provider-Backed"} /> : <UiText text={"Institutional"} />}
                 </span>
               </div>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Deep thinking advisory engine with automatic fallback to built-in intelligence.
-              </p>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Deep thinking advisory engine with automatic fallback to built-in intelligence."} /> </p>
               <div className="space-y-1 border-t border-line/60 pt-2 text-[11px] font-mono dark:border-white/10">
                 <div className="flex justify-between">
-                  <span>Provider:</span>
+                  <span>
+                    <UiText text="Provider:" />
+                  </span>
                   <span>{integrationStatus?.integrations?.aiAdvisor?.provider}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Active Model:</span>
+                  <span>
+                    <UiText text="Active Model:" />
+                  </span>
                   <span>{integrationStatus?.integrations?.aiAdvisor?.model}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>API Key:</span>
-                  <span>{integrationStatus?.integrations?.aiAdvisor?.configured ? 'Active' : 'Unconfigured'}</span>
+                  <span><UiText text={"API Key:"} /></span>
+                  <span>{integrationStatus?.integrations?.aiAdvisor?.configured ? <UiText text={"Active"} /> : <UiText text={"Unconfigured"} />}</span>
                 </div>
               </div>
             </Panel>
@@ -2973,7 +3060,9 @@ export function Admin() {
             {/* Card 5: Policy & Payout Terms */}
             <Panel className="space-y-3 p-5">
               <div className="flex items-center justify-between">
-                <span className="font-serif text-sm font-bold dark:text-sand">Operations Policies</span>
+                <span className="font-serif text-sm font-bold dark:text-sand">
+                  <UiText text="Operations Policies" />
+                </span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                     integrationStatus?.integrations?.policy?.configured
@@ -2981,21 +3070,19 @@ export function Admin() {
                       : 'bg-rust/20 text-rust'
                   }`}
                 >
-                  {integrationStatus?.integrations?.policy?.configured ? 'Compliant' : 'Action Required'}
+                  {integrationStatus?.integrations?.policy?.configured ? <UiText text={"Compliant"} /> : <UiText text={"Action Required"} />}
                 </span>
               </div>
-              <p className="text-xs text-ink/60 dark:text-sand/50">
-                Legal cancellation policies and manual payout acknowledgment.
-              </p>
+              <p className="text-xs text-ink/60 dark:text-sand/50"> <UiText text={"Legal cancellation policies and manual payout acknowledgment."} /> </p>
               <div className="space-y-1 border-t border-line/60 pt-2 text-[11px] font-mono dark:border-white/10">
                 <div className="flex justify-between">
-                  <span>Terms URL:</span>
-                  <span>{integrationStatus?.integrations?.policy?.termsUrlConfigured ? 'Published' : 'Missing'}</span>
+                  <span><UiText text={"Terms URL:"} /></span>
+                  <span>{integrationStatus?.integrations?.policy?.termsUrlConfigured ? <UiText text={"Published"} /> : <UiText text={"Missing"} />}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Manual Payouts Flag:</span>
+                  <span><UiText text={"Manual Payouts Flag:"} /></span>
                   <span>
-                    {integrationStatus?.integrations?.policy?.manualPayoutsConfirmed ? 'Confirmed' : 'Pending'}
+                    {integrationStatus?.integrations?.policy?.manualPayoutsConfirmed ? <UiText text={"Confirmed"} /> : <UiText text={"Pending"} />}
                   </span>
                 </div>
               </div>
@@ -3013,7 +3100,9 @@ export function Admin() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl bg-paper p-6 shadow-xl dark:bg-pine-card border border-line dark:border-white/10">
             <div className="flex items-center justify-between pb-3 border-b border-line dark:border-white/10">
-              <h3 className="font-serif text-lg font-bold text-rust dark:text-red-400">Reject Mentor Application</h3>
+              <h3 className="font-serif text-lg font-bold text-rust dark:text-red-400">
+                <UiText text="Reject Mentor Application" />
+              </h3>
               <button
                 onClick={() => setRejectingMentorModal(null)}
                 className="rounded-full p-1 text-ink/40 hover:text-ink dark:text-sand/40 dark:hover:text-sand"
@@ -3022,25 +3111,20 @@ export function Admin() {
               </button>
             </div>
             <form onSubmit={handleConfirmRejectMentor} className="mt-4 space-y-4">
-              <p className="text-xs text-ink/70 dark:text-sand/70">
-                Rejecting application for <strong>{rejectingMentorModal.mentorName}</strong>. An official notification
-                email will be dispatched containing the reason provided below.
-              </p>
+              <p className="text-xs text-ink/70 dark:text-sand/70"> <UiText text={"Rejecting application for"} /> <strong>{rejectingMentorModal.mentorName}</strong><UiText text={". An official notification email will be dispatched containing the reason provided below."} /> </p>
               {rejectingMentorModal.error && (
                 <div className="rounded-xl border border-rust/30 bg-rust/10 p-2.5 text-xs text-rust dark:text-red-300">
                   {rejectingMentorModal.error}
                 </div>
               )}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Rejection Reason (Required, min 5 chars)
-                </label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60"> <UiText text={"Rejection Reason (Required, min 5 chars)"} /> </label>
                 <textarea
                   value={rejectingMentorModal.reason}
                   onChange={(e) => setRejectingMentorModal((prev) => ({ ...prev, reason: e.target.value, error: '' }))}
                   rows={4}
                   required
-                  placeholder="Explain why the application was rejected or what credentials/information are required…"
+                  placeholder={translateStaticUi("Explain why the application was rejected or what credentials/information are required…")}
                   className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-rust dark:border-white/10 dark:bg-white/5 dark:text-sand"
                 />
               </div>
@@ -3052,7 +3136,7 @@ export function Admin() {
                   onClick={() => setRejectingMentorModal(null)}
                   className="text-xs"
                 >
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button
                   type="submit"
@@ -3061,7 +3145,7 @@ export function Admin() {
                   disabled={rejectingMentorModal.isSubmitting}
                   className="text-xs"
                 >
-                  {rejectingMentorModal.isSubmitting ? 'Rejecting…' : 'Confirm Rejection'}
+                  {rejectingMentorModal.isSubmitting ? <UiText text={"Rejecting…"} /> : <UiText text={"Confirm Rejection"} />}
                 </Button>
               </div>
             </form>
@@ -3074,7 +3158,7 @@ export function Admin() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl bg-paper p-6 shadow-xl dark:bg-pine-card border border-line dark:border-white/10">
             <div className="flex items-center justify-between pb-3 border-b border-line dark:border-white/10">
-              <h3 className="font-serif text-lg font-bold text-pine dark:text-sand">Record Mentor Payout</h3>
+              <h3 className="font-serif text-lg font-bold text-pine dark:text-sand"><UiText text={"Record Mentor Payout"} /></h3>
               <button
                 onClick={() => setPayoutModalBooking(null)}
                 className="rounded-full p-1 text-ink/40 hover:text-ink dark:text-sand/40 dark:hover:text-sand"
@@ -3085,23 +3169,25 @@ export function Admin() {
             <form onSubmit={handleConfirmPayout} className="mt-4 space-y-4">
               <div className="rounded-xl bg-sand/40 p-3 text-xs space-y-1.5 dark:bg-white/5">
                 <div className="flex justify-between">
-                  <span className="text-ink/60 dark:text-sand/60">Mentor:</span>
+                  <span className="text-ink/60 dark:text-sand/60">
+                    <UiText text="Mentor:" />
+                  </span>
                   <span className="font-medium text-ink dark:text-sand">{payoutModalBooking.booking.mentor?.name}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink/60 dark:text-sand/60">Gross Paid:</span>
+                  <span className="text-ink/60 dark:text-sand/60"><UiText text={"Gross Paid:"} /></span>
                   <span className="font-mono font-medium text-ink dark:text-sand">
                     {formatPKR(payoutModalBooking.booking.amountPaid || 0)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink/60 dark:text-sand/60">Platform Fee (15%):</span>
+                  <span className="text-ink/60 dark:text-sand/60"><UiText text={"Platform Fee (15%):"} /></span>
                   <span className="font-mono text-ink/55 dark:text-sand/50">
                     {formatPKR(Math.round((payoutModalBooking.booking.amountPaid || 0) * 0.15))}
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-line/50 pt-1.5 font-bold dark:border-white/10">
-                  <span className="text-pine dark:text-moss">Net Mentor Payout (85%):</span>
+                  <span className="text-pine dark:text-moss"><UiText text={"Net Mentor Payout (85%):"} /></span>
                   <span className="font-mono text-pine dark:text-moss">
                     {formatPKR(
                       payoutModalBooking.booking.mentorPayoutAmount ||
@@ -3118,15 +3204,13 @@ export function Admin() {
               )}
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Bank / JazzCash Transfer Reference
-                </label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60"> <UiText text={"Bank / JazzCash Transfer Reference"} /> </label>
                 <input
                   type="text"
                   value={payoutModalBooking.reference}
                   onChange={(e) => setPayoutModalBooking((prev) => ({ ...prev, reference: e.target.value, error: '' }))}
                   required
-                  placeholder="e.g. PK-IBAN-TRX-948102"
+                  placeholder={translateStaticUi("e.g. PK-IBAN-TRX-948102")}
                   className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand"
                 />
               </div>
@@ -3139,7 +3223,7 @@ export function Admin() {
                   onClick={() => setPayoutModalBooking(null)}
                   className="text-xs"
                 >
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button
                   type="submit"
@@ -3148,7 +3232,7 @@ export function Admin() {
                   disabled={payoutModalBooking.isSubmitting}
                   className="text-xs"
                 >
-                  {payoutModalBooking.isSubmitting ? 'Recording…' : 'Confirm Settlement'}
+                  {payoutModalBooking.isSubmitting ? <UiText text={"Recording…"} /> : <UiText text={"Confirm Settlement"} />}
                 </Button>
               </div>
             </form>
@@ -3161,7 +3245,7 @@ export function Admin() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl bg-paper p-6 shadow-xl dark:bg-pine-card border border-line dark:border-white/10">
             <div className="flex items-center justify-between pb-3 border-b border-line dark:border-white/10">
-              <h3 className="font-serif text-lg font-bold text-rust dark:text-red-400">Record Session Refund</h3>
+              <h3 className="font-serif text-lg font-bold text-rust dark:text-red-400"><UiText text={"Record Session Refund"} /></h3>
               <button
                 onClick={() => setRefundModalBooking(null)}
                 className="rounded-full p-1 text-ink/40 hover:text-ink dark:text-sand/40 dark:hover:text-sand"
@@ -3172,20 +3256,27 @@ export function Admin() {
             <form onSubmit={handleConfirmRefund} className="mt-4 space-y-4">
               <div className="rounded-xl bg-sand/40 p-3 text-xs space-y-1.5 dark:bg-white/5">
                 <div className="flex justify-between">
-                  <span className="text-ink/60 dark:text-sand/60">Founder:</span>
+                  <span className="text-ink/60 dark:text-sand/60">
+                    <UiText text="Founder:" />
+                  </span>
                   <span className="font-medium text-ink dark:text-sand">
                     {refundModalBooking.booking.founder?.name}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink/60 dark:text-sand/60">Refund Amount:</span>
+                  <span className="text-ink/60 dark:text-sand/60">
+                    <UiText text="Refund Amount:" />
+                  </span>
                   <span className="font-mono font-bold text-rust dark:text-red-300">
                     {formatPKR(refundModalBooking.booking.amountPaid || 0)}
                   </span>
                 </div>
                 {refundModalBooking.booking.refundReason && (
                   <div className="border-t border-line/50 pt-1 text-[11px] text-ink/70 dark:border-white/10 dark:text-sand/70">
-                    <span className="font-semibold">Reason:</span> {refundModalBooking.booking.refundReason}
+                    <span className="font-semibold">
+                      <UiText text="Reason:" />
+                    </span>{' '}
+                    {refundModalBooking.booking.refundReason}
                   </div>
                 )}
               </div>
@@ -3197,15 +3288,13 @@ export function Admin() {
               )}
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Payment Gateway / Bank Refund Reference
-                </label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60"> <UiText text={"Payment Gateway / Bank Refund Reference"} /> </label>
                 <input
                   type="text"
                   value={refundModalBooking.reference}
                   onChange={(e) => setRefundModalBooking((prev) => ({ ...prev, reference: e.target.value, error: '' }))}
                   required
-                  placeholder="e.g. JC-REFUND-8201948"
+                  placeholder={translateStaticUi("e.g. JC-REFUND-8201948")}
                   className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-rust dark:border-white/10 dark:bg-white/5 dark:text-sand"
                 />
               </div>
@@ -3218,7 +3307,7 @@ export function Admin() {
                   onClick={() => setRefundModalBooking(null)}
                   className="text-xs"
                 >
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button
                   type="submit"
@@ -3227,7 +3316,7 @@ export function Admin() {
                   disabled={refundModalBooking.isSubmitting}
                   className="text-xs"
                 >
-                  {refundModalBooking.isSubmitting ? 'Recording…' : 'Record Refund'}
+                  {refundModalBooking.isSubmitting ? <UiText text={"Recording…"} /> : <UiText text={"Record Refund"} />}
                 </Button>
               </div>
             </form>
@@ -3242,10 +3331,12 @@ export function Admin() {
             <div className="flex items-center justify-between pb-3 border-b border-line dark:border-white/10">
               <div>
                 <h3 className="font-serif text-lg font-bold text-pine dark:text-sand">
-                  Support Ticket: {activeTicketModal.ticket.subject}
+                  <UiText text="Support Ticket:" />
+                  {activeTicketModal.ticket.subject}
                 </h3>
                 <div className="text-xs text-ink/50 dark:text-sand/50">
-                  From {activeTicketModal.ticket.name || activeTicketModal.ticket.senderName} (
+                  <UiText text="From" />
+                  {activeTicketModal.ticket.name || activeTicketModal.ticket.senderName} (
                   {activeTicketModal.ticket.email || activeTicketModal.ticket.senderEmail}) ·{' '}
                   {new Date(activeTicketModal.ticket.createdAt).toLocaleString()}
                 </div>
@@ -3261,8 +3352,7 @@ export function Admin() {
             <form onSubmit={handleSaveTicketReply} className="mt-4 space-y-4">
               {/* Original User Inquiry */}
               <div className="rounded-xl bg-sand/40 p-4 dark:bg-white/5">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                  Original Message ({activeTicketModal.ticket.category})
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/50"> <UiText text={"Original Message ("} />{activeTicketModal.ticket.category})
                 </div>
                 <p className="mt-1 whitespace-pre-wrap text-xs text-ink/80 dark:text-sand/80">
                   {activeTicketModal.ticket.message}
@@ -3272,8 +3362,7 @@ export function Admin() {
               {/* Message Thread History */}
               {activeTicketModal.ticket.replies && activeTicketModal.ticket.replies.length > 0 && (
                 <div className="space-y-2">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                    Previous Replies ({activeTicketModal.ticket.replies.length})
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/50"> <UiText text={"Previous Replies ("} />{activeTicketModal.ticket.replies.length})
                   </div>
                   {activeTicketModal.ticket.replies.map((rep, idx) => (
                     <div
@@ -3281,7 +3370,7 @@ export function Admin() {
                       className="rounded-xl border border-line/60 bg-paper/80 p-3 text-xs dark:border-white/10 dark:bg-white/[0.03]"
                     >
                       <div className="flex items-center justify-between text-[11px] text-ink/50 dark:text-sand/50">
-                        <span>Admin ({rep.authorEmail})</span>
+                        <span><UiText text={"Admin ("} />{rep.authorEmail})</span>
                         <span>{new Date(rep.sentAt).toLocaleString()}</span>
                       </div>
                       <p className="mt-1 whitespace-pre-wrap text-ink/80 dark:text-sand/80">{rep.message}</p>
@@ -3299,27 +3388,27 @@ export function Admin() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    Ticket Status
+                    <UiText text="Ticket Status" />
                   </label>
                   <select
                     value={activeTicketModal.status}
                     onChange={(e) => setActiveTicketModal((prev) => ({ ...prev, status: e.target.value }))}
                     className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand"
                   >
-                    <option value="OPEN">OPEN</option>
-                    <option value="IN_PROGRESS">IN_PROGRESS</option>
-                    <option value="RESOLVED">RESOLVED</option>
+                    <option value="OPEN"><UiText text={"OPEN"} /></option>
+                    <option value="IN_PROGRESS"><UiText text={"IN_PROGRESS"} /></option>
+                    <option value="RESOLVED"><UiText text={"RESOLVED"} /></option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    Admin Internal Notes (Private)
+                    <UiText text="Admin Internal Notes (Private)" />
                   </label>
                   <input
                     type="text"
                     value={activeTicketModal.adminNotes}
                     onChange={(e) => setActiveTicketModal((prev) => ({ ...prev, adminNotes: e.target.value }))}
-                    placeholder="Optional notes visible to admins only…"
+                    placeholder={translateStaticUi("Optional notes visible to admins only…")}
                     className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand"
                   />
                 </div>
@@ -3327,13 +3416,13 @@ export function Admin() {
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Dispatch Email Reply to User
+                  <UiText text="Dispatch Email Reply to User" />
                 </label>
                 <textarea
                   value={activeTicketModal.replyMessage}
                   onChange={(e) => setActiveTicketModal((prev) => ({ ...prev, replyMessage: e.target.value }))}
                   rows={4}
-                  placeholder="Draft official response to send to customer… (leave empty if only updating status/notes)"
+                  placeholder={translateStaticUi("Draft official response to send to customer… (leave empty if only updating status/notes)")}
                   className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand"
                 />
               </div>
@@ -3346,7 +3435,7 @@ export function Admin() {
                   onClick={() => setActiveTicketModal(null)}
                   className="text-xs"
                 >
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button
                   type="submit"
@@ -3356,7 +3445,7 @@ export function Admin() {
                   className="gap-1 text-xs"
                 >
                   <Send size={13} />
-                  {activeTicketModal.isSubmitting ? 'Saving…' : 'Save & Dispatch'}
+                  {activeTicketModal.isSubmitting ? <UiText text={"Saving…"} /> : <UiText text={"Save & Dispatch"} />}
                 </Button>
               </div>
             </form>
@@ -3370,7 +3459,7 @@ export function Admin() {
           <div className="w-full max-w-lg rounded-2xl bg-paper p-6 shadow-xl dark:bg-pine-card border border-line dark:border-white/10">
             <div className="flex items-center justify-between pb-3 border-b border-line dark:border-white/10">
               <h3 className="font-serif text-lg font-bold text-pine dark:text-sand">
-                {editingOutreachModal.id ? 'Edit Outreach Event' : 'Schedule SME Field Outreach'}
+                {editingOutreachModal.id ? <UiText text={"Edit Outreach Event"} /> : <UiText text={"Schedule SME Field Outreach"} />}
               </h3>
               <button
                 onClick={() => setEditingOutreachModal(null)}
@@ -3388,14 +3477,14 @@ export function Admin() {
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Event Title
+                  <UiText text="Event Title" />
                 </label>
                 <input
                   type="text"
                   value={editingOutreachModal.title}
                   onChange={(e) => setEditingOutreachModal((prev) => ({ ...prev, title: e.target.value }))}
                   required
-                  placeholder="e.g. Sialkot Export Readiness Clinic"
+                  placeholder={translateStaticUi("e.g. Sialkot Export Readiness Clinic")}
                   className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand"
                 />
               </div>
@@ -3403,7 +3492,7 @@ export function Admin() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    Province / Region
+                    <UiText text="Province / Region" />
                   </label>
                   <select
                     value={editingOutreachModal.regionId}
@@ -3419,18 +3508,18 @@ export function Admin() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    Service Type
+                    <UiText text="Service Type" />
                   </label>
                   <select
                     value={editingOutreachModal.serviceType}
                     onChange={(e) => setEditingOutreachModal((prev) => ({ ...prev, serviceType: e.target.value }))}
                     className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand"
                   >
-                    <option value="workshop">Workshop</option>
-                    <option value="advisory">Advisory</option>
-                    <option value="feasibility_clinic">Feasibility Clinic</option>
-                    <option value="training">Training</option>
-                    <option value="cluster_visit">Cluster Visit</option>
+                    <option value="workshop"><UiText text={"Workshop"} /></option>
+                    <option value="advisory"><UiText text={"Advisory"} /></option>
+                    <option value="feasibility_clinic"><UiText text={"Feasibility Clinic"} /></option>
+                    <option value="training"><UiText text={"Training"} /></option>
+                    <option value="cluster_visit"><UiText text={"Cluster Visit"} /></option>
                   </select>
                 </div>
               </div>
@@ -3438,19 +3527,19 @@ export function Admin() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    Venue
+                    <UiText text="Venue" />
                   </label>
                   <input
                     type="text"
                     value={editingOutreachModal.venue}
                     onChange={(e) => setEditingOutreachModal((prev) => ({ ...prev, venue: e.target.value }))}
-                    placeholder="e.g. Sialkot Chamber of Commerce Hall"
+                    placeholder={translateStaticUi("e.g. Sialkot Chamber of Commerce Hall")}
                     className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    Event Date
+                    <UiText text="Event Date" />
                   </label>
                   <input
                     type="date"
@@ -3465,7 +3554,7 @@ export function Admin() {
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    SME Count
+                    <UiText text="SME Count" />
                   </label>
                   <input
                     type="number"
@@ -3477,7 +3566,7 @@ export function Admin() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    Women-Led SMEs
+                    <UiText text="Women-Led SMEs" />
                   </label>
                   <input
                     type="number"
@@ -3489,7 +3578,7 @@ export function Admin() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                    Attendee Cap
+                    <UiText text="Attendee Cap" />
                   </label>
                   <input
                     type="number"
@@ -3503,13 +3592,13 @@ export function Admin() {
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Event Notes / Deliverables
+                  <UiText text="Event Notes / Deliverables" />
                 </label>
                 <textarea
                   value={editingOutreachModal.notes}
                   onChange={(e) => setEditingOutreachModal((prev) => ({ ...prev, notes: e.target.value }))}
                   rows={2}
-                  placeholder="Workshop summary, speaker details, or agenda items…"
+                  placeholder={translateStaticUi("Workshop summary, speaker details, or agenda items…")}
                   className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs text-ink outline-none focus:border-pine dark:border-white/10 dark:bg-white/5 dark:text-sand"
                 />
               </div>
@@ -3522,7 +3611,7 @@ export function Admin() {
                   onClick={() => setEditingOutreachModal(null)}
                   className="text-xs"
                 >
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button
                   type="submit"
@@ -3531,7 +3620,7 @@ export function Admin() {
                   disabled={editingOutreachModal.isSubmitting}
                   className="text-xs"
                 >
-                  {editingOutreachModal.isSubmitting ? 'Saving…' : 'Save Event'}
+                  {editingOutreachModal.isSubmitting ? <UiText text={"Saving…"} /> : <UiText text={"Save Event"} />}
                 </Button>
               </div>
             </form>
@@ -3543,14 +3632,13 @@ export function Admin() {
       {deletingOutreachEvent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm">
           <div className="w-full max-w-sm rounded-2xl bg-paper p-6 shadow-xl dark:bg-pine-card border border-line dark:border-white/10">
-            <h3 className="font-serif text-lg font-bold text-rust dark:text-red-400">Delete Outreach Event</h3>
-            <p className="mt-2 text-xs text-ink/70 dark:text-sand/70">
-              Are you sure you want to remove <strong>{deletingOutreachEvent.title}</strong>? This will permanently
-              delete the event record and log an operational audit action.
-            </p>
+            <h3 className="font-serif text-lg font-bold text-rust dark:text-red-400">
+              <UiText text="Delete Outreach Event" />
+            </h3>
+            <p className="mt-2 text-xs text-ink/70 dark:text-sand/70"> <UiText text={"Are you sure you want to remove"} /> <strong>{deletingOutreachEvent.title}</strong><UiText text={"? This will permanently delete the event record and log an operational audit action."} /> </p>
             <div className="mt-4 flex items-center justify-end gap-2">
               <Button size="sm" variant="ghost" onClick={() => setDeletingOutreachEvent(null)} className="text-xs">
-                Cancel
+                <UiText text="Cancel" />
               </Button>
               <Button
                 size="sm"
@@ -3558,7 +3646,7 @@ export function Admin() {
                 onClick={() => handleDeleteOutreachEvent(deletingOutreachEvent.id)}
                 className="text-xs"
               >
-                Delete
+                <UiText text="Delete" />
               </Button>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useRef, useState } from 'react'
 import { Printer, RotateCcw } from 'lucide-react'
 import { Button, Field, inputClass } from './ui'
@@ -30,6 +31,7 @@ function ReportBody({ body }) {
 }
 
 export function ReportEditor({ title, body, onSave, onDownload, busy = false }) {
+  const { tr: translateStaticUi } = useI18n()
   const [name, setName] = useState(title)
   const [draft, setDraft] = useState(body)
   const [byline, setByline] = useState('')
@@ -57,13 +59,11 @@ export function ReportEditor({ title, body, onSave, onDownload, busy = false }) 
     }
   }
   return (
-    <section aria-label="PDF editor" className="min-w-0 space-y-4 border-t border-line pt-5 dark:border-white/15">
+    <section aria-label={translateStaticUi("PDF editor")} className="min-w-0 space-y-4 border-t border-line pt-5 dark:border-white/15">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-serif text-2xl">Edit your document</h2>
+        <h2 className="font-serif text-2xl"><UiText text={"Edit your document"} /></h2>
         <Button size="sm" variant="ghost" disabled={!changed} onClick={reset}>
-          <RotateCcw size={14} />
-          Restore original
-        </Button>
+          <RotateCcw size={14} /> <UiText text={"Restore original"} /> </Button>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="min-w-0 space-y-3">
@@ -103,21 +103,19 @@ export function ReportEditor({ title, body, onSave, onDownload, busy = false }) 
               </select>
             </Field>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={dated} onChange={(e) => setDated(e.target.checked)} />
-              Show today’s date
-            </label>
+              <input type="checkbox" checked={dated} onChange={(e) => setDated(e.target.checked)} /> <UiText text={"Show today’s date"} /> </label>
           </div>
         </div>
         <div className="min-w-0 rounded-2xl bg-black/5 p-3 dark:bg-white/10">
           <div className="mb-3 flex flex-wrap justify-between gap-2 px-1 text-xs">
-            <strong>Print preview</strong>
-            <span>{draft.trim().split(/\s+/).filter(Boolean).length} words</span>
+            <strong><UiText text={"Print preview"} /></strong>
+            <span>{draft.trim().split(/\s+/).filter(Boolean).length} <UiText text={"words"} /></span>
           </div>
           <div
             className="max-h-[36rem] overflow-y-auto rounded-sm shadow-sm"
             tabIndex={0}
             role="region"
-            aria-label="Document preview"
+            aria-label={translateStaticUi("Document preview")}
           >
             <article ref={page} className="report-paper" style={{ '--report-accent': accents[accent] }}>
               <header>
@@ -145,33 +143,27 @@ export function ReportEditor({ title, body, onSave, onDownload, busy = false }) 
       </div>
       <p className="text-xs leading-5">
         {onSave
-          ? 'Shared documents keep the title and text. Colour, author and date appear only in the PDF.'
-          : 'Editing this copy leaves your roadmap answers unchanged.'}{' '}
-        Choose “Save as PDF” in the print window.
-      </p>
-      {!ready && <p role="alert">Add a title and some text to continue.</p>}
+          ? <UiText text={"Shared documents keep the title and text. Colour, author and date appear only in the PDF."} />
+          : <UiText text={"Editing this copy leaves your roadmap answers unchanged."} />}{' '} <UiText text={"Choose “Save as PDF” in the print window."} /> </p>
+      {!ready && <p role="alert"><UiText text={"Add a title and some text to continue."} /></p>}
       {onSave && draft.length > 16000 && (
-        <p role="alert">Shorten the draft to 16,000 characters to share it. You can still print the full copy.</p>
+        <p role="alert"><UiText text={"Shorten the draft to 16,000 characters to share it. You can still print the full copy."} /></p>
       )}
       {error && <p role="alert">{error}</p>}
       <div className="flex flex-wrap gap-3">
         <Button disabled={!ready} onClick={print}>
           <Printer size={16} />
-          Print or save PDF
+          <UiText text="Print or save PDF" />
         </Button>
         {onDownload && (
-          <Button variant="ghost" disabled={!ready} onClick={() => onDownload(name, draft)}>
-            Download text
-          </Button>
+          <Button variant="ghost" disabled={!ready} onClick={() => onDownload(name, draft)}> <UiText text={"Download text"} /> </Button>
         )}
         {onSave && (
           <Button
             variant="secondary"
             disabled={busy || !ready || draft.length > 16000}
             onClick={() => onSave(name, draft)}
-          >
-            Save to shared documents
-          </Button>
+          > <UiText text={"Save to shared documents"} /> </Button>
         )}
       </div>
     </section>

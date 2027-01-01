@@ -1,3 +1,4 @@
+import { UiText } from '../context/I18nContext'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Layers } from 'lucide-react'
@@ -28,7 +29,7 @@ export function Studies() {
   }, [])
 
   if (error) return <Notice>{error}</Notice>
-  if (!templates) return <p className="text-sm text-ink/60 dark:text-sand/50">Loading sector studies…</p>
+  if (!templates) return <p className="text-sm text-ink/60 dark:text-sand/50"><UiText text={"Loading sector studies…"} /></p>
 
   const activeLevelProfile = businessLevels[selectedLevel] || BUSINESS_LEVEL_PROFILES[selectedLevel]
 
@@ -41,22 +42,16 @@ export function Studies() {
         noindex
       />
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80">
-          Resource Library
-        </p>
-        <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">Sector studies & business models</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink/70 dark:text-sand/60">
-          Switch between Micro, Small, Medium, and Large business levels below to inspect legal structures, team sizing,
-          live CapEx benchmarks, and each sector’s 9-block Business Model Canvas.
-        </p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80"> <UiText text={"Resource Library"} /> </p>
+        <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100"><UiText text={"Sector studies & business models"} /></h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink/70 dark:text-sand/60"> <UiText text={"Switch between Micro, Small, Medium, and Large business levels below to inspect legal structures, team sizing, live CapEx benchmarks, and each sector’s 9-block Business Model Canvas."} /> </p>
       </div>
 
       {/* Business Level Selector & Governance Summary */}
       <Panel className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-pine dark:text-moss">
-            <Layers size={14} /> Select Business Scale Level
-          </div>
+            <Layers size={14} /> <UiText text={"Select Business Scale Level"} /> </div>
           <div className="flex flex-wrap gap-2">
             {BUSINESS_LEVEL_ORDER.map((lvlKey) => {
               const lvl = businessLevels[lvlKey] || BUSINESS_LEVEL_PROFILES[lvlKey]
@@ -87,16 +82,12 @@ export function Studies() {
             <p className="mt-1 leading-relaxed text-ink dark:text-sand/85">{activeLevelProfile.summary}</p>
           </div>
           <div>
-            <div className="font-semibold uppercase tracking-wider text-ink/55 dark:text-sand/50">
-              Recommended Entity & Team
-            </div>
+            <div className="font-semibold uppercase tracking-wider text-ink/55 dark:text-sand/50"> <UiText text={"Recommended Entity & Team"} /> </div>
             <p className="mt-1 text-ink dark:text-sand/90">{activeLevelProfile.recommendedLegalEntity}</p>
             <p className="mt-1 font-mono text-[11px] text-pine dark:text-moss">{activeLevelProfile.teamBand}</p>
           </div>
           <div>
-            <div className="font-semibold uppercase tracking-wider text-ink/55 dark:text-sand/50">
-              Governance & Capital Mix
-            </div>
+            <div className="font-semibold uppercase tracking-wider text-ink/55 dark:text-sand/50"> <UiText text={"Governance & Capital Mix"} /> </div>
             <p className="mt-1 text-ink dark:text-sand/90">{activeLevelProfile.financingMix}</p>
             <p className="mt-1 text-[11px] text-ink/70 dark:text-sand/65">{activeLevelProfile.governanceAndControls}</p>
           </div>
@@ -116,10 +107,9 @@ export function Studies() {
                 {benchmark ? <Viability value={benchmark.viability} /> : null}
               </div>
 
-              <h2 className="mt-2 font-serif text-2xl dark:text-sand">{template.title}</h2>
+              <h2 className="mt-2 font-serif text-2xl dark:text-sand"><UiText text={template.title} /></h2>
               {template.businessModel?.archetype ? (
-                <div className="mt-1 text-xs font-medium text-pine dark:text-moss">
-                  Model: {template.businessModel.archetype}
+                <div className="mt-1 text-xs font-medium text-pine dark:text-moss"> <UiText text={"Model:"} /> {template.businessModel.archetype}
                 </div>
               ) : null}
               <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/70 dark:text-sand/60">{template.summary}</p>
@@ -129,32 +119,38 @@ export function Studies() {
                   <div className="font-semibold text-pine dark:text-moss">{playbook.headline}</div>
                   <p className="mt-1 text-ink/75 dark:text-sand/75">{playbook.positioning}</p>
                   <p className="mt-1 text-[11px] text-ink/60 dark:text-sand/60">
-                    <strong>Buyers:</strong> {playbook.targetClients}
+                    <strong><UiText text={"Buyers:"} /></strong> {playbook.targetClients}
                   </p>
                 </div>
               ) : null}
 
               <dl className="mt-4 grid grid-cols-2 gap-2 text-sm xl:grid-cols-4">
                 <div className="rounded-2xl bg-sand px-3 py-2 dark:bg-white/10">
-                  <dt className="text-[11px] text-ink/50 dark:text-sand/45">Team ({activeLevelProfile.shortLabel})</dt>
+                  <dt className="text-[11px] text-ink/50 dark:text-sand/45"><UiText text={"Team ("} />{activeLevelProfile.shortLabel})</dt>
                   <dd className="font-mono text-xs font-semibold dark:text-sand">
                     {benchmark ? `${benchmark.employees} FTE` : `${template.employeesBase} FTE`}
                   </dd>
                 </div>
                 <div className="rounded-2xl bg-sand px-3 py-2 dark:bg-white/10">
-                  <dt className="text-[11px] text-ink/50 dark:text-sand/45">Total CapEx</dt>
+                  <dt className="text-[11px] text-ink/50 dark:text-sand/45">
+                    <UiText text="Total CapEx" />
+                  </dt>
                   <dd className="font-mono text-xs font-semibold dark:text-sand">
                     {benchmark ? formatPKR(benchmark.totalInvestment) : formatPKR(template.pricePerUnit)}
                   </dd>
                 </div>
                 <div className="rounded-2xl bg-sand px-3 py-2 dark:bg-white/10">
-                  <dt className="text-[11px] text-ink/50 dark:text-sand/45">Monthly Net</dt>
+                  <dt className="text-[11px] text-ink/50 dark:text-sand/45">
+                    <UiText text="Monthly Net" />
+                  </dt>
                   <dd className="font-mono text-xs font-semibold dark:text-sand">
                     {benchmark ? formatPKR(benchmark.monthlyNet) : '—'}
                   </dd>
                 </div>
                 <div className="rounded-2xl bg-sand px-3 py-2 dark:bg-white/10">
-                  <dt className="text-[11px] text-ink/50 dark:text-sand/45">Payback</dt>
+                  <dt className="text-[11px] text-ink/50 dark:text-sand/45">
+                    <UiText text="Payback" />
+                  </dt>
                   <dd className="font-mono text-xs font-semibold dark:text-sand">
                     {benchmark?.paybackMonths ? `${benchmark.paybackMonths} mo` : 'N/A'}
                   </dd>
@@ -162,16 +158,12 @@ export function Studies() {
               </dl>
 
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line/60 pt-3 dark:border-white/10">
-                <Button variant="secondary" size="sm" onClick={() => setActiveCanvasTemplate(template)}>
-                  View Business Model Canvas
-                </Button>
+                <Button variant="secondary" size="sm" onClick={() => setActiveCanvasTemplate(template)}> <UiText text={"View Business Model Canvas"} /> </Button>
                 {canModel && (
                   <Link
                     to={`/app/lab?template=${template.id}&size=${selectedLevel}`}
                     className="ml-auto text-sm font-medium text-pine hover:underline dark:text-moss"
-                  >
-                    Model {activeLevelProfile.shortLabel} in Lab →
-                  </Link>
+                  > <UiText text={"Model"} /> {activeLevelProfile.shortLabel} <UiText text={"in Lab →"} /> </Link>
                 )}
               </div>
             </Panel>
@@ -199,11 +191,11 @@ export function Studies() {
             />
             <div className="flex justify-end gap-2">
               <Button variant="ghost" onClick={() => setActiveCanvasTemplate(null)}>
-                Close
+                <UiText text="Close" />
               </Button>
               {canModel && (
                 <Link to={`/app/lab?template=${activeCanvasTemplate.id}&size=${selectedLevel}`}>
-                  <Button>Open {activeLevelProfile.shortLabel} Scale in Feasibility Lab →</Button>
+                  <Button><UiText text={"Open"} /> {activeLevelProfile.shortLabel} <UiText text={"Scale in Feasibility Lab →"} /></Button>
                 </Link>
               )}
             </div>

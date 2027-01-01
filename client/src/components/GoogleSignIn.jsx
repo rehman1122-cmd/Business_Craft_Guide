@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import { Field, inputClass } from './ui'
@@ -30,6 +31,7 @@ function loadIdentity() {
 }
 
 export function GoogleSignIn({ registration, onSession, busy, setBusy }) {
+  const { tr } = useI18n()
   const target = useRef(null)
   const submit = useRef(null)
   const [link, setLink] = useState(null)
@@ -122,8 +124,10 @@ export function GoogleSignIn({ registration, onSession, busy, setBusy }) {
     <div className="space-y-2 text-center text-sm">
       {registration && !unavailable && (
         <p role="status">
-          {registrationHint ||
-            'Continue with Google to use your Google name and email. No additional password is required.'}
+          {tr(
+            registrationHint ||
+              'Continue with Google to use your Google name and email. No additional password is required.'
+          )}
         </p>
       )}
       <div
@@ -134,7 +138,9 @@ export function GoogleSignIn({ registration, onSession, busy, setBusy }) {
       />
       {unavailable && (
         <div role="status">
-          <p>Google sign-in could not load. You can try again or use email.</p>
+          <p>
+            <UiText text="Google sign-in could not load. You can try again or use email." />
+          </p>
           <button
             type="button"
             className="font-semibold underline"
@@ -143,15 +149,13 @@ export function GoogleSignIn({ registration, onSession, busy, setBusy }) {
               setRetry((current) => current + 1)
             }}
           >
-            Try Google again
+            <UiText text="Try Google again" />
           </button>
         </div>
       )}
       {link && (
         <div className="space-y-2 text-left">
-          <p>
-            Link Google to the existing account for {link.email} by confirming your Business Craft Guide password once.
-          </p>
+          <p> <UiText text={"Link Google to the existing account for"} /> {link.email} <UiText text={"by confirming your Business Craft Guide password once."} /> </p>
           <Field label="Business Craft Guide password">
             <input
               className={inputClass}
@@ -173,7 +177,7 @@ export function GoogleSignIn({ registration, onSession, busy, setBusy }) {
             disabled={busy || !password}
             onClick={() => signIn(link.proof)}
           >
-            Link account and sign in
+            <UiText text="Link account and sign in" />
           </button>
           <button
             type="button"
@@ -185,7 +189,7 @@ export function GoogleSignIn({ registration, onSession, busy, setBusy }) {
               setError('')
             }}
           >
-            Cancel
+            <UiText text="Cancel" />
           </button>
         </div>
       )}

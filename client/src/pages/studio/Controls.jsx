@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../../context/I18nContext'
 import { useState } from 'react'
 import { Button, Field, inputClass, Panel } from '../../components/ui'
 import { todayPK } from './finance'
@@ -21,23 +22,25 @@ export function Metric({ label, children }) {
   )
 }
 export function Fields({ fields, initial = {} }) {
+  const { tr } = useI18n()
   return fields.map(([name, label, type = 'text', base, extra = {}]) => {
     const value = initial[name] ?? base ?? (type === 'date' ? todayPK() : '')
-    const props = { name, defaultValue: value, required: true, className: inputClass, ...extra }
+    const { localizeLabel = true, ...inputOptions } = extra
+    const props = { name, defaultValue: value, required: true, className: inputClass, ...inputOptions }
     if (type === 'checkbox')
       return (
         <label key={name} className="flex items-center gap-2">
           <input type="checkbox" name={name} defaultChecked={Boolean(value)} {...extra} />
-          {label}
+          {localizeLabel ? tr(label) : label}
         </label>
       )
     return (
-      <Field key={name} label={label}>
+      <Field key={name} label={label} localize={localizeLabel}>
         {Array.isArray(type) ? (
           <select {...props}>
             {type.map((o) => (
               <option key={o} value={o}>
-                {o}
+                {tr(o)}
               </option>
             ))}
           </select>
@@ -74,10 +77,10 @@ export function RecordBook({ ctx, kind, title, help, fields, display, extra }) {
         <form key={edit?.id || 'new'} onSubmit={submit} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           <Fields fields={fields} initial={edit || {}} />
           <div className="flex items-end gap-2">
-            <Button disabled={busy}>{edit ? 'Save changes' : 'Add ' + title.toLowerCase()}</Button>
+            <Button disabled={busy}>{edit ? <UiText text={"Save changes"} /> : 'Add ' + title.toLowerCase()}</Button>
             {edit && (
               <Button type="button" variant="ghost" onClick={() => setEdit(null)}>
-                Cancel
+                <UiText text="Cancel" />
               </Button>
             )}
           </div>
@@ -91,7 +94,7 @@ export function RecordBook({ ctx, kind, title, help, fields, display, extra }) {
               <div className="min-w-0 flex-1">
                 <strong>{item.name}</strong>
                 <div className="mt-1 leading-relaxed">{display(item)}</div>
-                <small>Last update by {item.by}</small>
+                <small><UiText text={"Last update by"} /> {item.by}</small>
               </div>
               {editable && (
                 <div className="flex gap-2">
@@ -101,7 +104,7 @@ export function RecordBook({ ctx, kind, title, help, fields, display, extra }) {
                     disabled={busy}
                     onClick={() => setEdit({ ...item, version: space.version })}
                   >
-                    Edit
+                    <UiText text="Edit" />
                   </Button>
                   <Button
                     size="sm"
@@ -115,15 +118,13 @@ export function RecordBook({ ctx, kind, title, help, fields, display, extra }) {
                       )
                         setEdit(null)
                     }}
-                  >
-                    Remove
-                  </Button>
+                  > <UiText text={"Remove"} /> </Button>
                 </div>
               )}
             </div>
           ))
         ) : (
-          <p>No records yet.</p>
+          <p><UiText text={"No records yet."} /></p>
         )}
       </div>
     </Card>

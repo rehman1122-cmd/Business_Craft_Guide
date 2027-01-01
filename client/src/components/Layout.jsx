@@ -28,7 +28,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { api, downloadWithAuth } from '../api'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
-import { useI18n } from '../context/I18nContext'
+import { useI18n, UiText } from '../context/I18nContext'
 import { PANEL_HOME, PANEL_LABELS } from '../lib/panels'
 import { ROLE_LABELS, formatDateTimePKT } from '../lib/format'
 import { Logo } from './Logo'
@@ -54,6 +54,7 @@ const ecosystemLinks = [
 ]
 
 export function Layout() {
+  const { tr: translateStaticUi } = useI18n()
   const { user, token, logout, updateUser, canMentor } = useAuth()
   const { dark, toggle } = useTheme()
   const { toggleLang, t } = useI18n()
@@ -225,7 +226,7 @@ export function Layout() {
       >
         <div className="flex items-center justify-between px-5 py-5">
           <Logo tone="dark" size={36} />
-          <button className="lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
+          <button className="lg:hidden" onClick={() => setOpen(false)} aria-label={translateStaticUi("Close menu")}>
             <X size={18} />
           </button>
         </div>
@@ -288,7 +289,7 @@ export function Layout() {
             }
           >
             <Settings size={16} />
-            Account Settings
+            <UiText text="Account Settings" />
           </NavLink>
         </nav>
       </aside>
@@ -298,7 +299,7 @@ export function Layout() {
         <button
           className="fixed inset-0 z-20 bg-ink/40 lg:hidden"
           onClick={() => setOpen(false)}
-          aria-label="Close menu overlay"
+          aria-label={translateStaticUi("Close menu overlay")}
         />
       ) : null}
 
@@ -308,7 +309,7 @@ export function Layout() {
           <button
             className="rounded-full border border-line bg-paper p-2 dark:border-white/15 dark:bg-white/10 lg:hidden"
             onClick={() => setOpen(true)}
-            aria-label="Open menu"
+            aria-label={translateStaticUi("Open menu")}
           >
             <Menu size={18} />
           </button>
@@ -354,14 +355,12 @@ export function Layout() {
                           type="button"
                           onClick={clearAllNotifications}
                           className="text-[11px] font-medium text-pine hover:underline dark:text-moss"
-                        >
-                          Clear all
-                        </button>
+                        > <UiText text={"Clear all"} /> </button>
                       )}
                       <button
                         type="button"
                         onClick={closeNotifications}
-                        aria-label="Close notifications"
+                        aria-label={translateStaticUi("Close notifications")}
                         className="text-ink/40 hover:text-ink dark:text-sand/40 dark:hover:text-sand"
                       >
                         <X size={14} />
@@ -429,8 +428,8 @@ export function Layout() {
             <button
               onClick={signOut}
               className="rounded-full border border-line bg-paper p-2 text-ink/70 dark:border-white/15 dark:bg-white/10 dark:text-sand/70 hover:text-rust"
-              aria-label="Sign out"
-              title="Sign out"
+              aria-label={translateStaticUi("Sign out")}
+              title={translateStaticUi("Sign out")}
             >
               <LogOut size={16} />
             </button>
@@ -442,25 +441,25 @@ export function Layout() {
             <Outlet />
           </div>
           <footer className="mt-12 border-t border-line/60 pt-4 text-xs text-ink/75 dark:border-white/10 dark:text-sand/75 flex flex-wrap items-center justify-between gap-3">
-            <div>Business Craft Guide · Digital Advisory &amp; Mentorship OS</div>
+            <div><UiText text={"Business Craft Guide · Digital Advisory & Mentorship OS"} /></div>
             <div className="flex flex-wrap items-center gap-3 text-[11px]">
               <NavLink to="/terms" className="hover:underline">
-                Terms
+                <UiText text="Terms" />
               </NavLink>
               <NavLink to="/privacy" className="hover:underline">
-                Privacy
+                <UiText text="Privacy" />
               </NavLink>
               <NavLink to="/refund-policy" className="hover:underline">
-                Refunds
+                <UiText text="Refunds" />
               </NavLink>
               <NavLink to="/faq" className="hover:underline">
-                FAQ
+                <UiText text="FAQ" />
               </NavLink>
               <NavLink to="/contact" className="hover:underline">
-                Support
+                <UiText text="Support" />
               </NavLink>
               <NavLink to="/about" className="hover:underline">
-                About
+                <UiText text="About" />
               </NavLink>
             </div>
           </footer>
@@ -479,13 +478,9 @@ export function Layout() {
             </button>
 
             <div className="border-b border-line pb-4 dark:border-white/10">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-pine dark:text-moss">
-                Account &amp; Workspace Settings
-              </span>
-              <h2 className="mt-1 font-serif text-2xl font-bold dark:text-sand">Profile &amp; Data Portability</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/60">
-                Manage your founder account, export personal records, and configure enterprise parameters.
-              </p>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-pine dark:text-moss"> <UiText text={"Account & Workspace Settings"} /> </span>
+              <h2 className="mt-1 font-serif text-2xl font-bold dark:text-sand"><UiText text={"Profile & Data Portability"} /></h2>
+              <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Manage your founder account, export personal records, and configure enterprise parameters."} /> </p>
             </div>
 
             {settingsNotice && (
@@ -508,7 +503,7 @@ export function Layout() {
                   type="text"
                   value={profileBusinessName}
                   onChange={(e) => setProfileBusinessName(e.target.value)}
-                  placeholder="e.g. VenturePath Logistics"
+                  placeholder={translateStaticUi("e.g. VenturePath Logistics")}
                   className={inputClass}
                 />
               </Field>
@@ -520,54 +515,47 @@ export function Layout() {
                     onChange={(e) => setProfileIndustry(e.target.value)}
                     className={inputClass}
                   >
-                    <option value="saas">Technology &amp; SaaS</option>
-                    <option value="ecommerce">E-Commerce &amp; Retail</option>
-                    <option value="service">Local Services &amp; Agency</option>
-                    <option value="manufacturing">Manufacturing</option>
-                    <option value="agri">AgriTech &amp; Food</option>
+                    <option value="saas"><UiText text={"Technology & SaaS"} /></option>
+                    <option value="ecommerce"><UiText text={"E-Commerce & Retail"} /></option>
+                    <option value="service"><UiText text={"Local Services & Agency"} /></option>
+                    <option value="manufacturing"><UiText text={"Manufacturing"} /></option>
+                    <option value="agri"><UiText text={"AgriTech & Food"} /></option>
                   </select>
                 </Field>
 
                 <Field label="Business Stage">
                   <select value={profileStage} onChange={(e) => setProfileStage(e.target.value)} className={inputClass}>
-                    <option value="idea">Idea Validation</option>
-                    <option value="mvp">MVP / Prototype</option>
-                    <option value="revenue">Revenue &amp; Scale</option>
+                    <option value="idea"><UiText text={"Idea Validation"} /></option>
+                    <option value="mvp"><UiText text={"MVP / Prototype"} /></option>
+                    <option value="revenue"><UiText text={"Revenue & Scale"} /></option>
                   </select>
                 </Field>
               </div>
 
               <div className="flex justify-end pt-2">
                 <Button size="sm" type="submit" disabled={isSavingProfile}>
-                  {isSavingProfile ? 'Saving...' : 'Save Profile Changes'}
+                  {isSavingProfile ? <UiText text={"Saving..."} /> : <UiText text={"Save Profile Changes"} />}
                 </Button>
               </div>
             </form>
 
             {/* Data Portability & GDPR Section */}
             <div className="mt-6 border-t border-line/60 pt-4 dark:border-white/10 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-ink/70 dark:text-sand/70">
-                Data Rights &amp; Portability
-              </h4>
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-ink/70 dark:text-sand/70"> <UiText text={"Data Rights & Portability"} /> </h4>
 
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-sand p-3 text-xs dark:bg-white/5">
                 <div>
-                  <div className="font-semibold text-ink dark:text-sand">Export Complete Account Data (JSON)</div>
-                  <div className="text-[11px] text-ink/60 dark:text-sand/60">
-                    Download full archive of roadmap tasks, business plan, and session briefs.
-                  </div>
+                  <div className="font-semibold text-ink dark:text-sand"><UiText text={"Export Complete Account Data (JSON)"} /></div>
+                  <div className="text-[11px] text-ink/60 dark:text-sand/60"> <UiText text={"Download full archive of roadmap tasks, business plan, and session briefs."} /> </div>
                 </div>
                 <Button size="sm" variant="secondary" onClick={handleExportData}>
-                  <Download size={14} /> Export JSON
-                </Button>
+                  <Download size={14} /> <UiText text={"Export JSON"} /> </Button>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rust/30 bg-rust/5 p-3 text-xs dark:bg-red-950/20">
                 <div>
-                  <div className="font-semibold text-rust dark:text-red-300">Delete Account &amp; Records</div>
-                  <div className="text-[11px] text-ink/60 dark:text-sand/60">
-                    Permanently wipe your account and all stored enterprise records.
-                  </div>
+                  <div className="font-semibold text-rust dark:text-red-300"><UiText text={"Delete Account & Records"} /></div>
+                  <div className="text-[11px] text-ink/60 dark:text-sand/60"> <UiText text={"Permanently wipe your account and all stored enterprise records."} /> </div>
                 </div>
                 <Button
                   size="sm"
@@ -575,7 +563,8 @@ export function Layout() {
                   className="text-rust hover:bg-rust/10 dark:text-red-300"
                   onClick={handleDeleteAccount}
                 >
-                  <Trash2 size={14} /> Delete Account
+                  <Trash2 size={14} />
+                  <UiText text="Delete Account" />
                 </Button>
               </div>
             </div>

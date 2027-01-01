@@ -1,3 +1,4 @@
+import { LanguageToggle } from '../components/LanguageToggle'
 import { useEffect, useState } from 'react'
 import {
   AlertTriangle,
@@ -20,7 +21,7 @@ import { Link } from 'react-router-dom'
 import { api, downloadWithAuth } from '../api'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
-import { useI18n } from '../context/I18nContext'
+import { useI18n, UiText } from '../context/I18nContext'
 import { Logo } from '../components/Logo'
 import { Seo } from '../components/Seo'
 import { Button, Field, Panel, inputClass } from '../components/ui'
@@ -28,6 +29,7 @@ import { analyzeBreakEven, analyzeRunway, analyzeUnitEconomics } from '../lib/fi
 import { formatDomainLabel, formatExactPKR, formatPKR, humanizeQuestionKey } from '../lib/format'
 
 export function Toolkits({ publicView = false }) {
+  const { tr: translateStaticUi } = useI18n()
   const { token, user } = useAuth()
   const canUsePlan = user?.role !== 'member'
   const { dark, toggle } = useTheme()
@@ -219,31 +221,32 @@ export function Toolkits({ publicView = false }) {
           <Link to="/" className="flex items-center gap-2">
             <Logo />
           </Link>
-          <nav className="flex items-center gap-3">
+          <nav className="flex flex-wrap items-center gap-3">
+            <LanguageToggle />
             <Link
               to="/"
               className="text-xs font-semibold text-ink/70 hover:text-pine dark:text-sand/70 dark:hover:text-green-300"
             >
-              Home
+              <UiText text="Home" />
             </Link>
             <Link to="/toolkits" className="text-xs font-semibold text-pine dark:text-green-300">
-              Calculators
+              <UiText text="Calculators" />
             </Link>
             <Link
               to="/login"
               className="text-xs font-semibold text-ink/70 hover:text-pine dark:text-sand/70 dark:hover:text-green-300"
             >
-              Sign In
+              <UiText text="Sign In" />
             </Link>
             <Link
               to="/register"
               className="rounded-full bg-pine px-3 py-1.5 text-xs font-medium text-sand hover:bg-moss dark:bg-moss dark:hover:bg-pine"
             >
-              Get Started
+              <UiText text="Get Started" />
             </Link>
             <button
               onClick={toggle}
-              aria-label="Toggle visual theme"
+              aria-label={translateStaticUi("Toggle visual theme")}
               className="rounded-full border border-line p-2 text-ink/70 hover:text-pine dark:border-white/20 dark:text-sand/70"
             >
               {dark ? <Sun size={14} /> : <Moon size={14} />}
@@ -256,17 +259,16 @@ export function Toolkits({ publicView = false }) {
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80">
-            Financial Toolkits &amp; Blueprints
+            <UiText text="Financial Toolkits & Blueprints" />
           </p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-pine/30 bg-pine/5 px-2.5 py-0.5 text-[11px] font-semibold text-pine dark:border-moss/40 dark:bg-moss/10 dark:text-moss">
             <Sparkles size={11} /> {t('calculatorsOfflineBadge')}
           </span>
         </div>
-        <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">Calculators &amp; Starter Templates</h1>
-        <p className="mt-2 max-w-2xl text-sm text-ink/70 dark:text-sand/60">
-          Precision financial instruments, dynamic break-even curve models, unit economics threshold analyzers, and the
-          live Sprint Cards Business Plan compiler.
-        </p>
+        <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">
+          <UiText text="Calculators & Starter Templates" />
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-ink/70 dark:text-sand/60"> <UiText text={"Precision financial instruments, dynamic break-even curve models, unit economics threshold analyzers, and the live Sprint Cards Business Plan compiler."} /> </p>
       </div>
 
       {/* Tabs */}
@@ -279,7 +281,8 @@ export function Toolkits({ publicView = false }) {
               : 'border border-line bg-paper text-ink/70 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70'
           }`}
         >
-          <Calculator size={16} /> Interactive Calculators
+          <Calculator size={16} />
+          <UiText text="Interactive Calculators" />
         </button>
         {canUsePlan && (
           <button
@@ -290,8 +293,7 @@ export function Toolkits({ publicView = false }) {
                 : 'border border-line bg-paper text-ink/70 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70'
             }`}
           >
-            <Sparkles size={16} /> Sprint Cards Business Plan Compiler
-          </button>
+            <Sparkles size={16} /> <UiText text={"Sprint Cards Business Plan Compiler"} /> </button>
         )}
         <button
           onClick={() => setActiveTab('templates')}
@@ -301,7 +303,8 @@ export function Toolkits({ publicView = false }) {
               : 'border border-line bg-paper text-ink/70 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70'
           }`}
         >
-          <FileText size={16} /> Document Starter Templates
+          <FileText size={16} />
+          <UiText text="Document Starter Templates" />
         </button>
       </div>
 
@@ -310,13 +313,8 @@ export function Toolkits({ publicView = false }) {
         <div className="flex items-start gap-2.5">
           <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-700 dark:text-amber-400" />
           <div className="space-y-1">
-            <strong>Financial Modeling Disclaimer [REVIEW WITH A FINANCIAL ADVISOR]:</strong>
-            <p className="leading-relaxed">
-              These calculators (Break-Even Units, CAC &amp; LTV Thresholds, and Cash Runway Buffer) compute
-              mathematical estimations based solely on user-supplied variables. They do not constitute formal financial
-              advice, audit certifications, banking underwriting, or commercial feasibility guarantees. Real-world
-              financial results depend on customer acquisition costs, churn rates, and operating discipline.
-            </p>
+            <strong><UiText text={"Financial Modeling Disclaimer [REVIEW WITH A FINANCIAL ADVISOR]:"} /></strong>
+            <p className="leading-relaxed"> <UiText text={"These calculators (Break-Even Units, CAC & LTV Thresholds, and Cash Runway Buffer) compute mathematical estimations based solely on user-supplied variables. They do not constitute formal financial advice, audit certifications, banking underwriting, or commercial feasibility guarantees. Real-world financial results depend on customer acquisition costs, churn rates, and operating discipline."} /> </p>
           </div>
         </div>
       </div>
@@ -331,14 +329,15 @@ export function Toolkits({ publicView = false }) {
                   <TrendingUp size={18} />
                 </div>
                 <div>
-                  <h2 className="font-serif text-xl dark:text-sand">Break-Even &amp; Unit Economics Engine</h2>
-                  <p className="text-xs text-ink/50 dark:text-sand/40">
-                    Live SVG cost-revenue curve showing the exact volume crossover threshold
-                  </p>
+                  <h2 className="font-serif text-xl dark:text-sand">
+                    <UiText text="Break-Even & Unit Economics Engine" />
+                  </h2>
+                  <p className="text-xs text-ink/50 dark:text-sand/40"> <UiText text={"Live SVG cost-revenue curve showing the exact volume crossover threshold"} /> </p>
                 </div>
               </div>
               <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-pine dark:bg-white/10 dark:text-sand">
-                Contribution Margin: {cmRatio.toFixed(1)}%
+                <UiText text="Contribution Margin:" />
+                {cmRatio.toFixed(1)}%
               </span>
             </div>
 
@@ -356,7 +355,7 @@ export function Toolkits({ publicView = false }) {
                     step="0.01"
                     className={inputClass}
                     value={fixedCosts}
-                    aria-label="Total monthly fixed costs in PKR"
+                    aria-label={translateStaticUi("Total monthly fixed costs in PKR")}
                     onChange={(e) => setFixedCosts(Number(e.target.value))}
                   />
                 </Field>
@@ -369,7 +368,7 @@ export function Toolkits({ publicView = false }) {
                       step="0.01"
                       className={inputClass}
                       value={unitPrice}
-                      aria-label="Selling price per unit in PKR"
+                      aria-label={translateStaticUi("Selling price per unit in PKR")}
                       onChange={(e) => setUnitPrice(Number(e.target.value))}
                     />
                   </Field>
@@ -381,7 +380,7 @@ export function Toolkits({ publicView = false }) {
                       step="0.01"
                       className={inputClass}
                       value={variableCost}
-                      aria-label="Variable cost per unit in PKR"
+                      aria-label={translateStaticUi("Variable cost per unit in PKR")}
                       onChange={(e) => setVariableCost(Number(e.target.value))}
                     />
                   </Field>
@@ -395,7 +394,7 @@ export function Toolkits({ publicView = false }) {
                       step="1"
                       className={inputClass}
                       value={plannedUnits}
-                      aria-label="Planned monthly units"
+                      aria-label={translateStaticUi("Planned monthly units")}
                       onChange={(e) => setPlannedUnits(Number(e.target.value))}
                     />
                   </Field>
@@ -407,7 +406,7 @@ export function Toolkits({ publicView = false }) {
                       step="0.01"
                       className={inputClass}
                       value={targetProfit}
-                      aria-label="Target monthly profit in PKR"
+                      aria-label={translateStaticUi("Target monthly profit in PKR")}
                       onChange={(e) => setTargetProfit(Number(e.target.value))}
                     />
                   </Field>
@@ -415,25 +414,33 @@ export function Toolkits({ publicView = false }) {
 
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="rounded-xl border border-line bg-sand/60 p-3 text-xs dark:border-white/10 dark:bg-white/5">
-                    <span className="text-ink/50 dark:text-sand/40">Break-Even Units:</span>
+                    <span className="text-ink/50 dark:text-sand/40">
+                      <UiText text="Break-Even Units:" />
+                    </span>
                     <p className="mt-1 font-serif text-2xl font-bold text-pine dark:text-green-200">
-                      {breakEven.viable ? `${breakEvenUnits.toLocaleString()} units` : 'No break-even'}
+                      {breakEven.viable ? `${breakEvenUnits.toLocaleString()} units` : <UiText text={"No break-even"} />}
                     </p>
                   </div>
                   <div className="rounded-xl border border-line bg-sand/60 p-3 text-xs dark:border-white/10 dark:bg-white/5">
-                    <span className="text-ink/50 dark:text-sand/40">Required Revenue:</span>
+                    <span className="text-ink/50 dark:text-sand/40">
+                      <UiText text="Required Revenue:" />
+                    </span>
                     <p className="mt-1 font-serif text-xl font-bold text-pine dark:text-green-200">
                       {breakEven.viable ? formatExactPKR(breakEvenRevenue, 2) : '—'}
                     </p>
                   </div>
                   <div className="rounded-xl border border-line bg-sand/60 p-3 text-xs dark:border-white/10 dark:bg-white/5">
-                    <span className="text-ink/50 dark:text-sand/40">Units for Target Profit:</span>
+                    <span className="text-ink/50 dark:text-sand/40">
+                      <UiText text="Units for Target Profit:" />
+                    </span>
                     <p className="mt-1 font-serif text-xl font-bold text-pine dark:text-green-200">
                       {breakEven.viable ? breakEven.unitsForTargetProfit.toLocaleString() : '—'}
                     </p>
                   </div>
                   <div className="rounded-xl border border-line bg-sand/60 p-3 text-xs dark:border-white/10 dark:bg-white/5">
-                    <span className="text-ink/50 dark:text-sand/40">Margin of Safety:</span>
+                    <span className="text-ink/50 dark:text-sand/40">
+                      <UiText text="Margin of Safety:" />
+                    </span>
                     <p className="mt-1 font-serif text-xl font-bold text-pine dark:text-green-200">
                       {breakEven.marginOfSafetyPct === null ? '—' : `${breakEven.marginOfSafetyPct.toFixed(1)}%`}
                     </p>
@@ -446,13 +453,17 @@ export function Toolkits({ publicView = false }) {
               <div className="flex flex-col justify-between rounded-2xl bg-sand p-4 dark:bg-white/5">
                 <div>
                   <div className="flex items-center justify-between text-xs text-ink/60 dark:text-sand/50">
-                    <span className="font-semibold uppercase tracking-wider">Dynamic Cost-Revenue Model</span>
+                    <span className="font-semibold uppercase tracking-wider">
+                      <UiText text="Dynamic Cost-Revenue Model" />
+                    </span>
                     <div className="flex items-center gap-3 text-[11px]">
                       <span className="flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full bg-rust" /> Total Cost
+                        <span className="h-2 w-2 rounded-full bg-rust" />
+                        <UiText text="Total Cost" />
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full bg-moss" /> Total Revenue
+                        <span className="h-2 w-2 rounded-full bg-moss" />
+                        <UiText text="Total Revenue" />
                       </span>
                     </div>
                   </div>
@@ -521,16 +532,15 @@ export function Toolkits({ publicView = false }) {
                       >
                         {breakEven.viable
                           ? `Break-Even: ${breakEvenUnits.toLocaleString()} units`
-                          : 'No break-even at this price'}
+                          : <UiText text={"No break-even at this price"} />}
                       </text>
                       <text x={padLeft + 4} y={yFixed - 5} fontSize="9" fill="#8b949e">
-                        Fixed Overhead
+                        <UiText text="Fixed Overhead" />
                       </text>
-                      <text x={padLeft} y={chartH - 8} fontSize="10" fill="currentColor" opacity="0.6">
-                        0 Units
-                      </text>
+                      <text x={padLeft} y={chartH - 8} fontSize="10" fill="currentColor" opacity="0.6"> <UiText text={"0 Units"} /> </text>
                       <text x={chartW - padRight - 55} y={chartH - 8} fontSize="10" fill="currentColor" opacity="0.6">
-                        {qMax.toLocaleString()} Units
+                        {qMax.toLocaleString()}
+                        <UiText text="Units" />
                       </text>
                     </svg>
                   </div>
@@ -538,17 +548,10 @@ export function Toolkits({ publicView = false }) {
 
                 <div className="mt-3 text-xs text-ink/65 dark:text-sand/60">
                   {breakEven.viable ? (
-                    <>
-                      Every additional unit beyond <strong>{breakEvenUnits.toLocaleString()}</strong> contributes{' '}
-                      <strong className="text-pine dark:text-moss">{formatExactPKR(contributionMargin)}</strong> toward
-                      profit. Planned volume earns <strong>{formatExactPKR(breakEven.plannedProfit, 2)}</strong> after
-                      fixed costs.
-                    </>
+                    <> <UiText text={"Every additional unit beyond"} /> <strong>{breakEvenUnits.toLocaleString()}</strong> <UiText text={"contributes"} />{' '}
+                      <strong className="text-pine dark:text-moss">{formatExactPKR(contributionMargin)}</strong> <UiText text={"toward profit. Planned volume earns"} /> <strong>{formatExactPKR(breakEven.plannedProfit, 2)}</strong> <UiText text={"after fixed costs."} /> </>
                   ) : (
-                    <>
-                      Contribution per unit is <strong>{formatExactPKR(contributionMargin)}</strong>. Volume cannot
-                      recover fixed costs until price exceeds variable cost.
-                    </>
+                    <> <UiText text={"Contribution per unit is"} /> <strong>{formatExactPKR(contributionMargin)}</strong><UiText text={". Volume cannot recover fixed costs until price exceeds variable cost."} /> </>
                   )}
                 </div>
               </div>
@@ -563,10 +566,8 @@ export function Toolkits({ publicView = false }) {
                   <Percent size={18} />
                 </div>
                 <div>
-                  <h2 className="font-serif text-xl dark:text-sand">Unit Economics CAC vs. LTV Threshold Analyzer</h2>
-                  <p className="text-xs text-ink/50 dark:text-sand/40">
-                    Verify whether lifetime customer value exceeds acquisition burn across venture benchmarks
-                  </p>
+                  <h2 className="font-serif text-xl dark:text-sand"><UiText text={"Unit Economics CAC vs. LTV Threshold Analyzer"} /></h2>
+                  <p className="text-xs text-ink/50 dark:text-sand/40"> <UiText text={"Verify whether lifetime customer value exceeds acquisition burn across venture benchmarks"} /> </p>
                 </div>
               </div>
               <span
@@ -579,8 +580,7 @@ export function Toolkits({ publicView = false }) {
                         ? 'bg-brass/20 text-brass-ink dark:text-yellow-300'
                         : 'bg-rust/20 text-rust dark:text-red-300'
                 }`}
-              >
-                LTV : CAC = {ltvToCac}
+              > <UiText text={"LTV : CAC ="} /> {ltvToCac}
               </span>
             </div>
 
@@ -598,7 +598,7 @@ export function Toolkits({ publicView = false }) {
                       className={inputClass}
                       value={marketingSpend}
                       onChange={(e) => setMarketingSpend(Number(e.target.value))}
-                      aria-label="Total marketing spend in PKR"
+                      aria-label={translateStaticUi("Total marketing spend in PKR")}
                     />
                   </Field>
                   <Field label="New Customers Acquired" htmlFor="ue-customers-acquired">
@@ -608,7 +608,7 @@ export function Toolkits({ publicView = false }) {
                       className={inputClass}
                       value={customersAcquired}
                       onChange={(e) => setCustomersAcquired(Number(e.target.value))}
-                      aria-label="New customers acquired count"
+                      aria-label={translateStaticUi("New customers acquired count")}
                     />
                   </Field>
                 </div>
@@ -621,7 +621,7 @@ export function Toolkits({ publicView = false }) {
                       className={inputClass}
                       value={avgOrderValue}
                       onChange={(e) => setAvgOrderValue(Number(e.target.value))}
-                      aria-label="Average order value in PKR"
+                      aria-label={translateStaticUi("Average order value in PKR")}
                     />
                   </Field>
                   <Field label="Purchases / Year" htmlFor="ue-purchases-year">
@@ -632,7 +632,7 @@ export function Toolkits({ publicView = false }) {
                       className={inputClass}
                       value={purchaseFrequency}
                       onChange={(e) => setPurchaseFrequency(Number(e.target.value))}
-                      aria-label="Purchases per year frequency"
+                      aria-label={translateStaticUi("Purchases per year frequency")}
                     />
                   </Field>
                   <Field label="Gross Margin %" htmlFor="ue-gross-margin">
@@ -642,24 +642,30 @@ export function Toolkits({ publicView = false }) {
                       className={inputClass}
                       value={grossMarginPct}
                       onChange={(e) => setGrossMarginPct(Number(e.target.value))}
-                      aria-label="Gross margin percentage"
+                      aria-label={translateStaticUi("Gross margin percentage")}
                     />
                   </Field>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 pt-1 text-center">
                   <div className="rounded-xl bg-sand p-2.5 text-xs dark:bg-white/5">
-                    <span className="text-[10px] text-ink/50 dark:text-sand/40">Blended CAC</span>
+                    <span className="text-[10px] text-ink/50 dark:text-sand/40">
+                      <UiText text="Blended CAC" />
+                    </span>
                     <p className="font-serif font-bold text-pine dark:text-sand">
                       {cac === null ? 'N/A' : cac > 0 && cac < 1 ? '< PKR 1' : formatPKR(cac)}
                     </p>
                   </div>
                   <div className="rounded-xl bg-sand p-2.5 text-xs dark:bg-white/5">
-                    <span className="text-[10px] text-ink/50 dark:text-sand/40">Lifetime Value</span>
+                    <span className="text-[10px] text-ink/50 dark:text-sand/40">
+                      <UiText text="Lifetime Value" />
+                    </span>
                     <p className="font-serif font-bold text-moss">{formatPKR(ltv)}</p>
                   </div>
                   <div className="rounded-xl bg-sand p-2.5 text-xs dark:bg-white/5">
-                    <span className="text-[10px] text-ink/50 dark:text-sand/40">CAC Payback</span>
+                    <span className="text-[10px] text-ink/50 dark:text-sand/40">
+                      <UiText text="CAC Payback" />
+                    </span>
                     <p className="font-serif font-bold text-ink dark:text-sand">{payback}</p>
                   </div>
                 </div>
@@ -668,57 +674,55 @@ export function Toolkits({ publicView = false }) {
               {/* Visual Benchmark Gauge */}
               <div className="flex flex-col justify-between rounded-2xl bg-sand p-5 dark:bg-white/5">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40">
-                    SaaS &amp; Venture Capital Benchmark Scale
-                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40"> <UiText text={"SaaS & Venture Capital Benchmark Scale"} /> </span>
 
                   {/* Benchmark Meter Bar */}
                   <div className="mt-4">
                     <div className="flex h-5 w-full overflow-hidden rounded-full border border-line text-[9px] font-bold text-white dark:border-white/10">
                       <div
                         className="flex w-1/5 items-center justify-center bg-rust/80"
-                        title="< 1.0x (Value Destroying)"
+                        title={translateStaticUi("< 1.0x (Value Destroying)")}
                       >
                         &lt;1x
                       </div>
                       <div
                         className="flex w-2/5 items-center justify-center bg-brass/80 text-ink"
-                        title="1.0x - 2.9x (Sub-optimal)"
+                        title={translateStaticUi("1.0x - 2.9x (Sub-optimal)")}
                       >
                         1x - 3x
                       </div>
                       <div
                         className="flex w-2/5 items-center justify-center bg-moss"
-                        title="3.0x - 5.0x (Healthy Venture Benchmark)"
+                        title={translateStaticUi("3.0x - 5.0x (Healthy Venture Benchmark)")}
                       >
                         3x - 5x
                       </div>
-                      <div className="flex w-1/5 items-center justify-center bg-pine" title="> 5.0x (Hyper Efficient)">
+                      <div className="flex w-1/5 items-center justify-center bg-pine" title={translateStaticUi("> 5.0x (Hyper Efficient)")}>
                         &gt;5x
                       </div>
                     </div>
 
                     <div className="mt-2 flex justify-between text-[10px] text-ink/50 dark:text-sand/40">
-                      <span>Loss-Making</span>
-                      <span>Struggling</span>
-                      <span>Venture Benchmark</span>
-                      <span>Scale Capital</span>
+                      <span><UiText text={"Loss-Making"} /></span>
+                      <span><UiText text={"Struggling"} /></span>
+                      <span><UiText text={"Venture Benchmark"} /></span>
+                      <span><UiText text={"Scale Capital"} /></span>
                     </div>
                   </div>
 
                   {/* Diagnostic Card */}
                   <div className="mt-5 rounded-xl border border-line bg-paper p-3 text-xs dark:border-white/10 dark:bg-white/5 space-y-1">
                     <div className="flex items-center justify-between font-semibold">
-                      <span className="text-ink dark:text-sand">Diagnostic Analysis:</span>
-                      <span className="text-pine dark:text-moss">{ltvToCac} Ratio</span>
+                      <span className="text-ink dark:text-sand">
+                        <UiText text="Diagnostic Analysis:" />
+                      </span>
+                      <span className="text-pine dark:text-moss">{ltvToCac} <UiText text={"Ratio"} /></span>
                     </div>
                     <p className="text-ink/70 dark:text-sand/60 text-[11px] leading-relaxed">{economics.diagnosis}</p>
                   </div>
                 </div>
 
-                <div className="mt-4 border-t border-line/60 pt-3 text-xs text-ink/50 dark:border-white/10 dark:text-sand/40">
-                  Standard payback period threshold: <strong>&lt; 12 months</strong> for capital-efficient growth.
-                </div>
+                <div className="mt-4 border-t border-line/60 pt-3 text-xs text-ink/50 dark:border-white/10 dark:text-sand/40"> <UiText text={"Standard payback period threshold:"} /> <strong><UiText text={"< 12 months"} /></strong> <UiText text={"for capital-efficient growth."} /> </div>
               </div>
             </div>
           </Panel>
@@ -731,10 +735,10 @@ export function Toolkits({ publicView = false }) {
                   <Flame size={18} />
                 </div>
                 <div>
-                  <h2 className="font-serif text-xl dark:text-sand">Burn Rate &amp; Runway Calculator</h2>
-                  <p className="text-xs text-ink/50 dark:text-sand/40">
-                    Determine remaining survival window before additional cash flow is required
-                  </p>
+                  <h2 className="font-serif text-xl dark:text-sand">
+                    <UiText text="Burn Rate & Runway Calculator" />
+                  </h2>
+                  <p className="text-xs text-ink/50 dark:text-sand/40"> <UiText text={"Determine remaining survival window before additional cash flow is required"} /> </p>
                 </div>
               </div>
               <span
@@ -746,7 +750,7 @@ export function Toolkits({ publicView = false }) {
                       : 'bg-rust/20 text-rust dark:text-red-300'
                 }`}
               >
-                {runwayNum >= 12 ? 'Healthy Buffer' : runwayNum >= 6 ? 'Caution' : 'Critical Action'}
+                {runwayNum >= 12 ? <UiText text={"Healthy Buffer"} /> : runwayNum >= 6 ? 'Caution' : 'Critical Action'}
               </span>
             </div>
 
@@ -759,7 +763,7 @@ export function Toolkits({ publicView = false }) {
                     className={inputClass}
                     value={cashBalance}
                     onChange={(e) => setCashBalance(Number(e.target.value))}
-                    aria-label="Cash in bank in PKR"
+                    aria-label={translateStaticUi("Cash in bank in PKR")}
                   />
                 </Field>
                 <div className="grid grid-cols-2 gap-3">
@@ -770,7 +774,7 @@ export function Toolkits({ publicView = false }) {
                       className={inputClass}
                       value={monthlyRevenue}
                       onChange={(e) => setMonthlyRevenue(Number(e.target.value))}
-                      aria-label="Monthly inflow or revenue in PKR"
+                      aria-label={translateStaticUi("Monthly inflow or revenue in PKR")}
                     />
                   </Field>
                   <Field label="Total Monthly Outflows (PKR)" htmlFor="burn-monthly-expenses">
@@ -780,7 +784,7 @@ export function Toolkits({ publicView = false }) {
                       className={inputClass}
                       value={monthlyExpenses}
                       onChange={(e) => setMonthlyExpenses(Number(e.target.value))}
-                      aria-label="Total monthly outflows in PKR"
+                      aria-label={translateStaticUi("Total monthly outflows in PKR")}
                     />
                   </Field>
                 </div>
@@ -788,17 +792,20 @@ export function Toolkits({ publicView = false }) {
 
               <div className="flex flex-col justify-between rounded-2xl bg-sand p-5 dark:bg-white/5">
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-ink/50 dark:text-sand/40">Survival Runway</div>
+                  <div className="text-xs uppercase tracking-wider text-ink/50 dark:text-sand/40">
+                    <UiText text="Survival Runway" />
+                  </div>
                   <div className="mt-2 font-serif text-3xl text-pine dark:text-green-200">
-                    {runwayMonths} {runway.runwayMonths !== null && runway.runwayMonths <= 1200 ? 'Months' : ''}
+                    {runwayMonths} {runway.runwayMonths !== null && runway.runwayMonths <= 1200 ? <UiText text={"Months"} /> : ''}
                   </div>
                   <div className="text-sm text-ink/65 dark:text-sand/60">
-                    Monthly net burn: {formatPKR(netBurn)}
+                    <UiText text="Monthly net burn:" />
+                    {formatPKR(netBurn)}
                     {runway.monthlySurplus > 0 ? ` · Surplus ${formatPKR(runway.monthlySurplus)}` : ''}
                   </div>
                   <div className="mt-2 text-xs text-ink/60 dark:text-sand/55">
-                    Gross burn {formatPKR(runway.grossBurn)} · 20% revenue drop:{' '}
-                    <strong>{runway.stressRunwayLabel}</strong>
+                    <UiText text="Gross burn" />
+                    {formatPKR(runway.grossBurn)} <UiText text={"· 20% revenue drop:"} /> <strong>{runway.stressRunwayLabel}</strong>
                     {runway.stressRunwayMonths !== null && runway.stressRunwayMonths <= 1200 ? ' months' : ''}
                     {runway.cashOutDate ? ` · Cash-out ${runway.cashOutDate}` : ''}
                   </div>
@@ -817,14 +824,11 @@ export function Toolkits({ publicView = false }) {
         <div className="space-y-6">
           <div className="rounded-2xl border border-line bg-sand/60 p-5 dark:border-white/10 dark:bg-white/5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-pine dark:text-moss">
-                Modular 3-Question Sprint Architecture
-              </span>
-              <h3 className="mt-1 font-serif text-xl font-semibold dark:text-sand">Compiled Executive Business Plan</h3>
-              <p className="mt-1 text-xs text-ink/65 dark:text-sand/60 max-w-xl">
-                Instead of a daunting 20-page blank document, each roadmap task contains a 3-question micro-form. Your
-                answers are dynamically unified below into a complete business plan.
-              </p>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-pine dark:text-moss"> <UiText text={"Modular 3-Question Sprint Architecture"} /> </span>
+              <h3 className="mt-1 font-serif text-xl font-semibold dark:text-sand">
+                <UiText text="Compiled Executive Business Plan" />
+              </h3>
+              <p className="mt-1 text-xs text-ink/65 dark:text-sand/60 max-w-xl"> <UiText text={"Instead of a daunting 20-page blank document, each roadmap task contains a 3-question micro-form. Your answers are dynamically unified below into a complete business plan."} /> </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -832,14 +836,17 @@ export function Toolkits({ publicView = false }) {
                 onClick={handleDownloadPlan}
                 className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-pine dark:border-white/15 dark:bg-white/10 dark:text-sand"
               >
-                <Download size={14} /> Download Styled Plan
+                <Download size={14} />
+                <UiText text="Download Styled Plan" />
               </button>
               <Button variant="ghost" size="sm" onClick={() => window.print()}>
-                <Printer size={14} /> Print
+                <Printer size={14} />
+                <UiText text="Print" />
               </Button>
               <Link to="/app/roadmap">
                 <Button size="sm">
-                  Edit Roadmap Sprint Cards <ArrowRight size={14} />
+                  <UiText text="Edit Roadmap Sprint Cards" />
+                  <ArrowRight size={14} />
                 </Button>
               </Link>
             </div>
@@ -851,9 +858,7 @@ export function Toolkits({ publicView = false }) {
           </div>
 
           {loadingPlan ? (
-            <Panel className="p-12 text-center text-xs text-ink/60 dark:text-sand/60">
-              Compiling live Sprint Cards into structured business plan...
-            </Panel>
+            <Panel className="p-12 text-center text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Compiling live Sprint Cards into structured business plan..."} /> </Panel>
           ) : compiledPlan ? (
             <div className="space-y-6">
               {/* Executive Header Card */}
@@ -864,19 +869,16 @@ export function Toolkits({ publicView = false }) {
                       {formatDomainLabel('entity', compiledPlan.entityType) || 'SECP Private Limited (Pvt. Ltd.)'}
                     </span>
                     <h2 className="mt-2 font-serif text-3xl font-bold dark:text-sand">{compiledPlan.ventureName}</h2>
-                    <p className="text-xs text-ink/60 dark:text-sand/60">
-                      Sector: {formatDomainLabel('industry', compiledPlan.industry)} • Current Phase:{' '}
+                    <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Sector:"} /> {formatDomainLabel('industry', compiledPlan.industry)} <UiText text={"• Current Phase:"} />{' '}
                       {formatDomainLabel('stage', compiledPlan.stage)}
                     </p>
                   </div>
-                  <div className="text-right text-xs text-ink/50 dark:text-sand/40">
-                    Generated via Business Craft Guide OS
-                  </div>
+                  <div className="text-right text-xs text-ink/50 dark:text-sand/40"> <UiText text={"Generated via Business Craft Guide OS"} /> </div>
                 </div>
 
                 <div className="mt-4">
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40">
-                    Executive Summary
+                    <UiText text="Executive Summary" />
                   </h4>
                   <p className="mt-1.5 text-xs leading-relaxed text-ink/80 dark:text-sand/80">
                     {compiledPlan.executiveSummary}
@@ -892,7 +894,8 @@ export function Toolkits({ publicView = false }) {
                       {stg.stageNumber}
                     </span>
                     <h3 className="font-serif text-lg font-semibold dark:text-sand">
-                      Stage {stg.stageNumber}: {stg.title}
+                      <UiText text="Stage" />
+                      {stg.stageNumber}: <UiText text={stg.title} />
                     </h3>
                   </div>
 
@@ -931,7 +934,7 @@ export function Toolkits({ publicView = false }) {
             <div>
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-pine/10 px-2.5 py-0.5 text-xs font-semibold text-pine dark:bg-moss/20 dark:text-moss">
-                  Legal
+                  <UiText text="Legal" />
                 </span>
                 <button
                   onClick={() =>
@@ -943,20 +946,15 @@ export function Toolkits({ publicView = false }) {
                   className="flex items-center gap-1 text-xs text-pine dark:text-moss"
                 >
                   {copiedKey === 'nda' ? <Check size={14} /> : <Copy size={14} />}
-                  {copiedKey === 'nda' ? 'Copied' : 'Copy Text'}
+                  {copiedKey === 'nda' ? <UiText text={"Copied"} /> : <UiText text={"Copy Text"} />}
                 </button>
               </div>
-              <h3 className="mt-3 font-serif text-2xl dark:text-sand">Mutual Non-Disclosure Agreement (NDA)</h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink/65 dark:text-sand/55">
-                Standard mutual NDA covering confidential technical details, financial records, and proprietary business
-                roadmaps during advisor or investor discussions.
-              </p>
-              <div className="mt-4 rounded-xl bg-sand p-3 text-[11px] font-mono text-ink/75 dark:bg-white/5 dark:text-sand/70">
-                Term: 2-year mutual confidentiality • Protection for IP, roadmaps, and financials.
-              </div>
+              <h3 className="mt-3 font-serif text-2xl dark:text-sand"><UiText text={"Mutual Non-Disclosure Agreement (NDA)"} /></h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink/65 dark:text-sand/55"> <UiText text={"Standard mutual NDA covering confidential technical details, financial records, and proprietary business roadmaps during advisor or investor discussions."} /> </p>
+              <div className="mt-4 rounded-xl bg-sand p-3 text-[11px] font-mono text-ink/75 dark:bg-white/5 dark:text-sand/70"> <UiText text={"Term: 2-year mutual confidentiality • Protection for IP, roadmaps, and financials."} /> </div>
             </div>
             <div className="mt-6 flex items-center justify-between pt-4 border-t border-line dark:border-white/10">
-              <span className="text-xs text-ink/50 dark:text-sand/40">Markdown / Plaintext</span>
+              <span className="text-xs text-ink/50 dark:text-sand/40"><UiText text={"Markdown / Plaintext"} /></span>
               <Button
                 variant="ghost"
                 onClick={() => {
@@ -973,7 +971,8 @@ export function Toolkits({ publicView = false }) {
                   a.click()
                 }}
               >
-                <FileDown size={14} /> Download
+                <FileDown size={14} />
+                <UiText text="Download" />
               </Button>
             </div>
           </Panel>
@@ -983,7 +982,7 @@ export function Toolkits({ publicView = false }) {
             <div>
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-brass/20 px-2.5 py-0.5 text-xs font-semibold text-brass-ink dark:bg-yellow-950/40 dark:text-yellow-300">
-                  Fundraising
+                  <UiText text="Fundraising" />
                 </span>
                 <button
                   onClick={() =>
@@ -995,20 +994,15 @@ export function Toolkits({ publicView = false }) {
                   className="flex items-center gap-1 text-xs text-pine dark:text-moss"
                 >
                   {copiedKey === 'pitch' ? <Check size={14} /> : <Copy size={14} />}
-                  {copiedKey === 'pitch' ? 'Copied' : 'Copy Text'}
+                  {copiedKey === 'pitch' ? <UiText text={"Copied"} /> : <UiText text={"Copy Text"} />}
                 </button>
               </div>
-              <h3 className="mt-3 font-serif text-2xl dark:text-sand">10-Slide Investor Deck Blueprint</h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink/65 dark:text-sand/55">
-                The institutional standard outline used by top venture incubators to pitch angel investors and seed
-                syndicates.
-              </p>
-              <div className="mt-4 rounded-xl bg-sand p-3 text-[11px] font-mono text-ink/75 dark:bg-white/5 dark:text-sand/70">
-                10 Slides • Problem, Solution, Market, Unit Economics, Team, and The Ask.
-              </div>
+              <h3 className="mt-3 font-serif text-2xl dark:text-sand"><UiText text={"10-Slide Investor Deck Blueprint"} /></h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink/65 dark:text-sand/55"> <UiText text={"The institutional standard outline used by top venture incubators to pitch angel investors and seed syndicates."} /> </p>
+              <div className="mt-4 rounded-xl bg-sand p-3 text-[11px] font-mono text-ink/75 dark:bg-white/5 dark:text-sand/70"> <UiText text={"10 Slides • Problem, Solution, Market, Unit Economics, Team, and The Ask."} /> </div>
             </div>
             <div className="mt-6 flex items-center justify-between pt-4 border-t border-line dark:border-white/10">
-              <span className="text-xs text-ink/50 dark:text-sand/40">Presentation Outline</span>
+              <span className="text-xs text-ink/50 dark:text-sand/40"><UiText text={"Presentation Outline"} /></span>
               <Button
                 variant="ghost"
                 onClick={() => {
@@ -1025,7 +1019,8 @@ export function Toolkits({ publicView = false }) {
                   a.click()
                 }}
               >
-                <FileDown size={14} /> Download
+                <FileDown size={14} />
+                <UiText text="Download" />
               </Button>
             </div>
           </Panel>
@@ -1034,7 +1029,9 @@ export function Toolkits({ publicView = false }) {
           <Panel className="p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
-                <span className="rounded-full bg-moss/20 px-2.5 py-0.5 text-xs font-semibold text-moss">Strategy</span>
+                <span className="rounded-full bg-moss/20 px-2.5 py-0.5 text-xs font-semibold text-moss">
+                  <UiText text="Strategy" />
+                </span>
                 <button
                   onClick={() =>
                     copyText(
@@ -1045,19 +1042,15 @@ export function Toolkits({ publicView = false }) {
                   className="flex items-center gap-1 text-xs text-pine dark:text-moss"
                 >
                   {copiedKey === 'canvas' ? <Check size={14} /> : <Copy size={14} />}
-                  {copiedKey === 'canvas' ? 'Copied' : 'Copy Text'}
+                  {copiedKey === 'canvas' ? <UiText text={"Copied"} /> : <UiText text={"Copy Text"} />}
                 </button>
               </div>
-              <h3 className="mt-3 font-serif text-2xl dark:text-sand">1-Page Lean Startup Canvas</h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink/65 dark:text-sand/55">
-                Replaces bulky 30-page business plans with an agile 9-box operational canvas.
-              </p>
-              <div className="mt-4 rounded-xl bg-sand p-3 text-[11px] font-mono text-ink/75 dark:bg-white/5 dark:text-sand/70">
-                Agile format • Fits onto single page • Updated weekly as hypotheses are validated.
-              </div>
+              <h3 className="mt-3 font-serif text-2xl dark:text-sand"><UiText text={"1-Page Lean Startup Canvas"} /></h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink/65 dark:text-sand/55"> <UiText text={"Replaces bulky 30-page business plans with an agile 9-box operational canvas."} /> </p>
+              <div className="mt-4 rounded-xl bg-sand p-3 text-[11px] font-mono text-ink/75 dark:bg-white/5 dark:text-sand/70"> <UiText text={"Agile format • Fits onto single page • Updated weekly as hypotheses are validated."} /> </div>
             </div>
             <div className="mt-6 flex items-center justify-between pt-4 border-t border-line dark:border-white/10">
-              <span className="text-xs text-ink/50 dark:text-sand/40">Markdown Template</span>
+              <span className="text-xs text-ink/50 dark:text-sand/40"><UiText text={"Markdown Template"} /></span>
               <Button
                 variant="ghost"
                 onClick={() => {
@@ -1072,7 +1065,8 @@ export function Toolkits({ publicView = false }) {
                   a.click()
                 }}
               >
-                <FileDown size={14} /> Download
+                <FileDown size={14} />
+                <UiText text="Download" />
               </Button>
             </div>
           </Panel>
@@ -1082,7 +1076,7 @@ export function Toolkits({ publicView = false }) {
             <div>
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-rust/20 px-2.5 py-0.5 text-xs font-semibold text-rust dark:text-red-300">
-                  Governance
+                  <UiText text="Governance" />
                 </span>
                 <button
                   onClick={() =>
@@ -1094,20 +1088,15 @@ export function Toolkits({ publicView = false }) {
                   className="flex items-center gap-1 text-xs text-pine dark:text-moss"
                 >
                   {copiedKey === 'vesting' ? <Check size={14} /> : <Copy size={14} />}
-                  {copiedKey === 'vesting' ? 'Copied' : 'Copy Text'}
+                  {copiedKey === 'vesting' ? <UiText text={"Copied"} /> : <UiText text={"Copy Text"} />}
                 </button>
               </div>
-              <h3 className="mt-3 font-serif text-2xl dark:text-sand">Co-Founder Equity Vesting Agreement</h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink/65 dark:text-sand/55">
-                Protects early founders from deadlock with 4-year vesting schedules, 1-year cliff, and IP assignment
-                clauses.
-              </p>
-              <div className="mt-4 rounded-xl bg-sand p-3 text-[11px] font-mono text-ink/75 dark:bg-white/5 dark:text-sand/70">
-                Standard 4-yr vesting • 1-yr cliff • Critical for institutional equity rounds.
-              </div>
+              <h3 className="mt-3 font-serif text-2xl dark:text-sand"><UiText text={"Co-Founder Equity Vesting Agreement"} /></h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink/65 dark:text-sand/55"> <UiText text={"Protects early founders from deadlock with 4-year vesting schedules, 1-year cliff, and IP assignment clauses."} /> </p>
+              <div className="mt-4 rounded-xl bg-sand p-3 text-[11px] font-mono text-ink/75 dark:bg-white/5 dark:text-sand/70"> <UiText text={"Standard 4-yr vesting • 1-yr cliff • Critical for institutional equity rounds."} /> </div>
             </div>
             <div className="mt-6 flex items-center justify-between pt-4 border-t border-line dark:border-white/10">
-              <span className="text-xs text-ink/50 dark:text-sand/40">Legal Framework</span>
+              <span className="text-xs text-ink/50 dark:text-sand/40"><UiText text={"Legal Framework"} /></span>
               <Button
                 variant="ghost"
                 onClick={() => {
@@ -1122,7 +1111,8 @@ export function Toolkits({ publicView = false }) {
                   a.click()
                 }}
               >
-                <FileDown size={14} /> Download
+                <FileDown size={14} />
+                <UiText text="Download" />
               </Button>
             </div>
           </Panel>

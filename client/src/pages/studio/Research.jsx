@@ -1,3 +1,4 @@
+import { UiText } from '../../context/I18nContext'
 import { QRCodeSVG } from 'qrcode.react'
 import { api } from '../../api'
 import { Button } from '../../components/ui'
@@ -68,7 +69,7 @@ export function Research(ctx) {
                 ]}
               />
               <div className="flex items-end">
-                <Button disabled={busy}>Publish survey</Button>
+                <Button disabled={busy}><UiText text={"Publish survey"} /></Button>
               </div>
             </form>
           </Card>
@@ -97,7 +98,7 @@ export function Research(ctx) {
                   </div>
                 )}
                 <details>
-                  <summary className="cursor-pointer">Read responses</summary>
+                  <summary className="cursor-pointer"><UiText text={"Read responses"} /></summary>
                   {s.responses.map((r) => (
                     <div key={r._id} className="mt-3 space-y-2 border-t pt-2">
                       <strong>
@@ -119,7 +120,7 @@ export function Research(ctx) {
                       run(() => api('/studio/surveys/' + s._id, { method: 'PATCH', body: { open: !s.open } }))
                     }
                   >
-                    {s.open ? 'Close survey' : 'Reopen survey'}
+                    {s.open ? <UiText text={"Close survey"} /> : <UiText text={"Reopen survey"} />}
                   </Button>
                   <Button
                     disabled={busy}
@@ -128,9 +129,7 @@ export function Research(ctx) {
                       if (window.confirm('Delete this survey and all its responses?'))
                         run(() => api('/studio/surveys/' + s._id, { method: 'DELETE' }), 'Deleted')
                     }}
-                  >
-                    Delete survey
-                  </Button>
+                  > <UiText text={"Delete survey"} /> </Button>
                 </div>
               </Card>
             )
@@ -177,12 +176,9 @@ export function Research(ctx) {
           <>
             {pkr(e.price)} · {e.channel}
             {ctx.mine && ctx.model ? ' · Our price difference ' + pkr(ctx.model.result.pricePerUnit - e.price) : ''}
-            <br />
-            Strength · {e.strength}
-            <br />
-            Weakness · {e.weakness}
-            <br />
-            Our advantage · {e.difference}
+            <br /> <UiText text={"Strength ·"} /> {e.strength}
+            <br /> <UiText text={"Weakness ·"} /> {e.weakness}
+            <br /> <UiText text={"Our advantage ·"} /> {e.difference}
           </>
         )}
       />

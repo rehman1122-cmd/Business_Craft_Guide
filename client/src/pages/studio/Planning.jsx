@@ -1,3 +1,4 @@
+import { UiText } from '../../context/I18nContext'
 import { ExpenseEditor } from '../../components/ExpenseEditor'
 import { expenseInputs } from '../../lib/expenseInputs'
 import { useAdvisorLanguage } from '../../lib/advisorLanguage'
@@ -108,7 +109,7 @@ export function Discover({ templates, regions, user, summary, run, busy, setMode
             </select>
           </Field>
           <div>
-            <Button disabled={busy || !regions.length}>Find matches</Button>
+            <Button disabled={busy || !regions.length}><UiText text={"Find matches"} /></Button>
           </div>
         </form>
       </Card>
@@ -128,21 +129,17 @@ export function Discover({ templates, regions, user, summary, run, busy, setMode
                   <strong className="rounded-full px-3 py-1 bg-pine text-white">{r.score}/100</strong>
                 </div>
                 <p>
-                  {r.risk} risk · {r.hours} h/week · {r.mode}
+                  {r.risk} <UiText text={"risk ·"} /> {r.hours} <UiText text={"h/week ·"} /> {r.mode}
                   <br />
                   {r.skill} · {r.resource}
                 </p>
-                <p>
-                  Start with <strong>{pkr(r.plan.totalInvestment)}</strong>
-                  <br />
-                  Monthly cost {pkr(r.plan.monthlyRevenue - r.plan.monthlyNet)}
-                  <br />
-                  Monthly profit {pkr(r.plan.monthlyNet)}
-                  <br />
-                  Funding gap {pkr(r.gap)}
+                <p> <UiText text={"Start with"} /> <strong>{pkr(r.plan.totalInvestment)}</strong>
+                  <br /> <UiText text={"Monthly cost"} /> {pkr(r.plan.monthlyRevenue - r.plan.monthlyNet)}
+                  <br /> <UiText text={"Monthly profit"} /> {pkr(r.plan.monthlyNet)}
+                  <br /> <UiText text={"Funding gap"} /> {pkr(r.gap)}
                 </p>
                 <details className="flex-1">
-                  <summary className="cursor-pointer font-medium">Why this score?</summary>
+                  <summary className="cursor-pointer font-medium"><UiText text={"Why this score?"} /></summary>
                   {r.checks.map(([n, ok, label]) => (
                     <p key={label}>
                       {ok ? '✓' : '–'} {label} · {ok ? n : 0}/{n}
@@ -156,14 +153,13 @@ export function Discover({ templates, regions, user, summary, run, busy, setMode
                     setSaved('')
                     setExplanation('')
                   }}
-                >
-                  Review {r.title}
+                > <UiText text={"Review"} /> {r.title}
                 </Button>
               </article>
             ))}
           </div>
           <Button variant="ghost" onClick={() => setExpanded(!expanded)}>
-            {expanded ? 'Show top three' : 'Compare all businesses'}
+            {expanded ? <UiText text={"Show top three"} /> : <UiText text={"Compare all businesses"} />}
           </Button>
         </Card>
       )}
@@ -191,28 +187,21 @@ export function Discover({ templates, regions, user, summary, run, busy, setMode
                 setExplanation(result.text)
               }, 'Advisor response received')
             }
-          >
-            Explain fit with AI
-          </Button>
-          <p>Asking the advisor sends the score details and venture profile to the configured provider.</p>
+          > <UiText text={"Explain fit with AI"} /> </Button>
+          <p><UiText text={"Asking the advisor sends the score details and venture profile to the configured provider."} /></p>
           {explanation && (
             <p dir="auto" className="whitespace-pre-wrap">
               {explanation}
             </p>
           )}
           {saved ? (
-            <p role="status">
-              Model saved.{' '}
-              <Link className="underline" to={'/app/models/' + saved}>
-                View model
-              </Link>{' '}
+            <p role="status"> <UiText text={"Model saved."} />{' '}
+              <Link className="underline" to={'/app/models/' + saved}> <UiText text={"View model"} /> </Link>{' '}
               ·{' '}
-              <Link className="underline" to="/app/roadmap">
-                Open roadmap
-              </Link>{' '}
+              <Link className="underline" to="/app/roadmap"> <UiText text={"Open roadmap"} /> </Link>{' '}
               ·{' '}
               <Link className="underline" to="/app/studio/risk">
-                Stress test
+                <UiText text="Stress test" />
               </Link>
             </p>
           ) : (
@@ -248,12 +237,10 @@ export function Discover({ templates, regions, user, summary, run, busy, setMode
               />
               <p className="sm:col-span-2">
                 {summary.hasProfile
-                  ? 'Saves a new model and keeps your existing roadmap.'
-                  : 'Creates a financial model and an idea-stage roadmap for a solo founder.'}{' '}
-                Replace illustrative prices with local quotes before committing money.
-              </p>
+                  ? <UiText text={"Saves a new model and keeps your existing roadmap."} />
+                  : <UiText text={"Creates a financial model and an idea-stage roadmap for a solo founder."} />}{' '} <UiText text={"Replace illustrative prices with local quotes before committing money."} /> </p>
               <div>
-                <Button disabled={busy}>Start this business</Button>
+                <Button disabled={busy}><UiText text={"Start this business"} /></Button>
               </div>
             </form>
           )}
@@ -268,9 +255,7 @@ export function Stress({ model }) {
     <Simulator key={model.id} model={model} />
   ) : (
     <Card title="Stress test">
-      <Link to="/app/studio/discover" className="underline">
-        Create a financial model first →
-      </Link>
+      <Link to="/app/studio/discover" className="underline"> <UiText text={"Create a financial model first →"} /> </Link>
     </Card>
   )
 }
@@ -334,12 +319,8 @@ function Simulator({ model }) {
           ))}
         </div>
         <details>
-          <summary className="cursor-pointer">Scenario assumptions</summary>
-          <p>
-            Optimistic assumes demand +15% and material prices −5%. Worst case uses at least a 40% sales drop, 30%
-            material increase, 40% utility increase, 20% rent increase, 10% salary increase and 60 extra collection
-            days. Inputs use −100% to +300% and up to 180 days.
-          </p>
+          <summary className="cursor-pointer"><UiText text={"Scenario assumptions"} /></summary>
+          <p> <UiText text={"Optimistic assumes demand +15% and material prices −5%. Worst case uses at least a 40% sales drop, 30% material increase, 40% utility increase, 20% rent increase, 10% salary increase and 60 extra collection days. Inputs use −100% to +300% and up to 180 days."} /> </p>
         </details>
       </Card>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -352,16 +333,11 @@ function Simulator({ model }) {
               </div>
               {r.net > 0 && <span className="bg-moss" style={{ width: (50 * r.net) / max + '%' }} />}
             </div>
-            <p>
-              Monthly sales {pkr(r.revenue)}
-              <br />
-              Break-even sales {r.breakEven === null ? 'unreachable' : pkr(r.breakEven)}
-              <br />
-              Cash tied up {pkr(r.tied)}
-              <br />
-              Cash runway {Number.isFinite(r.runway) ? r.runway.toFixed(1) + ' months' : 'no monthly burn'}
-              <br />
-              Three-month shortfall {pkr(r.shortfall)}
+            <p> <UiText text={"Monthly sales"} /> {pkr(r.revenue)}
+              <br /> <UiText text={"Break-even sales"} /> {r.breakEven === null ? <UiText text={"unreachable"} /> : pkr(r.breakEven)}
+              <br /> <UiText text={"Cash tied up"} /> {pkr(r.tied)}
+              <br /> <UiText text={"Cash runway"} /> {Number.isFinite(r.runway) ? r.runway.toFixed(1) + ' months' : <UiText text={"no monthly burn"} />}
+              <br /> <UiText text={"Three-month shortfall"} /> {pkr(r.shortfall)}
             </p>
             <p className="font-medium">{r.action}</p>
           </Card>

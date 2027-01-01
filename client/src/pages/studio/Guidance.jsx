@@ -1,3 +1,4 @@
+import { UiText } from '../../context/I18nContext'
 import { api } from '../../api'
 import { useAdvisorLanguage } from '../../lib/advisorLanguage'
 import { ReportEditor } from '../../components/ReportEditor'
@@ -71,32 +72,29 @@ export function Funding(ctx) {
             ]}
           />
           <div>
-            <Button>Check eligibility</Button>
+            <Button><UiText text={"Check eligibility"} /></Button>
           </div>
         </form>
         {match && (
           <div role="status" className="space-y-4 rounded-2xl bg-pine/5 p-4 dark:bg-white/10">
-            <h3 className="font-semibold">PM Youth Business & Agriculture Loan</h3>
+            <h3 className="font-semibold"><UiText text={"PM Youth Business & Agriculture Loan"} /></h3>
             <p>
               {match.failures.join(' ') ||
                 'Potential Tier ' + match.tier + ' match. Confirm equity, guarantees and sector rules with a bank.'}
             </p>
-            <h3 className="font-semibold">Ignite Pakistan Startup Fund</h3>
+            <h3 className="font-semibold"><UiText text={"Ignite Pakistan Startup Fund"} /></h3>
             <p>
               {match.grant.join(' ') ||
                 'Potential match. Verify the grant size and round structure. Prepare a term sheet, incorporation and tax records.'}
             </p>
           </div>
         )}
-        <p>
-          Criteria reviewed 18 Dec 2026 · <Source to="https://pmybals.pmyp.gov.pk/">PM Youth Programme</Source> ·{' '}
-          <Source to="https://www.sbp.org.pk/circulars/ihsmefd-circular-no-12-of-2022">SBP eligibility</Source> ·{' '}
-          <Source to="https://www.sbp.org.pk/circulars/shsfd-circular-no-10-of-2026">SBP Tier 4 update</Source> ·{' '}
-          <Source to="https://ignite.org.pk/pakistan-startup-fund/">Ignite</Source>
+        <p> <UiText text={"Criteria reviewed 18 Dec 2026 ·"} /> <Source to="https://pmybals.pmyp.gov.pk/"><UiText text={"PM Youth Programme"} /></Source> ·{' '}
+          <Source to="https://www.sbp.org.pk/circulars/ihsmefd-circular-no-12-of-2022"><UiText text={"SBP eligibility"} /></Source> ·{' '}
+          <Source to="https://www.sbp.org.pk/circulars/shsfd-circular-no-10-of-2026"><UiText text={"SBP Tier 4 update"} /></Source> ·{' '}
+          <Source to="https://ignite.org.pk/pakistan-startup-fund/"><UiText text={"Ignite"} /></Source>
         </p>
-        <Link className="underline" to="/app/compliance">
-          Track grant applications →
-        </Link>
+        <Link className="underline" to="/app/compliance"> <UiText text={"Track grant applications →"} /> </Link>
       </Card>
       <Card
         title="Compare financing quotes"
@@ -117,16 +115,13 @@ export function Funding(ctx) {
             ]}
           />
           <div className="self-end">
-            <Button>Compare totals</Button>
+            <Button><UiText text={"Compare totals"} /></Button>
           </div>
         </form>
         {quotes && (
-          <p>
-            Nominal cash paid · Loan {pkr(quotes[0])} · Murabaha {pkr(quotes[1])} · Ijarah {pkr(quotes[2])}. Excludes
-            time value and any unquoted charges.
-          </p>
+          <p> <UiText text={"Nominal cash paid · Loan"} /> {pkr(quotes[0])} <UiText text={"· Murabaha"} /> {pkr(quotes[1])} <UiText text={"· Ijarah"} /> {pkr(quotes[2])}<UiText text={". Excludes time value and any unquoted charges."} /> </p>
         )}
-        <Source to="https://www.sbp.org.pk/faqs/faqs-islamic-banking">SBP Islamic banking guidance</Source>
+        <Source to="https://www.sbp.org.pk/faqs/faqs-islamic-banking"><UiText text={"SBP Islamic banking guidance"} /></Source>
       </Card>
       <Card
         title="Registration checklist"
@@ -134,8 +129,8 @@ export function Funding(ctx) {
       >
         <Field label="Structure">
           <select value={entity} onChange={(e) => setEntity(e.target.value)} className={inputClass}>
-            <option>Individual</option>
-            <option>Company</option>
+            <option value={"Individual"}><UiText text={"Individual"} /></option>
+            <option value={"Company"}><UiText text={"Company"} /></option>
           </select>
         </Field>
         {[...new Set(checklist)].map((name) => {
@@ -154,8 +149,8 @@ export function Funding(ctx) {
           )
         })}
         <p>
-          <Source to="https://www.secp.gov.pk/company-formation/registration-of-company/">SECP registration</Source> ·{' '}
-          <Source to="https://iris.fbr.gov.pk/NewRegistration">FBR Iris</Source>
+          <Source to="https://www.secp.gov.pk/company-formation/registration-of-company/"><UiText text={"SECP registration"} /></Source> ·{' '}
+          <Source to="https://iris.fbr.gov.pk/NewRegistration"><UiText text={"FBR Iris"} /></Source>
         </p>
       </Card>
     </>
@@ -182,15 +177,15 @@ export function Documents({ ctx }) {
       help="These documents are visible to workspace members."
       display={(e) => (
         <details>
-          <summary className="cursor-pointer">View document</summary>
+          <summary className="cursor-pointer"><UiText text={"View document"} /></summary>
           <p dir="auto" className="my-3 whitespace-pre-wrap">
             {e.body}
           </p>
           <Button size="sm" variant="secondary" onClick={() => download(e.name, e.body)}>
-            Download
+            <UiText text="Download" />
           </Button>
           <Button size="sm" variant="ghost" onClick={() => printDraft(e.name, e.body)}>
-            Print or save PDF
+            <UiText text="Print or save PDF" />
           </Button>
         </details>
       )}
@@ -253,16 +248,16 @@ export function Plans(ctx) {
               setReply('')
             }}
           >
-            <option>English</option>
-            <option>Urdu</option>
-            <option>Roman Urdu</option>
+            <option value={"English"}><UiText text={"English"} /></option>
+            <option value={"Urdu"}><UiText text={"Urdu"} /></option>
+            <option value={"Roman Urdu"}><UiText text={"Roman Urdu"} /></option>
           </select>
         </Field>
         <p dir="auto" className="rounded-2xl bg-pine/5 p-4 dark:bg-white/10">
           {tip}
         </p>
         <details>
-          <summary className="cursor-pointer">Review summary sent to AI</summary>
+          <summary className="cursor-pointer"><UiText text={"Review summary sent to AI"} /></summary>
           <p className="mt-2 whitespace-pre-wrap">{details}</p>
         </details>
         <Field label="Your question">
@@ -275,12 +270,8 @@ export function Plans(ctx) {
           />
         </Field>
         <div className="flex flex-wrap gap-3">
-          <Button disabled={ctx.busy || !question.trim()} onClick={() => ask(false)}>
-            Ask with AI
-          </Button>
-          <Button disabled={ctx.busy} variant="secondary" onClick={() => ask(true)}>
-            Generate AI business plan
-          </Button>
+          <Button disabled={ctx.busy || !question.trim()} onClick={() => ask(false)}> <UiText text={"Ask with AI"} /> </Button>
+          <Button disabled={ctx.busy} variant="secondary" onClick={() => ask(true)}> <UiText text={"Generate AI business plan"} /> </Button>
         </div>
         {reply && (
           <p dir="auto" className="whitespace-pre-wrap">
@@ -316,7 +307,7 @@ export function Plans(ctx) {
             ]}
           />
           <div className="self-end">
-            <Button>Create draft</Button>
+            <Button><UiText text={"Create draft"} /></Button>
           </div>
         </form>
         {original && (

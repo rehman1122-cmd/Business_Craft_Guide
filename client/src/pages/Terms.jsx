@@ -1,3 +1,5 @@
+import { LanguageToggle } from '../components/LanguageToggle'
+import { UiText } from '../context/I18nContext'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Moon, Shield, Sun } from 'lucide-react'
 import { Logo } from '../components/Logo'
@@ -23,6 +25,7 @@ export function Terms() {
             <Logo size={32} />
           </Link>
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            <LanguageToggle />
             <button
               onClick={toggle}
               aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -34,8 +37,9 @@ export function Terms() {
               to="/"
               className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-pine transition hover:text-moss dark:text-moss dark:hover:text-green-300"
             >
-              <ArrowLeft size={14} /> Back
-              <span className="hidden min-[400px]:inline"> to Platform</span>
+              <ArrowLeft size={14} />
+              <UiText text="Back" />
+              <span className="hidden min-[400px]:inline"> <UiText text={"to Platform"} /></span>
             </Link>
           </div>
         </div>
@@ -45,123 +49,63 @@ export function Terms() {
       <main className="mx-auto max-w-4xl px-6 py-12">
         <div className="rounded-3xl border border-line bg-paper p-8 shadow-sm dark:border-white/10 dark:bg-white/5 sm:p-12">
           <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400">
-            <Shield size={16} /> Legal Documentation
-          </div>
+            <Shield size={16} /> <UiText text={"Legal Documentation"} /> </div>
           <h1 className="mt-2 font-serif text-3xl font-bold text-pine dark:text-green-100 sm:text-4xl">
-            Terms of Service
+            <UiText text="Terms of Service" />
           </h1>
           <p className="mt-2 text-xs text-ink/50 dark:text-sand/40">
-            {/* TODO(legal): needs lawyer review before production launch */}
-            Last Updated: November 2026 · Status: Preliminary Standard Draft
-          </p>
+            {/* TODO(legal): needs lawyer review before production launch */} <UiText text={"Last Updated: November 2026 · Status: Preliminary Standard Draft"} /> </p>
 
           <div className="mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-200">
-            <strong>Important Legal Notice:</strong> The terms and conditions set forth below represent an operational
-            framework for the Business Craft Guide platform. Prior to deploying or conducting commercial activities
-            under these terms in production, this entire agreement must be reviewed and customized by licensed legal
-            counsel specializing in Pakistani corporate law, electronic transactions, and contract enforcement.
-          </div>
+            <strong><UiText text={"Important Legal Notice:"} /></strong> <UiText text={"The terms and conditions set forth below represent an operational framework for the Business Craft Guide platform. Prior to deploying or conducting commercial activities under these terms in production, this entire agreement must be reviewed and customized by licensed legal counsel specializing in Pakistani corporate law, electronic transactions, and contract enforcement."} /> </div>
 
           <div className="prose prose-sm mt-8 max-w-none space-y-6 text-ink/80 dark:prose-invert dark:text-sand/80">
             <section>
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">1. Acceptance of Terms</h2>
-              <p className="text-sm leading-relaxed">
-                By registering an account, accessing educational toolkits, generating custom business roadmaps, or
-                engaging with verified advisors on Business Craft Guide (the &quot;Platform&quot;), you agree to be
-                legally bound by these Terms of Service. If you do not agree to these terms, you must discontinue use of
-                the Platform immediately.
-              </p>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"><UiText text={"1. Acceptance of Terms"} /></h2>
+              <p className="text-sm leading-relaxed"> <UiText text={"By registering an account, accessing educational toolkits, generating custom business roadmaps, or engaging with verified advisors on Business Craft Guide (the \"Platform\"), you agree to be legally bound by these Terms of Service. If you do not agree to these terms, you must discontinue use of the Platform immediately."} /> </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">
-                2. Scope of Services &amp; Advisory Disclaimer
-              </h2>
-              <p className="text-sm leading-relaxed">
-                Business Craft Guide provides digital workflow tools, financial simulation templates, regulatory filing
-                deadlines, and a curated marketplace connecting founders with independent mentors.
-              </p>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"> <UiText text={"2. Scope of Services & Advisory Disclaimer"} /> </h2>
+              <p className="text-sm leading-relaxed"> <UiText text={"Business Craft Guide provides digital workflow tools, financial simulation templates, regulatory filing deadlines, and a curated marketplace connecting founders with independent mentors."} /> </p>
               <div className="mt-2 rounded-xl bg-sand p-4 dark:bg-white/5">
                 <p className="text-xs font-medium text-ink/75 dark:text-sand/70">
                   {/* TODO(legal): needs lawyer review before production launch */}
-                  <strong>Non-Reliance Representation:</strong> All outputs, including but not limited to CapEx
-                  calculations, break-even analyses, burn rate estimates, 90-day task timelines, and SECP/FBR checklist
-                  prompts, are intended strictly for educational, informational, and preliminary planning purposes. They
-                  do NOT constitute formal legal, corporate, tax, investment, or banking advice. Official filings
-                  require independent review by licensed advocates or chartered accountants.
-                </p>
+                  <strong><UiText text={"Non-Reliance Representation:"} /></strong> <UiText text={"All outputs, including but not limited to CapEx calculations, break-even analyses, burn rate estimates, 90-day task timelines, and SECP/FBR checklist prompts, are intended strictly for educational, informational, and preliminary planning purposes. They do NOT constitute formal legal, corporate, tax, investment, or banking advice. Official filings require independent review by licensed advocates or chartered accountants."} /> </p>
               </div>
             </section>
 
             <section>
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">
-                3. User Accounts and Verification
-              </h2>
-              <p className="text-sm leading-relaxed">
-                You must provide accurate, current, and complete information during registration, including your genuine
-                name and verifiable email address. You are solely responsible for maintaining the confidentiality of
-                your account credentials and for all activities that occur under your account.
-              </p>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"> <UiText text={"3. User Accounts and Verification"} /> </h2>
+              <p className="text-sm leading-relaxed"> <UiText text={"You must provide accurate, current, and complete information during registration, including your genuine name and verifiable email address. You are solely responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account."} /> </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">
-                4. Mentor Consultations &amp; Engagements
-              </h2>
-              <p className="text-sm leading-relaxed">
-                Mentors listed on the Platform are independent third-party advisors, not employees or direct agents of
-                Business Craft Guide. While we verify credentials during onboarding, the Platform does not warrant the
-                specific outcome, accuracy, or commercial success resulting from any mentorship consultation.
-                Consultations booked through the Platform are subject to our Refund &amp; Cancellation Policy.
-              </p>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"> <UiText text={"4. Mentor Consultations & Engagements"} /> </h2>
+              <p className="text-sm leading-relaxed"> <UiText text={"Mentors listed on the Platform are independent third-party advisors, not employees or direct agents of Business Craft Guide. While we verify credentials during onboarding, the Platform does not warrant the specific outcome, accuracy, or commercial success resulting from any mentorship consultation. Consultations booked through the Platform are subject to our Refund & Cancellation Policy."} /> </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">
-                5. Intellectual Property &amp; Data Rights
-              </h2>
-              <p className="text-sm leading-relaxed">
-                You retain complete ownership of all proprietary business concepts, financial figures, sprint answers,
-                and strategic plans you enter into the Platform. Business Craft Guide retains full intellectual property
-                rights to its proprietary roadmap engine, interface designs, template libraries, codebases, and brand
-                marks.
-              </p>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"> <UiText text={"5. Intellectual Property & Data Rights"} /> </h2>
+              <p className="text-sm leading-relaxed"> <UiText text={"You retain complete ownership of all proprietary business concepts, financial figures, sprint answers, and strategic plans you enter into the Platform. Business Craft Guide retains full intellectual property rights to its proprietary roadmap engine, interface designs, template libraries, codebases, and brand marks."} /> </p>
             </section>
 
             <section>
               {/* TODO(legal): needs lawyer review before production launch */}
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">6. Limitation of Liability</h2>
-              <p className="text-sm leading-relaxed">
-                To the maximum extent permitted by applicable law under the jurisdiction of Pakistan, Business Craft
-                Guide and its operators shall not be liable for any indirect, incidental, special, consequential, or
-                punitive damages, including loss of profits, data, goodwill, or commercial opportunities arising from
-                your use of the Platform or reliance on its planning models.
-              </p>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"><UiText text={"6. Limitation of Liability"} /></h2>
+              <p className="text-sm leading-relaxed"> <UiText text={"To the maximum extent permitted by applicable law under the jurisdiction of Pakistan, Business Craft Guide and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, goodwill, or commercial opportunities arising from your use of the Platform or reliance on its planning models."} /> </p>
             </section>
 
             <section>
               {/* TODO(legal): needs lawyer review before production launch */}
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">
-                7. Governing Law &amp; Dispute Resolution
-              </h2>
-              <p className="text-sm leading-relaxed">
-                These Terms shall be governed by and construed in accordance with the laws of the Islamic Republic of
-                Pakistan. Any dispute arising out of or in connection with these Terms shall be subject to the exclusive
-                jurisdiction of the competent courts of Islamabad or Lahore, Pakistan.
-              </p>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"> <UiText text={"7. Governing Law & Dispute Resolution"} /> </h2>
+              <p className="text-sm leading-relaxed"> <UiText text={"These Terms shall be governed by and construed in accordance with the laws of the Islamic Republic of Pakistan. Any dispute arising out of or in connection with these Terms shall be subject to the exclusive jurisdiction of the competent courts of Islamabad or Lahore, Pakistan."} /> </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">
-                8. Inquiries &amp; Legal Notices
-              </h2>
-              <p className="text-sm leading-relaxed">
-                For formal legal communications or questions regarding these Terms of Service, please contact our
-                administrative team via our{' '}
-                <Link to="/contact" className="text-pine underline dark:text-moss">
-                  Contact Portal
-                </Link>{' '}
-                or by email at <span className="font-mono text-xs">{CONTACT_EMAILS.legal}</span>.
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"> <UiText text={"8. Inquiries & Legal Notices"} /> </h2>
+              <p className="text-sm leading-relaxed"> <UiText text={"For formal legal communications or questions regarding these Terms of Service, please contact our administrative team via our"} />{' '}
+                <Link to="/contact" className="text-pine underline dark:text-moss"> <UiText text={"Contact Portal"} /> </Link>{' '} <UiText text={"or by email at"} /> <span className="font-mono text-xs">{CONTACT_EMAILS.legal}</span>.
               </p>
             </section>
           </div>

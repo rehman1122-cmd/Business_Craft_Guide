@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useEffect, useRef, useState } from 'react'
 import {
   Bot,
@@ -84,6 +85,7 @@ function createFreshThread() {
 /* ─── sub-components ─────────────────────────────────────────────────────── */
 
 function ChatBubble({ message }) {
+  const { tr: translateStaticUi } = useI18n()
   const isUser = message.role === 'user'
   const [copied, setCopied] = useState(false)
 
@@ -101,7 +103,7 @@ function ChatBubble({ message }) {
           isUser ? 'bg-pine text-sand dark:bg-moss' : 'bg-brass/20 text-brass-ink dark:bg-brass/30 dark:text-yellow-200'
         }`}
       >
-        {isUser ? 'You' : <Bot size={16} />}
+        {isUser ? <UiText text={"You"} /> : <Bot size={16} />}
       </div>
 
       <div className="group relative min-w-0 max-w-[85%]">
@@ -128,7 +130,7 @@ function ChatBubble({ message }) {
           <button
             onClick={copyText}
             className="absolute -bottom-2 right-3 rounded-full border border-line bg-paper p-1 text-ink/40 opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:text-pine dark:border-white/15 dark:bg-[#1a2e22] dark:text-sand/50 dark:hover:text-sand"
-            title="Copy response"
+            title={translateStaticUi("Copy response")}
           >
             {copied ? <Check size={12} className="text-green-500" /> : <Copy size={12} />}
           </button>
@@ -366,11 +368,13 @@ export function Advisor() {
             <Bot size={23} />
           </div>
           <div>
-            <h1 className="font-serif text-3xl text-pine dark:text-sand">AI Business Advisor</h1>
+            <h1 className="font-serif text-3xl text-pine dark:text-sand">
+              <UiText text="AI Business Advisor" />
+            </h1>
             <p className="text-xs text-ink/55 dark:text-sand/55">
               {ventureContext?.profile
                 ? `${ventureContext.profile.businessName} · ${ventureContext.profile.industry} · Readiness ${ventureContext.readinessIndex}/100`
-                : 'Compare ideas, work out costs and plan your next step'}
+                : <UiText text={"Compare ideas, work out costs and plan your next step"} />}
             </p>
           </div>
         </div>
@@ -381,14 +385,16 @@ export function Advisor() {
             onClick={exportAdvisoryMemo}
             className="flex items-center gap-1.5 rounded-full border border-line bg-paper px-3.5 py-2 text-xs font-medium text-ink/70 transition hover:border-pine hover:text-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70 dark:hover:border-moss"
           >
-            <Download size={13} /> Download notes
+            <Download size={13} />
+            <UiText text="Download notes" />
           </button>
           <button
             type="button"
             onClick={startNewSession}
             className="flex items-center gap-1.5 rounded-full bg-pine px-3.5 py-2 text-xs font-semibold text-sand transition hover:bg-moss dark:bg-moss"
           >
-            <Plus size={13} /> New chat
+            <Plus size={13} />
+            <UiText text="New chat" />
           </button>
         </div>
       </div>
@@ -412,8 +418,7 @@ export function Advisor() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
         <Panel className="p-3.5 flex flex-col justify-between max-h-[540px]">
           <div className="overflow-y-auto space-y-1.5">
-            <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-ink/45 dark:text-sand/45">
-              Conversations ({threads.length})
+            <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-ink/45 dark:text-sand/45"> <UiText text={"Conversations ("} />{threads.length})
             </div>
             {threads.map((thr) => {
               const isActive = thr.id === activeThread?.id
@@ -447,7 +452,7 @@ export function Advisor() {
           </div>
 
           <div className="mt-3 border-t border-line/60 pt-2.5 px-1 text-[10px] text-ink/45 dark:border-white/10 dark:text-sand/40">
-            Threads persist locally in your browser across sessions.
+            <UiText text="Threads persist locally in your browser across sessions." />
           </div>
         </Panel>
 
@@ -513,11 +518,11 @@ export function Advisor() {
               </div>
               <Button onClick={() => sendMessage()} disabled={loading || !input.trim()} className="shrink-0">
                 <Send size={15} />
-                Send
+                <UiText text="Send" />
               </Button>
             </div>
             <p className="mt-2 text-center text-xs text-ink/75 dark:text-sand/75">
-              The advisor has no live web access. Verify current legal, tax, and funding details with official sources.
+              <UiText text="The advisor has no live web access. Verify current legal, tax, and funding details with official sources." />
             </p>
           </div>
         </Panel>

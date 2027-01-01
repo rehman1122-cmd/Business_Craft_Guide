@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useEffect, useState } from 'react'
 import {
   Briefcase,
@@ -30,6 +31,7 @@ import {
 import { Seo } from '../components/Seo'
 
 export function Mentors({ workspace = false }) {
+  const { tr: translateStaticUi } = useI18n()
   const { token, user, canMentor } = useAuth()
   const [workspaceError, setWorkspaceError] = useState('')
   const [mentors, setMentors] = useState([])
@@ -361,36 +363,37 @@ export function Mentors({ workspace = false }) {
         <div className="space-y-4">
           <div className="rounded-3xl bg-pine p-6 text-sand">
             <p className="text-xs uppercase tracking-widest text-amber-200">{user.name}</p>
-            <h1 className="mt-2 font-serif text-4xl">Mentor panel</h1>
+            <h1 className="mt-2 font-serif text-4xl">
+              <UiText text="Mentor panel" />
+            </h1>
             <p className="my-3 text-sm">
               {workspaceData?.profile?.title || 'Manage your working hours and assigned consultations.'}
             </p>
             <Link className="text-sm underline" to="/app/mentors">
-              Browse the mentor directory →
+              <UiText text="Browse the mentor directory →" />
             </Link>
           </div>
           {workspaceError ? (
             <Notice>
               {workspaceError}{' '}
               <Link className="underline" to="/app/mentors/onboard">
-                Check application status
+                <UiText text="Check application status" />
               </Link>
             </Notice>
           ) : (
-            !workspaceData && <p role="status">Opening mentor workspace…</p>
+            !workspaceData && (
+              <p role="status">
+                <UiText text="Opening mentor workspace…" />
+              </p>
+            )
           )}
         </div>
       ) : (
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80">
-              Two-Sided Advisory Marketplace
-            </p>
-            <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">Vetted Founder Advisory</h1>
-            <p className="mt-2 max-w-2xl text-sm text-ink/70 dark:text-sand/60">
-              Browse verified specialists across tax, legal structuring, GTM funnels, and lean factory operations.
-              Booking opens after payment processing and cancellation workflows are configured.
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80"> <UiText text={"Two-Sided Advisory Marketplace"} /> </p>
+            <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100"><UiText text={"Vetted Founder Advisory"} /></h1>
+            <p className="mt-2 max-w-2xl text-sm text-ink/70 dark:text-sand/60"> <UiText text={"Browse verified specialists across tax, legal structuring, GTM funnels, and lean factory operations. Booking opens after payment processing and cancellation workflows are configured."} /> </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <button
@@ -401,7 +404,8 @@ export function Mentors({ workspace = false }) {
                   : 'border border-line bg-paper text-ink/70 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70'
               }`}
             >
-              <Users size={16} /> Mentor Directory
+              <Users size={16} />
+              <UiText text="Mentor Directory" />
             </button>
             <button
               onClick={() => setActiveTab('my-sessions')}
@@ -411,7 +415,7 @@ export function Mentors({ workspace = false }) {
                   : 'border border-line bg-paper text-ink/70 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70'
               }`}
             >
-              <Calendar size={16} /> My Sessions ({myBookings.length})
+              <Calendar size={16} /> <UiText text={"My Sessions ("} />{myBookings.length})
             </button>
             {canMentor ? (
               <Link
@@ -419,7 +423,7 @@ export function Mentors({ workspace = false }) {
                 to="/app/mentor"
               >
                 <Briefcase size={16} />
-                Mentor panel
+                <UiText text="Mentor panel" />
               </Link>
             ) : (
               user.role !== 'admin' && (
@@ -428,7 +432,7 @@ export function Mentors({ workspace = false }) {
                   to="/app/mentors/onboard"
                 >
                   <Briefcase size={16} />
-                  Mentor application
+                  <UiText text="Mentor application" />
                 </Link>
               )
             )}
@@ -443,12 +447,12 @@ export function Mentors({ workspace = false }) {
           <div className="rounded-2xl border border-line bg-sand/60 p-4 dark:border-white/10 dark:bg-white/5">
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink/70 dark:text-sand/70">
               <span className="flex items-center gap-2 font-medium text-pine dark:text-moss">
-                <ShieldCheck size={16} /> 4.3+ Mentor Quality Floor Guarantee
+                <ShieldCheck size={16} /> <UiText text={"4.3+ Mentor Quality Floor Guarantee"} /> </span>
+              <span>
+                <UiText text="Consultations require a configured payment provider before booking is enabled." />
               </span>
-              <span>Consultations require a configured payment provider before booking is enabled.</span>
               <span className="flex items-center gap-1 font-semibold text-ink dark:text-sand">
-                <Clock size={14} /> Pre-call briefs are compiled for saved bookings
-              </span>
+                <Clock size={14} /> <UiText text={"Pre-call briefs are compiled for saved bookings"} /> </span>
             </div>
           </div>
 
@@ -475,7 +479,7 @@ export function Mentors({ workspace = false }) {
               <Search size={15} className="absolute left-3 top-2.5 text-ink/40 dark:text-sand/40" />
               <input
                 type="text"
-                placeholder="Search advisors, skills, topics..."
+                placeholder={translateStaticUi("Search advisors, skills, topics...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full rounded-full border border-line bg-paper py-2 pl-9 pr-4 text-xs text-ink placeholder-ink/40 transition focus:border-pine focus:outline-none dark:border-white/15 dark:bg-white/10 dark:text-sand dark:placeholder-sand/40"
@@ -487,7 +491,7 @@ export function Mentors({ workspace = false }) {
           {mentorLoadError ? <Notice>{mentorLoadError}</Notice> : null}
           {!bookingEnabled ? (
             <Notice tone="success">
-              Mentor profiles are available to browse. Booking is paused until a real payment provider is configured.
+              <UiText text="Mentor profiles are available to browse. Booking is paused until a real payment provider is configured." />
             </Notice>
           ) : null}
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -522,7 +526,7 @@ export function Mentors({ workspace = false }) {
                     </div>
                     <div className="flex items-center gap-1 text-xs font-semibold text-brass-ink dark:text-yellow-400">
                       <Star size={13} className="fill-current text-brass-ink dark:text-yellow-400" />
-                      <span>{mentor.reviewsCount ? mentor.avgRating : 'New'}</span>
+                      <span>{mentor.reviewsCount ? mentor.avgRating : <UiText text={"New"} />}</span>
                       {mentor.reviewsCount ? (
                         <span className="text-ink/40 dark:text-sand/40">({mentor.reviewsCount})</span>
                       ) : null}
@@ -557,11 +561,11 @@ export function Mentors({ workspace = false }) {
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <div>
                       <span className="text-[10px] uppercase tracking-wider text-ink/40 dark:text-sand/40">
-                        Advisory Rate
+                        <UiText text="Advisory Rate" />
                       </span>
                       <div className="font-serif text-base font-semibold text-pine dark:text-green-200">
                         {formatPKR(mentor.hourlyRate)}
-                        <span className="text-[11px] font-normal text-ink/50 dark:text-sand/40"> / session</span>
+                        <span className="text-[11px] font-normal text-ink/50 dark:text-sand/40"> <UiText text={"/ session"} /></span>
                       </div>
                     </div>
                     <Button
@@ -572,7 +576,7 @@ export function Mentors({ workspace = false }) {
                         setBookingError('')
                       }}
                     >
-                      {bookingEnabled ? 'Book Session' : 'Unavailable'}
+                      {bookingEnabled ? <UiText text={"Book Session"} /> : <UiText text={"Unavailable"} />}
                     </Button>
                   </div>
                 </div>
@@ -588,13 +592,14 @@ export function Mentors({ workspace = false }) {
           {myBookings.length === 0 ? (
             <Panel className="p-10 text-center">
               <Calendar size={36} className="mx-auto text-ink/30 dark:text-sand/30" />
-              <h3 className="mt-3 font-serif text-lg dark:text-sand">No Scheduled Advisory Sessions Yet</h3>
-              <p className="mt-1 text-xs text-ink/60 dark:text-sand/60">
-                Book an advisory sprint with verified domain mentors to review your financial models, legal agreements,
-                and go-to-market plan.
-              </p>
+              <h3 className="mt-3 font-serif text-lg dark:text-sand">
+                <UiText text="No Scheduled Advisory Sessions Yet" />
+              </h3>
+              <p className="mt-1 text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Book an advisory sprint with verified domain mentors to review your financial models, legal agreements, and go-to-market plan."} /> </p>
               <div className="mt-4">
-                <Button onClick={() => setActiveTab('marketplace')}>Browse Mentor Directory</Button>
+                <Button onClick={() => setActiveTab('marketplace')}>
+                  <UiText text="Browse Mentor Directory" />
+                </Button>
               </div>
             </Panel>
           ) : (
@@ -628,7 +633,7 @@ export function Mentors({ workspace = false }) {
                           <span className="font-serif text-sm font-semibold text-pine dark:text-green-200">
                             {formatPKR(b.amountPaid || mentorObj.hourlyRate || 0)}
                           </span>
-                          <p className="text-[10px] text-ink/40 dark:text-sand/40">{b.durationMins || 45} mins</p>
+                          <p className="text-[10px] text-ink/40 dark:text-sand/40">{b.durationMins || 45} <UiText text={"mins"} /></p>
                         </div>
                       </div>
 
@@ -638,8 +643,7 @@ export function Mentors({ workspace = false }) {
                           <span>{dateStr}</span>
                         </div>
                         {b.transactionId && (
-                          <div className="text-[10px] font-mono text-ink/50 dark:text-sand/50">
-                            Ref: {b.transactionId} ({b.paymentMethod || 'Payment provider'})
+                          <div className="text-[10px] font-mono text-ink/50 dark:text-sand/50"> <UiText text={"Ref:"} /> {b.transactionId} ({b.paymentMethod || 'Payment provider'})
                           </div>
                         )}
                         {b.notes && (
@@ -648,15 +652,13 @@ export function Mentors({ workspace = false }) {
                           </p>
                         )}
                         {b.refundStatus && b.refundStatus !== 'NOT_REQUESTED' ? (
-                          <div className="pt-1 text-[11px] text-rust">Refund request: {b.refundStatus}</div>
+                          <div className="pt-1 text-[11px] text-rust"><UiText text={"Refund request:"} /> {b.refundStatus}</div>
                         ) : null}
                         {b.meetingProvisioningStatus === 'FAILED' ? (
-                          <div className="pt-1 text-[11px] text-rust">
-                            Payment is confirmed; Zoom setup needs administrator attention.
-                          </div>
+                          <div className="pt-1 text-[11px] text-rust"> <UiText text={"Payment is confirmed; Zoom setup needs administrator attention."} /> </div>
                         ) : null}
                         {b.meetingProvisioningStatus === 'PENDING' ? (
-                          <div className="pt-1 text-[11px] text-ink/55">Zoom room is being prepared.</div>
+                          <div className="pt-1 text-[11px] text-ink/55"><UiText text={"Zoom room is being prepared."} /></div>
                         ) : null}
                       </div>
                     </div>
@@ -667,7 +669,8 @@ export function Mentors({ workspace = false }) {
                           onClick={() => setViewingBrief(b.sprintBrief || {})}
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-pine underline-offset-4 hover:underline dark:text-moss"
                         >
-                          <FileText size={14} /> View Pre-Call Brief
+                          <FileText size={14} />
+                          <UiText text="View Pre-Call Brief" />
                         </button>
 
                         {b.paymentStatus === 'CONFIRMED' && (
@@ -686,8 +689,7 @@ export function Mentors({ workspace = false }) {
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-pine underline-offset-4 hover:underline dark:text-moss"
                             title="Download calendar event file"
                           >
-                            <Download size={14} /> Add to Calendar (.ics)
-                          </button>
+                            <Download size={14} /> <UiText text={"Add to Calendar (.ics)"} /> </button>
                         )}
                       </div>
 
@@ -698,17 +700,18 @@ export function Mentors({ workspace = false }) {
                           rel="noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-full bg-pine px-4 py-1.5 text-xs font-medium text-sand shadow transition hover:bg-moss dark:bg-moss dark:hover:bg-pine"
                         >
-                          <Video size={13} /> Join Live Video Room
+                          <Video size={13} />
+                          <UiText text="Join Live Video Room" />
                         </a>
                       ) : (
                         <div className="flex flex-wrap gap-2">
                           {b.paymentStatus === 'PENDING_PAYMENT' ? (
                             <Button size="sm" disabled={!bookingEnabled} onClick={() => setPendingBooking(b)}>
-                              {bookingEnabled ? 'Continue JazzCash checkout' : 'Payment unavailable'}
+                              {bookingEnabled ? <UiText text={"Continue JazzCash checkout"} /> : <UiText text={"Payment unavailable"} />}
                             </Button>
                           ) : null}
                           {b.paymentStatus === 'CONFIRMED' && !b.meetingUrl ? (
-                            <span className="text-xs text-ink/55">Zoom link will appear when provisioned.</span>
+                            <span className="text-xs text-ink/55"><UiText text={"Zoom link will appear when provisioned."} /></span>
                           ) : null}
                         </div>
                       )}
@@ -730,11 +733,11 @@ export function Mentors({ workspace = false }) {
                                 setRescheduleError('')
                               }}
                             >
-                              Reschedule
+                              <UiText text="Reschedule" />
                             </Button>
                           )}
                           <Button size="sm" variant="ghost" onClick={() => updateBookingStatus(b, 'CANCELLED')}>
-                            {b.paymentStatus === 'CONFIRMED' ? 'Request cancellation/refund' : 'Cancel reservation'}
+                            {b.paymentStatus === 'CONFIRMED' ? <UiText text={"Request cancellation/refund"} /> : <UiText text={"Cancel reservation"} />}
                           </Button>
                         </div>
                       ) : null}
@@ -754,20 +757,24 @@ export function Mentors({ workspace = false }) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Panel className="p-5">
               <span className="text-xs uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                Total Consultations
+                <UiText text="Total Consultations" />
               </span>
               <p className="mt-1 font-serif text-3xl font-bold text-pine dark:text-sand">
                 {workspaceData?.stats?.totalConsultations || 0}
               </p>
             </Panel>
             <Panel className="p-5">
-              <span className="text-xs uppercase tracking-wider text-ink/50 dark:text-sand/50">Confirmed Sessions</span>
+              <span className="text-xs uppercase tracking-wider text-ink/50 dark:text-sand/50">
+                <UiText text="Confirmed Sessions" />
+              </span>
               <p className="mt-1 font-serif text-3xl font-bold text-moss">
                 {workspaceData?.stats?.confirmedCount || 0}
               </p>
             </Panel>
             <Panel className="p-5">
-              <span className="text-xs uppercase tracking-wider text-ink/50 dark:text-sand/50">Mentor earnings</span>
+              <span className="text-xs uppercase tracking-wider text-ink/50 dark:text-sand/50">
+                <UiText text="Mentor earnings" />
+              </span>
               <p className="mt-1 font-serif text-3xl font-bold text-brass-ink dark:text-yellow-300">
                 {formatPKR(workspaceData?.stats?.totalEarnings || 0)}
               </p>
@@ -778,9 +785,11 @@ export function Mentors({ workspace = false }) {
           <Panel className="p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 dark:border-white/10">
               <div>
-                <h3 className="font-serif text-xl font-bold dark:text-sand">Working Hours &amp; Availability</h3>
+                <h3 className="font-serif text-xl font-bold dark:text-sand">
+                  <UiText text="Working Hours & Availability" />
+                </h3>
                 <p className="text-xs text-ink/60 dark:text-sand/60">
-                  Manage your recurring weekly appointment slots published to founders.
+                  <UiText text="Manage your recurring weekly appointment slots published to founders." />
                 </p>
               </div>
             </div>
@@ -815,7 +824,7 @@ export function Mentors({ workspace = false }) {
 
             <div className="mt-4 flex flex-wrap items-center gap-3 pt-3 border-t border-line/60 dark:border-white/10">
               <select
-                aria-label="Working day"
+                aria-label={translateStaticUi("Working day")}
                 value={newDay}
                 onChange={(e) => setNewDay(e.target.value)}
                 className="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-white/10 dark:text-sand"
@@ -828,25 +837,28 @@ export function Mentors({ workspace = false }) {
               </select>
               <input
                 type="text"
-                aria-label="Working hours"
+                aria-label={translateStaticUi("Working hours")}
                 value={newTimeSlot}
                 onChange={(e) => setNewTimeSlot(e.target.value)}
                 placeholder="e.g. 14:00 - 15:00"
                 className="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs text-ink dark:border-white/15 dark:bg-white/10 dark:text-sand"
               />
               <Button size="sm" onClick={handleAddAvailabilitySlot}>
-                <Plus size={14} /> Add Slot
+                <Plus size={14} />
+                <UiText text="Add Slot" />
               </Button>
             </div>
           </Panel>
 
           {/* Upcoming Consultations Table */}
           <Panel className="p-6">
-            <h3 className="font-serif text-xl font-bold dark:text-sand">Assigned Consultations</h3>
+            <h3 className="font-serif text-xl font-bold dark:text-sand">
+              <UiText text="Assigned Consultations" />
+            </h3>
             <div className="mt-4 divide-y divide-line/60 dark:divide-white/10">
               {(workspaceData?.consultations || []).length === 0 ? (
                 <p className="py-6 text-center text-xs text-ink/50 dark:text-sand/50">
-                  No consultation appointments requested yet.
+                  <UiText text="No consultation appointments requested yet." />
                 </p>
               ) : (
                 workspaceData.consultations.map((c) => (
@@ -856,8 +868,7 @@ export function Mentors({ workspace = false }) {
                         {c.sprintBrief?.businessName || 'Founder Venture'}
                       </div>
                       <div className="text-[11px] text-ink/60 dark:text-sand/60">
-                        {formatDateTimePKT(c.scheduledStartUtc)} ({c.durationMins || 45} mins)
-                      </div>
+                        {formatDateTimePKT(c.scheduledStartUtc)} ({c.durationMins || 45} <UiText text={"mins)"} /> </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="rounded bg-pine/10 px-2 py-0.5 text-[10px] font-semibold text-pine dark:bg-moss/20 dark:text-moss">
@@ -867,7 +878,7 @@ export function Mentors({ workspace = false }) {
                         onClick={() => setViewingBrief(c.sprintBrief || {})}
                         className="rounded border border-line px-2.5 py-1 text-xs hover:border-pine dark:border-white/15"
                       >
-                        Review Pre-Call Brief
+                        <UiText text="Review Pre-Call Brief" />
                       </button>
                       {c.paymentStatus === 'CONFIRMED' && c.meetingUrl ? (
                         <a
@@ -876,10 +887,12 @@ export function Mentors({ workspace = false }) {
                           rel="noreferrer"
                           className="rounded bg-pine px-3 py-1 text-xs text-sand hover:bg-moss dark:bg-moss dark:hover:bg-pine"
                         >
-                          Start Room
+                          <UiText text="Start Room" />
                         </a>
                       ) : (
-                        <span className="text-[11px] text-ink/50">Meeting link pending</span>
+                        <span className="text-[11px] text-ink/50">
+                          <UiText text="Meeting link pending" />
+                        </span>
                       )}
                     </div>
                   </div>
@@ -903,12 +916,14 @@ export function Mentors({ workspace = false }) {
 
             <div className="border-b border-line pb-4 dark:border-white/10">
               <span className="text-[10px] font-semibold uppercase tracking-wider text-brass-ink dark:text-yellow-400">
-                Step 1: Choose Slot &amp; Intake
+                <UiText text="Step 1: Choose Slot & Intake" />
               </span>
-              <h2 className="mt-1 font-serif text-2xl dark:text-sand">Booking with {selectedMentor.name}</h2>
+              <h2 className="mt-1 font-serif text-2xl dark:text-sand">
+                <UiText text="Booking with" />
+                {selectedMentor.name}
+              </h2>
               <p className="text-xs text-ink/60 dark:text-sand/60">
-                {selectedMentor.title} • {formatPKR(selectedMentor.hourlyRate)} / hour
-              </p>
+                {selectedMentor.title} • {formatPKR(selectedMentor.hourlyRate)} <UiText text={"/ hour"} /> </p>
             </div>
 
             <form onSubmit={handleBookingInitiate} className="mt-4 space-y-4">
@@ -920,8 +935,7 @@ export function Mentors({ workspace = false }) {
 
               {/* Mentor Weekly Availability Preview */}
               <div className="rounded-xl border border-line bg-sand/60 p-3 text-xs dark:border-white/10 dark:bg-white/5">
-                <span className="font-semibold text-ink dark:text-sand">
-                  Regular availability ({selectedMentor.timezone || 'Asia/Karachi'})
+                <span className="font-semibold text-ink dark:text-sand"> <UiText text={"Regular availability ("} />{selectedMentor.timezone || 'Asia/Karachi'})
                 </span>
                 <div className="mt-1 flex flex-wrap gap-2 text-ink/70 dark:text-sand/70">
                   {(selectedMentor.availability || selectedMentor.availabilitySlots || []).map((slot, i) => (
@@ -966,18 +980,14 @@ export function Mentors({ workspace = false }) {
                       name="duration"
                       checked={sessionDuration === 45}
                       onChange={() => setSessionDuration(45)}
-                    />
-                    45-Minute Strategic Sprint
-                  </label>
+                    /> <UiText text={"45-Minute Strategic Sprint"} /> </label>
                   <label className="flex items-center gap-2 text-xs text-ink/80 dark:text-sand/80 cursor-pointer">
                     <input
                       type="radio"
                       name="duration"
                       checked={sessionDuration === 60}
                       onChange={() => setSessionDuration(60)}
-                    />
-                    60-Minute Deep Dive
-                  </label>
+                    /> <UiText text={"60-Minute Deep Dive"} /> </label>
                 </div>
               </Field>
 
@@ -985,7 +995,7 @@ export function Mentors({ workspace = false }) {
                 <textarea
                   rows={2}
                   className={inputClass}
-                  placeholder="e.g. Audit our unit economics model and validate our pricing tier before launching sales outreach..."
+                  placeholder={translateStaticUi("e.g. Audit our unit economics model and validate our pricing tier before launching sales outreach...")}
                   value={intakeGoal}
                   onChange={(e) => setIntakeGoal(e.target.value)}
                   required
@@ -995,7 +1005,7 @@ export function Mentors({ workspace = false }) {
               <Field label="Current Friction Point (Optional)" hint="Where is the team currently stuck?">
                 <input
                   className={inputClass}
-                  placeholder="e.g. Conflicting advice on sole proprietorship vs SMC registration..."
+                  placeholder={translateStaticUi("e.g. Conflicting advice on sole proprietorship vs SMC registration...")}
                   value={intakeBlocker}
                   onChange={(e) => setIntakeBlocker(e.target.value)}
                 />
@@ -1009,11 +1019,10 @@ export function Mentors({ workspace = false }) {
                   onChange={(e) => setShareSprintBriefConsent(e.target.checked)}
                 />
                 <div>
-                  <span className="font-semibold text-pine dark:text-moss">Include 24-Hour Pre-Call Founder Brief</span>
-                  <p className="text-[11px] text-ink/60 dark:text-sand/60">
-                    Dispatches a 1-page summary of your venture profile and verified sprint answers to your mentor 24
-                    hours prior to the session.
-                  </p>
+                  <span className="font-semibold text-pine dark:text-moss">
+                    <UiText text="Include 24-Hour Pre-Call Founder Brief" />
+                  </span>
+                  <p className="text-[11px] text-ink/60 dark:text-sand/60"> <UiText text={"Dispatches a 1-page summary of your venture profile and verified sprint answers to your mentor 24 hours prior to the session."} /> </p>
                 </div>
               </label>
 
@@ -1024,26 +1033,23 @@ export function Mentors({ workspace = false }) {
                   onChange={(event) => setTermsAccepted(event.target.checked)}
                   disabled={!bookingTermsUrl}
                 />
-                <span>
-                  I have read and accept the{' '}
+                <span> <UiText text={"I have read and accept the"} />{' '}
                   <a
                     className="text-pine underline dark:text-moss"
                     href={bookingTermsUrl || undefined}
                     target="_blank"
                     rel="noreferrer"
-                  >
-                    session, cancellation, and refund terms
-                  </a>
+                  > <UiText text={"session, cancellation, and refund terms"} /> </a>
                   .
                 </span>
               </label>
 
               <div className="flex justify-end gap-2 pt-2">
                 <Button variant="ghost" type="button" onClick={() => setSelectedMentor(null)} disabled={isSubmitting}>
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button type="submit" disabled={isSubmitting || !termsAccepted || !bookingEnabled}>
-                  {isSubmitting ? 'Checking Conflict...' : 'Proceed to Payment Checkout'}
+                  {isSubmitting ? <UiText text={"Checking Conflict..."} /> : <UiText text={"Proceed to Payment Checkout"} />}
                 </Button>
               </div>
             </form>
@@ -1064,13 +1070,12 @@ export function Mentors({ workspace = false }) {
 
             <div className="border-b border-line pb-4 dark:border-white/10">
               <span className="text-[10px] font-semibold uppercase tracking-wider text-moss">
-                Step 2: Payment setup
+                <UiText text="Step 2: Payment setup" />
               </span>
-              <h2 className="mt-1 font-serif text-2xl font-bold dark:text-sand">Checkout &amp; Confirmation</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/60">
-                You’ll be sent to JazzCash. Your booking is confirmed only after its signed payment response is
-                verified.
-              </p>
+              <h2 className="mt-1 font-serif text-2xl font-bold dark:text-sand">
+                <UiText text="Checkout & Confirmation" />
+              </h2>
+              <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"You’ll be sent to JazzCash. Your booking is confirmed only after its signed payment response is verified."} /> </p>
             </div>
 
             <form onSubmit={handlePaymentCheckout} className="mt-4 space-y-4">
@@ -1083,15 +1088,15 @@ export function Mentors({ workspace = false }) {
                   return (
                     <>
                       <div className="flex justify-between text-ink/70 dark:text-sand/60">
-                        <span>Session fee ({pendingBooking.durationMins} min):</span>
+                        <span><UiText text={"Session fee ("} />{pendingBooking.durationMins} <UiText text={"min):"} /></span>
                         <span>{formatPKR(sessionFee)}</span>
                       </div>
                       <div className="flex justify-between text-ink/70 dark:text-sand/60">
-                        <span>Platform fee (15%):</span>
+                        <span><UiText text={"Platform fee (15%):"} /></span>
                         <span>{formatPKR(platformFee)}</span>
                       </div>
                       <div className="flex justify-between font-semibold border-t border-line/60 pt-2 dark:border-white/10">
-                        <span className="text-ink dark:text-sand">Total due:</span>
+                        <span className="text-ink dark:text-sand"><UiText text={"Total due:"} /></span>
                         <span className="font-serif text-pine dark:text-sand">
                           {formatPKR(pendingBooking.amountPaid)}
                         </span>
@@ -1100,12 +1105,14 @@ export function Mentors({ workspace = false }) {
                   )
                 })()}
                 <div className="flex justify-between text-ink/60 dark:text-sand/60 text-[11px]">
-                  <span>Meeting Room:</span>
-                  <span>Zoom link appears after payment and meeting setup</span>
+                  <span>
+                    <UiText text="Meeting Room:" />
+                  </span>
+                  <span><UiText text={"Zoom link appears after payment and meeting setup"} /></span>
                 </div>
               </div>
 
-              <Notice>Secure hosted checkout by JazzCash. This page never collects wallet PINs or card details.</Notice>
+              <Notice><UiText text={"Secure hosted checkout by JazzCash. This page never collects wallet PINs or card details."} /></Notice>
 
               <div className="flex justify-end gap-2 pt-2">
                 <Button
@@ -1114,11 +1121,11 @@ export function Mentors({ workspace = false }) {
                   onClick={() => setPendingBooking(null)}
                   disabled={isProcessingPayment}
                 >
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button type="submit" disabled={isProcessingPayment}>
                   {isProcessingPayment
-                    ? 'Verifying Gateway...'
+                    ? <UiText text={"Verifying Gateway..."} />
                     : `Pay ${formatPKR(pendingBooking.amountPaid)} & Confirm`}
                 </Button>
               </div>
@@ -1140,17 +1147,14 @@ export function Mentors({ workspace = false }) {
 
             <div className="border-b border-line pb-4 dark:border-white/10">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-pine/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-pine dark:bg-moss/20 dark:text-moss">
-                <FileText size={12} /> Automated 1-Page Pre-Call Brief
-              </span>
+                <FileText size={12} /> <UiText text={"Automated 1-Page Pre-Call Brief"} /> </span>
               <h2 className="mt-2 font-serif text-2xl font-bold dark:text-sand">
                 {viewingBrief.businessName || 'Founder Venture'}
               </h2>
               <div className="mt-1 flex flex-wrap gap-3 text-xs text-ink/60 dark:text-sand/60">
-                <span>
-                  Industry: <strong>{viewingBrief.industry || 'Technology'}</strong>
+                <span> <UiText text={"Industry:"} /> <strong>{viewingBrief.industry || 'Technology'}</strong>
                 </span>
-                <span>
-                  Stage: <strong>{viewingBrief.stage || 'Validation'}</strong>
+                <span> <UiText text={"Stage:"} /> <strong>{viewingBrief.stage || 'Validation'}</strong>
                 </span>
               </div>
             </div>
@@ -1159,7 +1163,7 @@ export function Mentors({ workspace = false }) {
               {/* Key Highlights */}
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Session Highlights
+                  <UiText text="Session Highlights" />
                 </h4>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {(viewingBrief.keyHighlights || []).map((h, i) => (
@@ -1175,9 +1179,7 @@ export function Mentors({ workspace = false }) {
 
               {/* Compiled Sprint Card Micro-Answers */}
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60">
-                  Founder Sprint Micro-Answers
-                </h4>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-ink/60 dark:text-sand/60"> <UiText text={"Founder Sprint Micro-Answers"} /> </h4>
                 {viewingBrief.sprintAnswersSummary && Object.keys(viewingBrief.sprintAnswersSummary).length > 0 ? (
                   <div className="mt-2 space-y-3">
                     {Object.entries(viewingBrief.sprintAnswersSummary).map(([taskTitle, answers]) => (
@@ -1200,16 +1202,15 @@ export function Mentors({ workspace = false }) {
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-2 text-xs text-ink/50 dark:text-sand/50 italic">
-                    Founder has not yet filled Sprint Cards in the Roadmap. All initial intake answers will be refreshed
-                    automatically as tasks are completed.
-                  </p>
+                  <p className="mt-2 text-xs text-ink/50 dark:text-sand/50 italic"> <UiText text={"Founder has not yet filled Sprint Cards in the Roadmap. All initial intake answers will be refreshed automatically as tasks are completed."} /> </p>
                 )}
               </div>
             </div>
 
             <div className="mt-6 flex justify-end gap-2 border-t border-line/60 pt-4 dark:border-white/10">
-              <Button onClick={() => setViewingBrief(null)}>Close Brief</Button>
+              <Button onClick={() => setViewingBrief(null)}>
+                <UiText text="Close Brief" />
+              </Button>
             </div>
           </Panel>
         </div>
@@ -1227,10 +1228,13 @@ export function Mentors({ workspace = false }) {
             </button>
 
             <div className="border-b border-line pb-4 dark:border-white/10">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-moss">Reschedule Session</span>
-              <h2 className="mt-1 font-serif text-2xl dark:text-sand">Change Consultation Time</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/60">
-                Select a new slot for your session with {reschedulingBooking.mentor?.name || 'Mentor'}.
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-moss">
+                <UiText text="Reschedule Session" />
+              </span>
+              <h2 className="mt-1 font-serif text-2xl dark:text-sand">
+                <UiText text="Change Consultation Time" />
+              </h2>
+              <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Select a new slot for your session with"} /> {reschedulingBooking.mentor?.name || 'Mentor'}.
               </p>
             </div>
 
@@ -1271,18 +1275,14 @@ export function Mentors({ workspace = false }) {
                       name="rescheduleDuration"
                       checked={rescheduleDuration === 45}
                       onChange={() => setRescheduleDuration(45)}
-                    />
-                    45 Minutes
-                  </label>
+                    /> <UiText text={"45 Minutes"} /> </label>
                   <label className="flex items-center gap-2 text-xs text-ink/80 dark:text-sand/80 cursor-pointer">
                     <input
                       type="radio"
                       name="rescheduleDuration"
                       checked={rescheduleDuration === 60}
                       onChange={() => setRescheduleDuration(60)}
-                    />
-                    60 Minutes
-                  </label>
+                    /> <UiText text={"60 Minutes"} /> </label>
                 </div>
               </Field>
 
@@ -1293,10 +1293,10 @@ export function Mentors({ workspace = false }) {
                   onClick={() => setReschedulingBooking(null)}
                   disabled={isRescheduling}
                 >
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button type="submit" disabled={isRescheduling}>
-                  {isRescheduling ? 'Rescheduling...' : 'Confirm New Time'}
+                  {isRescheduling ? <UiText text={"Rescheduling..."} /> : <UiText text={"Confirm New Time"} />}
                 </Button>
               </div>
             </form>

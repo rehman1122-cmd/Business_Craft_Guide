@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { ReportEditor } from '../components/ReportEditor'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -34,6 +35,7 @@ const DEFAULT_INTAKE_DATA = {
 }
 
 export function Roadmap() {
+  const { tr: translateStaticUi } = useI18n()
   const { token } = useAuth()
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -432,7 +434,7 @@ export function Roadmap() {
         if (statusFilter === 'pending' && task.done) return false
         if (statusFilter === 'completed' && !task.done) return false
         if (statusFilter === 'mandatory' && !task.isMandatory) return false
-        if (q && !`${task.title} ${task.desc} ${task.tooltip || ''}`.toLowerCase().includes(q)) return false
+        if (q && !`${translateStaticUi(task.title)} ${translateStaticUi(task.desc)} ${task.tooltip || ''}`.toLowerCase().includes(q)) return false
         return true
       })
       return { ...st, visibleTasks: tasks }
@@ -449,23 +451,17 @@ export function Roadmap() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80">
-            Business planning
-          </p>
-          <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">Your business roadmap</h1>
-          <p className="mt-2 max-w-2xl text-sm text-ink/70 dark:text-sand/60">
-            Your answers shape these four stages. Complete 80% of the required tasks in each stage to unlock the next
-            one.
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80"> <UiText text={"Business planning"} /> </p>
+          <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100"><UiText text={"Your business roadmap"} /></h1>
+          <p className="mt-2 max-w-2xl text-sm text-ink/70 dark:text-sand/60"> <UiText text={"Your answers shape these four stages. Complete 80% of the required tasks in each stage to unlock the next one."} /> </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" onClick={() => openProfileModal('intake')}>
-            <SlidersHorizontal size={14} /> {data?.profile ? 'Re-run Intake Quiz' : 'Configure Intake Quiz'}
+            <SlidersHorizontal size={14} /> {data?.profile ? <UiText text={"Re-run Intake Quiz"} /> : <UiText text={"Configure Intake Quiz"} />}
           </Button>
           <Button onClick={openCompiledPlan}>
-            <FileText size={14} /> Review business plan
-          </Button>
+            <FileText size={14} /> <UiText text={"Review business plan"} /> </Button>
           <Button
             variant="secondary"
             onClick={handleDownloadPdf}
@@ -473,7 +469,7 @@ export function Roadmap() {
             title="Download server-generated PDF business plan"
           >
             <Download size={14} className={downloadingPdf ? 'animate-bounce' : ''} />
-            {downloadingPdf ? 'Downloading…' : 'Download PDF'}
+            {downloadingPdf ? <UiText text={"Downloading…"} /> : <UiText text={"Download PDF"} />}
           </Button>
         </div>
       </div>
@@ -488,9 +484,11 @@ export function Roadmap() {
             <div className="flex-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pine dark:text-moss">
-                  <span>Venture Profile</span>
+                  <span>
+                    <UiText text="Venture Profile" />
+                  </span>
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span className="text-ink/50 dark:text-sand/50">Customized Dependency Graph</span>
+                  <span className="text-ink/50 dark:text-sand/50"><UiText text={"Customized Dependency Graph"} /></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Button
@@ -500,39 +498,31 @@ export function Roadmap() {
                     onClick={() => openProfileModal('edit')}
                     aria-label="Edit venture profile"
                   >
-                    <Edit3 size={13} /> Edit Profile
-                  </Button>
+                    <Edit3 size={13} /> <UiText text={"Edit Profile"} /> </Button>
                   <button
                     type="button"
                     onClick={() => setShowDeleteConfirm(true)}
-                    aria-label="Delete venture profile"
+                    aria-label={translateStaticUi("Delete venture profile")}
                     className="inline-flex items-center gap-1.5 rounded-full border border-rust/30 bg-rust/10 px-3 py-1.5 text-xs font-medium text-rust transition hover:bg-rust/15 focus:outline-none focus:ring-2 focus:ring-rust/40 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300 dark:hover:bg-red-500/20"
                   >
-                    <Trash2 size={13} /> Delete Profile
-                  </button>
+                    <Trash2 size={13} /> <UiText text={"Delete Profile"} /> </button>
                 </div>
               </div>
               <h2 className="mt-1 font-serif text-2xl text-ink dark:text-sand">{data.profile.businessName}</h2>
               {data.profile.primaryGoal && (
-                <p className="mt-1 text-xs text-ink/60 dark:text-sand/60">
-                  90-Day Objective: {data.profile.primaryGoal}
+                <p className="mt-1 text-xs text-ink/60 dark:text-sand/60"> <UiText text={"90-Day Objective:"} /> {data.profile.primaryGoal}
                 </p>
               )}
               <div className="mt-2.5 flex flex-wrap gap-2 text-xs text-ink/70 dark:text-sand/70">
-                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5">
-                  Industry: {formatDomainLabel('industry', data.profile.industry)}
+                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5"> <UiText text={"Industry:"} /> {formatDomainLabel('industry', data.profile.industry)}
                 </span>
-                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5">
-                  Stage: {formatDomainLabel('stage', data.profile.stage)}
+                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5"> <UiText text={"Stage:"} /> {formatDomainLabel('stage', data.profile.stage)}
                 </span>
-                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5">
-                  Entity: {formatDomainLabel('entity', data.profile.entityType)}
+                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5"> <UiText text={"Entity:"} /> {formatDomainLabel('entity', data.profile.entityType)}
                 </span>
-                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5">
-                  Budget: {formatDomainLabel('budget', data.profile.budgetRange)}
+                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5"> <UiText text={"Budget:"} /> {formatDomainLabel('budget', data.profile.budgetRange)}
                 </span>
-                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5">
-                  Team: {data.profile.teamSize || 1} · {data.profile.country || 'Pakistan'}
+                <span className="rounded-full border border-line bg-sand px-3 py-1 font-medium dark:border-white/10 dark:bg-white/5"> <UiText text={"Team:"} /> {data.profile.teamSize || 1} · {data.profile.country || 'Pakistan'}
                 </span>
               </div>
             </div>
@@ -540,7 +530,7 @@ export function Roadmap() {
             {/* Overall Progress Meter */}
             <div className="w-full max-w-xs space-y-2 rounded-2xl bg-sand/70 p-4 dark:bg-white/5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-ink dark:text-sand">Overall Velocity</span>
+                <span className="font-semibold text-ink dark:text-sand"><UiText text={"Overall Velocity"} /></span>
                 <span className="font-mono font-bold text-pine dark:text-moss">{data.overallProgress}%</span>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-line dark:bg-white/10">
@@ -551,9 +541,10 @@ export function Roadmap() {
               </div>
               <div className="flex items-center justify-between text-[11px] text-ink/50 dark:text-sand/50">
                 <span>
-                  {data.completedTasks} of {data.totalTasks} Tasks Validated
-                </span>
-                <span>4 Stage Gates</span>
+                  {data.completedTasks}
+                  <UiText text="of" />
+                  {data.totalTasks} <UiText text={"Tasks Validated"} /> </span>
+                <span><UiText text={"4 Stage Gates"} /></span>
               </div>
             </div>
           </div>
@@ -563,16 +554,13 @@ export function Roadmap() {
           <Panel className="flex flex-wrap items-center justify-between gap-4 border-dashed p-5">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-ink/55 dark:text-sand/55">
-                Venture Profile
+                <UiText text="Venture Profile" />
               </span>
-              <h2 className="mt-1 font-serif text-xl text-ink dark:text-sand">No Active Venture Profile</h2>
-              <p className="mt-1 text-xs text-ink/60 dark:text-sand/60">
-                Complete the intake wizard to save your venture metadata and customize your dependency graph.
-              </p>
+              <h2 className="mt-1 font-serif text-xl text-ink dark:text-sand"><UiText text={"No Active Venture Profile"} /></h2>
+              <p className="mt-1 text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Complete the intake wizard to save your venture metadata and customize your dependency graph."} /> </p>
             </div>
             <Button type="button" onClick={() => openProfileModal('intake')}>
-              <SlidersHorizontal size={14} /> Create Venture Profile
-            </Button>
+              <SlidersHorizontal size={14} /> <UiText text={"Create Venture Profile"} /> </Button>
           </Panel>
         )
       )}
@@ -587,9 +575,7 @@ export function Roadmap() {
                 ? 'bg-pine text-sand dark:bg-moss dark:text-white'
                 : 'border border-line bg-paper text-ink/70 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70'
             }`}
-          >
-            All 4 Stages
-          </button>
+          > <UiText text={"All 4 Stages"} /> </button>
           {stages.map((st) => (
             <button
               key={st.id}
@@ -600,7 +586,8 @@ export function Roadmap() {
                   : 'border border-line bg-paper text-ink/70 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70'
               }`}
             >
-              Stage {st.id} ({st.progress}%)
+              <UiText text="Stage" />
+              {st.id} ({st.progress}%)
             </button>
           ))}
         </div>
@@ -633,7 +620,7 @@ export function Roadmap() {
             <input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search milestones…"
+              placeholder={translateStaticUi("Search milestones…")}
               className="w-44 rounded-full border border-line bg-paper py-1.5 pl-8 pr-3 text-xs outline-none focus:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand"
             />
           </div>
@@ -642,7 +629,7 @@ export function Roadmap() {
 
       {/* Stage Gates & Tasks */}
       {loading ? (
-        <div className="py-12 text-center text-sm text-ink/60 dark:text-sand/60">Loading customized roadmap...</div>
+        <div className="py-12 text-center text-sm text-ink/60 dark:text-sand/60"><UiText text={"Loading customized roadmap..."} /></div>
       ) : (
         <div className="space-y-6">
           {filteredStages.map((st) => (
@@ -668,28 +655,25 @@ export function Roadmap() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-serif text-xl font-bold text-ink dark:text-sand">{st.title}</h3>
+                      <h3 className="font-serif text-xl font-bold text-ink dark:text-sand">{translateStaticUi(st.title)}</h3>
                       {st.locked && (
-                        <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink/60 dark:bg-white/10 dark:text-sand/60">
-                          Locked (Requires 80% Stage {st.id - 1})
+                        <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink/60 dark:bg-white/10 dark:text-sand/60"> <UiText text={"Locked (Requires 80% Stage"} /> {st.id - 1})
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-ink/60 dark:text-sand/60">{st.desc}</p>
+                    <p className="text-xs text-ink/60 dark:text-sand/60">{translateStaticUi(st.desc)}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="text-right">
                     <div className="font-mono text-xs font-bold text-pine dark:text-moss">
-                      {st.mandatoryProgress !== undefined ? st.mandatoryProgress : st.progress}% Mandatory
-                    </div>
+                      {st.mandatoryProgress !== undefined ? st.mandatoryProgress : st.progress}<UiText text={"% Mandatory"} /> </div>
                     <div className="text-[10px] text-ink/50 dark:text-sand/50">
                       {st.mandatoryCompleted !== undefined
                         ? `${st.mandatoryCompleted}/${st.mandatoryTotal} Mandatory`
                         : ''}{' '}
-                      ({st.tasks.filter((t) => t.done).length} / {st.tasks.length} Total)
-                    </div>
+                      ({st.tasks.filter((t) => t.done).length} / {st.tasks.length} <UiText text={"Total)"} /> </div>
                   </div>
                 </div>
               </div>
@@ -697,9 +681,7 @@ export function Roadmap() {
               {/* Tasks List */}
               <div className="divide-y divide-line/60 p-2 dark:divide-white/10">
                 {(st.visibleTasks || st.tasks).length === 0 ? (
-                  <div className="p-5 text-center text-xs text-ink/50 dark:text-sand/50">
-                    No milestones match your active filter in this stage.
-                  </div>
+                  <div className="p-5 text-center text-xs text-ink/50 dark:text-sand/50"> <UiText text={"No milestones match your active filter in this stage."} /> </div>
                 ) : null}
                 {(st.visibleTasks || st.tasks).map((task) => (
                   <div
@@ -714,7 +696,7 @@ export function Roadmap() {
                       <button
                         type="button"
                         disabled={st.locked}
-                        aria-label={task.title}
+                        aria-label={translateStaticUi(task.title)}
                         aria-pressed={Boolean(task.done)}
                         onClick={() => toggleTaskStatus(task.id, task.status, st.locked)}
                         className={`mt-0.5 shrink-0 transition ${st.locked ? 'opacity-30' : 'hover:scale-110'}`}
@@ -733,7 +715,7 @@ export function Roadmap() {
                               task.done ? 'line-through text-ink/40 dark:text-sand/40' : 'text-ink dark:text-sand'
                             }`}
                           >
-                            {task.title}
+                            {translateStaticUi(task.title)}
                           </span>
                           <span
                             className={`rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
@@ -742,18 +724,16 @@ export function Roadmap() {
                                 : 'bg-sand text-ink/60 dark:bg-white/10 dark:text-sand/60'
                             }`}
                           >
-                            {task.isMandatory ? 'Mandatory' : 'Optional'}
+                            {task.isMandatory ? <UiText text={"Mandatory"} /> : <UiText text={"Optional"} />}
                           </span>
                           {task.sprintAnswers && Object.keys(task.sprintAnswers).length > 0 && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-pine/10 px-2 py-0.5 text-[10px] font-semibold text-pine dark:bg-moss/20 dark:text-moss">
-                              <FileCheck size={11} /> Sprint Card Saved
-                            </span>
+                              <FileCheck size={11} /> <UiText text={"Sprint Card Saved"} /> </span>
                           )}
                         </div>
-                        <p className="mt-1 text-xs text-ink/70 dark:text-sand/65">{task.desc}</p>
+                        <p className="mt-1 text-xs text-ink/70 dark:text-sand/65">{translateStaticUi(task.desc)}</p>
                         {task.tooltip && (
-                          <p className="mt-1 text-[11px] italic text-pine/80 dark:text-moss/80">
-                            Pro Tip: {task.tooltip}
+                          <p className="mt-1 text-[11px] italic text-pine/80 dark:text-moss/80"> <UiText text={"Pro Tip:"} /> {translateStaticUi(task.tooltip)}
                           </p>
                         )}
                       </div>
@@ -768,7 +748,7 @@ export function Roadmap() {
                         onClick={() => openSprintCard(task)}
                       >
                         <FileText size={13} />
-                        <span>{task.done ? 'Edit Sprint Card' : 'Open Sprint Card'}</span>
+                        <span>{task.done ? <UiText text={"Edit Sprint Card"} /> : <UiText text={"Open Sprint Card"} />}</span>
                       </Button>
                     </div>
                   </div>
@@ -782,17 +762,13 @@ export function Roadmap() {
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-pine/10 text-pine dark:bg-moss/20 dark:text-moss">
                 <SlidersHorizontal size={26} />
               </div>
-              <h3 className="mt-4 font-serif text-xl font-bold text-ink dark:text-sand">No Roadmap Configured Yet</h3>
-              <p className="mx-auto mt-2 max-w-md text-xs text-ink/65 dark:text-sand/65">
-                Complete the intake quiz to generate your customized dependency graph, mandatory task milestones, and
-                business plan builder.
-              </p>
+              <h3 className="mt-4 font-serif text-xl font-bold text-ink dark:text-sand"><UiText text={"No Roadmap Configured Yet"} /></h3>
+              <p className="mx-auto mt-2 max-w-md text-xs text-ink/65 dark:text-sand/65"> <UiText text={"Complete the intake quiz to generate your customized dependency graph, mandatory task milestones, and business plan builder."} /> </p>
               <div className="mt-5 flex justify-center gap-3">
                 <Button onClick={() => setShowIntakeModal(true)}>
-                  <SlidersHorizontal size={14} /> Open Intake Wizard
-                </Button>
+                  <SlidersHorizontal size={14} /> <UiText text={"Open Intake Wizard"} /> </Button>
                 <Link to="/app">
-                  <Button variant="secondary">Back to Dashboard</Button>
+                  <Button variant="secondary"><UiText text={"Back to Dashboard"} /></Button>
                 </Link>
               </div>
             </Panel>
@@ -805,19 +781,15 @@ export function Roadmap() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={activeTask.title}
+          aria-label={translateStaticUi(activeTask.title)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
         >
           <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-line bg-paper p-6 shadow-2xl dark:border-white/10 dark:bg-[#111e16]">
             <div className="flex items-start justify-between border-b border-line pb-4 dark:border-white/10">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-pine dark:text-moss">
-                  Modular Sprint Card Micro-Form
-                </span>
-                <h3 className="mt-1 font-serif text-xl font-bold text-ink dark:text-sand">{activeTask.title}</h3>
-                <p className="mt-1 text-xs text-ink/60 dark:text-sand/60">
-                  Your answers will appear in your business plan.
-                </p>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-pine dark:text-moss"> <UiText text={"Modular Sprint Card Micro-Form"} /> </span>
+                <h3 className="mt-1 font-serif text-xl font-bold text-ink dark:text-sand">{translateStaticUi(activeTask.title)}</h3>
+                <p className="mt-1 text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Your answers will appear in your business plan."} /> </p>
               </div>
               <button
                 onClick={() => setActiveTask(null)}
@@ -829,18 +801,16 @@ export function Roadmap() {
 
             <form onSubmit={saveSprintCard} className="mt-5 space-y-4">
               {draftRecovered && (
-                <div className="rounded-xl border border-moss/30 bg-moss/10 px-3 py-2 text-xs text-moss">
-                  Restored your unsaved local draft for this sprint card.
-                </div>
+                <div className="rounded-xl border border-moss/30 bg-moss/10 px-3 py-2 text-xs text-moss"> <UiText text={"Restored your unsaved local draft for this sprint card."} /> </div>
               )}
               {activeTask.sprintQuestions?.map((q, idx) => (
-                <Field key={q.id} label={`${idx + 1}. ${q.question}`}>
+                <Field key={q.id} label={`${idx + 1}. ${translateStaticUi(q.question)}`}>
                   <textarea
                     rows={3}
                     maxLength={10000}
                     value={sprintForm[q.id] || ''}
                     onChange={(e) => updateSprintField(q.id, e.target.value)}
-                    placeholder={q.placeholder}
+                    placeholder={translateStaticUi(q.placeholder)}
                     required
                     className={inputClass}
                   />
@@ -848,16 +818,15 @@ export function Roadmap() {
               ))}
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-4 dark:border-white/10">
-                <span className="text-[11px] text-ink/45 dark:text-sand/45">Drafts autosave locally as you type</span>
+                <span className="text-[11px] text-ink/45 dark:text-sand/45"><UiText text={"Drafts autosave locally as you type"} /></span>
                 <div className="flex items-center gap-2">
                   <Button type="button" variant="secondary" onClick={() => setActiveTask(null)}>
-                    Cancel
+                    <UiText text="Cancel" />
                   </Button>
                   <Button type="button" variant="secondary" disabled={savingTask} onClick={saveSprintDraftOnly}>
-                    <Save size={13} /> Save Draft
-                  </Button>
+                    <Save size={13} /> <UiText text={"Save Draft"} /> </Button>
                   <Button type="submit" disabled={savingTask}>
-                    {savingTask ? 'Saving & Compiling...' : 'Save & Mark Task Complete'}
+                    {savingTask ? <UiText text={"Saving & Compiling..."} /> : <UiText text={"Save & Mark Task Complete"} />}
                   </Button>
                 </div>
               </div>
@@ -884,21 +853,21 @@ export function Roadmap() {
             <div className="flex items-start justify-between border-b border-line pb-4 dark:border-white/10">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-pine dark:text-moss">
-                  {profileModalMode === 'edit' ? 'Venture Profile Settings' : 'Intake Engine'}
+                  {profileModalMode === 'edit' ? <UiText text={"Venture Profile Settings"} /> : <UiText text={"Intake Engine"} />}
                 </span>
                 <h3 className="mt-1 font-serif text-2xl font-bold text-ink dark:text-sand">
-                  {profileModalMode === 'edit' ? 'Edit Venture Profile' : 'Configure Your Custom Roadmap'}
+                  {profileModalMode === 'edit' ? <UiText text={"Edit Venture Profile"} /> : <UiText text={"Configure Your Custom Roadmap"} />}
                 </h3>
                 <p className="mt-1 text-xs text-ink/60 dark:text-sand/60">
                   {profileModalMode === 'edit'
-                    ? 'Update your venture parameters without resetting your completed roadmap tasks or sprint answers.'
-                    : 'Select your business parameters to generate a targeted, rule-based four-stage roadmap.'}
+                    ? <UiText text={"Update your venture parameters without resetting your completed roadmap tasks or sprint answers."} />
+                    : <UiText text={"Select your business parameters to generate a targeted, rule-based four-stage roadmap."} />}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowIntakeModal(false)}
-                aria-label="Exit intake configuration"
+                aria-label={translateStaticUi("Exit intake configuration")}
                 className="rounded-full p-2 text-ink/40 transition hover:bg-black/5 hover:text-ink dark:text-sand/40 dark:hover:bg-white/10 dark:hover:text-sand"
               >
                 <X size={18} />
@@ -910,7 +879,7 @@ export function Roadmap() {
                 <input
                   value={intakeData.businessName}
                   onChange={(e) => setIntakeData((prev) => ({ ...prev, businessName: e.target.value }))}
-                  placeholder="e.g. Acme Cloud Logistics"
+                  placeholder={translateStaticUi("e.g. Acme Cloud Logistics")}
                   minLength={2}
                   maxLength={120}
                   required
@@ -946,13 +915,13 @@ export function Roadmap() {
                     onChange={(e) => setIntakeData((prev) => ({ ...prev, industry: e.target.value }))}
                     className={inputClass}
                   >
-                    <option value="saas">Technology &amp; B2B SaaS</option>
-                    <option value="ecommerce">E-Commerce &amp; Retail D2C</option>
-                    <option value="service">Professional &amp; Local Services</option>
-                    <option value="manufacturing">Light Manufacturing &amp; Garments</option>
-                    <option value="agri">Agriculture &amp; AgriTech</option>
-                    <option value="health">Healthcare &amp; Clinic</option>
-                    <option value="other">Other / General Venture</option>
+                    <option value="saas"><UiText text={"Technology & B2B SaaS"} /></option>
+                    <option value="ecommerce"><UiText text={"E-Commerce & Retail D2C"} /></option>
+                    <option value="service"><UiText text={"Professional & Local Services"} /></option>
+                    <option value="manufacturing"><UiText text={"Light Manufacturing & Garments"} /></option>
+                    <option value="agri"><UiText text={"Agriculture & AgriTech"} /></option>
+                    <option value="health"><UiText text={"Healthcare & Clinic"} /></option>
+                    <option value="other"><UiText text={"Other / General Venture"} /></option>
                   </select>
                 </Field>
 
@@ -962,9 +931,9 @@ export function Roadmap() {
                     onChange={(e) => setIntakeData((prev) => ({ ...prev, stage: e.target.value }))}
                     className={inputClass}
                   >
-                    <option value="idea">Idea Stage (Validating)</option>
-                    <option value="mvp">MVP Built (Testing Beta)</option>
-                    <option value="revenue">Revenue Generating (Scaling)</option>
+                    <option value="idea"><UiText text={"Idea Stage (Validating)"} /></option>
+                    <option value="mvp"><UiText text={"MVP Built (Testing Beta)"} /></option>
+                    <option value="revenue"><UiText text={"Revenue Generating (Scaling)"} /></option>
                   </select>
                 </Field>
 
@@ -974,9 +943,9 @@ export function Roadmap() {
                     onChange={(e) => setIntakeData((prev) => ({ ...prev, entityType: e.target.value }))}
                     className={inputClass}
                   >
-                    <option value="pvt_ltd">SECP Private Limited (Pvt Ltd)</option>
-                    <option value="llc_smc">Single Member Company (SMC)</option>
-                    <option value="sole_prop">Sole Proprietorship</option>
+                    <option value="pvt_ltd"><UiText text={"SECP Private Limited (Pvt Ltd)"} /></option>
+                    <option value="llc_smc"><UiText text={"Single Member Company (SMC)"} /></option>
+                    <option value="sole_prop"><UiText text={"Sole Proprietorship"} /></option>
                   </select>
                 </Field>
 
@@ -986,10 +955,10 @@ export function Roadmap() {
                     onChange={(e) => setIntakeData((prev) => ({ ...prev, budgetRange: e.target.value }))}
                     className={inputClass}
                   >
-                    <option value="under500k">Under PKR 500,000</option>
-                    <option value="500k_2m">PKR 500,000 – 2,000,000</option>
-                    <option value="2m_5m">PKR 2,000,000 – 5,000,000</option>
-                    <option value="above5m">PKR 5,000,000+</option>
+                    <option value="under500k"><UiText text={"Under PKR 500,000"} /></option>
+                    <option value="500k_2m"><UiText text={"PKR 500,000 – 2,000,000"} /></option>
+                    <option value="2m_5m"><UiText text={"PKR 2,000,000 – 5,000,000"} /></option>
+                    <option value="above5m"><UiText text={"PKR 5,000,000+"} /></option>
                   </select>
                 </Field>
               </div>
@@ -998,14 +967,14 @@ export function Roadmap() {
                 <input
                   value={intakeData.primaryGoal}
                   onChange={(e) => setIntakeData((prev) => ({ ...prev, primaryGoal: e.target.value }))}
-                  placeholder="e.g. Reach 50 paying customers and achieve breakeven"
+                  placeholder={translateStaticUi("e.g. Reach 50 paying customers and achieve breakeven")}
                   className={inputClass}
                 />
               </Field>
 
               <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-line/70 pt-4 dark:border-white/10">
                 <Button type="button" variant="secondary" onClick={() => setShowIntakeModal(false)}>
-                  Cancel
+                  <UiText text="Cancel" />
                 </Button>
                 <Button type="submit" disabled={submittingIntake}>
                   {submittingIntake
@@ -1027,18 +996,15 @@ export function Roadmap() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Compiled business plan"
+          aria-label={translateStaticUi("Compiled business plan")}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
         >
           <div className="flex h-[90vh] w-full max-w-4xl flex-col rounded-3xl border border-line bg-paper p-6 shadow-2xl dark:border-white/10 dark:bg-[#111e16]">
             <div className="flex flex-wrap gap-3 items-center justify-between border-b border-line pb-4 dark:border-white/10">
               <div className="min-w-0 break-words">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-pine dark:text-moss">
-                  Roadmap
-                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-pine dark:text-moss"> <UiText text={"Roadmap"} /> </span>
                 <h3 className="mt-1 font-serif text-2xl font-bold text-ink dark:text-sand">
-                  {businessPlan?.businessName || 'Venture'} · Business plan
-                </h3>
+                  {businessPlan?.businessName || 'Venture'} <UiText text={"· Business plan"} /> </h3>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {!editingPlan && (
@@ -1050,11 +1016,10 @@ export function Roadmap() {
                       className="inline-flex items-center gap-1.5 rounded-full bg-pine px-3.5 py-1.5 text-xs font-semibold text-sand transition hover:bg-moss disabled:opacity-50 dark:bg-moss"
                     >
                       <Download size={14} className={downloadingPdf ? 'animate-bounce' : ''} />
-                      {downloadingPdf ? 'Downloading…' : 'Download original PDF'}
+                      {downloadingPdf ? <UiText text={"Downloading…"} /> : <UiText text={"Download original PDF"} />}
                     </button>
                     <Button size="sm" variant="secondary" onClick={handleDownloadMarkdown} title="Export as Markdown">
-                      <FileText size={14} /> Export .MD
-                    </Button>
+                      <FileText size={14} /> <UiText text={"Export .MD"} /> </Button>
                   </>
                 )}
                 <Button
@@ -1063,10 +1028,10 @@ export function Roadmap() {
                   disabled={!businessPlan}
                   onClick={() => setEditingPlan((v) => !v)}
                 >
-                  {editingPlan ? 'View original' : 'Edit & print PDF'}
+                  {editingPlan ? <UiText text={"View original"} /> : <UiText text={"Edit & print PDF"} />}
                 </Button>
                 <button
-                  aria-label="Close business plan"
+                  aria-label={translateStaticUi("Close business plan")}
                   onClick={() => setShowPlanModal(false)}
                   className="rounded-full p-1.5 text-ink/40 hover:bg-black/5 dark:text-sand/40"
                 >
@@ -1077,7 +1042,7 @@ export function Roadmap() {
 
             <div className="flex-1 overflow-y-auto p-4 space-y-6 text-sm text-ink/80 dark:text-sand/80">
               {loadingPlan ? (
-                <div className="py-16 text-center">Putting your answers into a plan…</div>
+                <div className="py-16 text-center"><UiText text={"Putting your answers into a plan…"} /></div>
               ) : (
                 <>
                   {businessPlan && (
@@ -1093,27 +1058,23 @@ export function Roadmap() {
                       {/* Meta strip */}
                       <div className="grid grid-cols-2 gap-3 rounded-2xl bg-sand/60 p-4 dark:bg-white/5 sm:grid-cols-4">
                         <div>
-                          <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                            Industry
-                          </div>
+                          <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50"> <UiText text={"Industry"} /> </div>
                           <div className="font-semibold text-pine dark:text-moss">{businessPlan?.industry}</div>
                         </div>
                         <div>
                           <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                            Stage
+                            <UiText text="Stage" />
                           </div>
                           <div className="font-semibold text-pine dark:text-moss">{businessPlan?.stage}</div>
                         </div>
                         <div>
                           <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                            Structure
+                            <UiText text="Structure" />
                           </div>
                           <div className="font-semibold text-pine dark:text-moss">{businessPlan?.entityType}</div>
                         </div>
                         <div>
-                          <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50">
-                            Capital Tier
-                          </div>
+                          <div className="text-[10px] uppercase tracking-wider text-ink/50 dark:text-sand/50"> <UiText text={"Capital Tier"} /> </div>
                           <div className="font-semibold text-pine dark:text-moss">{businessPlan?.budgetRange}</div>
                         </div>
                       </div>
@@ -1129,8 +1090,7 @@ export function Roadmap() {
                           </h4>
                           {section.data ? (
                             <div className="mt-3 space-y-2">
-                              <div className="text-xs font-semibold text-ink/60 dark:text-sand/60">
-                                Source Task: {section.data.taskTitle} ({section.data.stage})
+                              <div className="text-xs font-semibold text-ink/60 dark:text-sand/60"> <UiText text={"Source Task:"} /> {section.data.taskTitle} ({section.data.stage})
                               </div>
                               <div className="grid gap-2 pt-1">
                                 {Object.entries(section.data.answers).map(([qKey, ans]) => (
@@ -1146,9 +1106,7 @@ export function Roadmap() {
                               </div>
                             </div>
                           ) : (
-                            <p className="mt-2 text-xs italic text-ink/50 dark:text-sand/50">
-                              Answer the questions for this stage to add details here.
-                            </p>
+                            <p className="mt-2 text-xs italic text-ink/50 dark:text-sand/50"> <UiText text={"Answer the questions for this stage to add details here."} /> </p>
                           )}
                         </div>
                       ))}
@@ -1181,23 +1139,16 @@ export function Roadmap() {
                 <AlertTriangle size={20} />
               </div>
               <div className="flex-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-rust dark:text-red-300">
-                  Permanent Action
-                </span>
-                <h3 id="delete-venture-title" className="mt-0.5 font-serif text-xl font-bold text-ink dark:text-sand">
-                  Delete Venture Profile?
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink/70 dark:text-sand/70">
-                  This will permanently remove{' '}
-                  <span className="font-semibold text-ink dark:text-sand">{data.profile.businessName}</span> and clear
-                  your customized roadmap tasks and completed sprint answers ({data.completedTasks} validated).
-                </p>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-rust dark:text-red-300"> <UiText text={"Permanent Action"} /> </span>
+                <h3 id="delete-venture-title" className="mt-0.5 font-serif text-xl font-bold text-ink dark:text-sand"> <UiText text={"Delete Venture Profile?"} /> </h3>
+                <p className="mt-2 text-xs leading-relaxed text-ink/70 dark:text-sand/70"> <UiText text={"This will permanently remove"} />{' '}
+                  <span className="font-semibold text-ink dark:text-sand">{data.profile.businessName}</span> <UiText text={"and clear your customized roadmap tasks and completed sprint answers ("} />{data.completedTasks} <UiText text={"validated)."} /> </p>
               </div>
               <button
                 type="button"
                 disabled={deletingProfile}
                 onClick={() => setShowDeleteConfirm(false)}
-                aria-label="Close confirmation"
+                aria-label={translateStaticUi("Close confirmation")}
                 className="rounded-full p-1.5 text-ink/40 transition hover:bg-black/5 hover:text-ink disabled:opacity-40 dark:text-sand/40 dark:hover:bg-white/10"
               >
                 <X size={16} />
@@ -1211,10 +1162,10 @@ export function Roadmap() {
                 disabled={deletingProfile}
                 onClick={() => setShowDeleteConfirm(false)}
               >
-                Cancel
+                <UiText text="Cancel" />
               </Button>
               <Button type="button" variant="danger" disabled={deletingProfile} onClick={handleDeleteProfile}>
-                <Trash2 size={14} /> {deletingProfile ? 'Deleting...' : 'Delete Venture Profile'}
+                <Trash2 size={14} /> {deletingProfile ? <UiText text={"Deleting..."} /> : <UiText text={"Delete Venture Profile"} />}
               </Button>
             </div>
           </div>

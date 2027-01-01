@@ -1,3 +1,5 @@
+import { LanguageToggle } from '../../components/LanguageToggle'
+import { useI18n, UiText } from '../../context/I18nContext'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button } from '../../components/ui'
@@ -6,6 +8,7 @@ import { Card, Fields } from './Controls'
 import { pkr } from './finance'
 export default function Survey() {
   const { token } = useParams()
+  const { tr, lang } = useI18n()
   const [survey, setSurvey] = useState(null),
     [done, setDone] = useState(false),
     [error, setError] = useState(''),
@@ -54,32 +57,45 @@ export default function Survey() {
   return (
     <main className="min-h-screen bg-sand px-4 py-12 text-ink dark:bg-[#0d1710] dark:text-sand">
       <div className="mx-auto max-w-xl space-y-4 [overflow-wrap:anywhere]">
-        <h1 className="text-center font-serif text-3xl">Business Craft Guide</h1>
+        <div className="flex justify-end">
+          <LanguageToggle />
+        </div>
+        <h1 className="text-center font-serif text-3xl"><UiText text={"Business Craft Guide"} /></h1>
         {error && <p role="alert">{error}</p>}
         {done ? (
-          <p role="status">Thank you. Your response was saved.</p>
+          <p role="status">{tr('Thank you. Your response was saved.')}</p>
         ) : survey ? (
           <Card
             title={survey.title}
             help={
-              'Proposed price ' +
-              pkr(survey.price) +
-              '. The organizer can read your answers. Leave out personal information. Pre-order means interest only. No payment or order will be taken.'
+              lang === 'ur'
+                ? 'مجوزہ قیمت ' +
+                  pkr(survey.price) +
+                  '۔ منتظم آپ کے جوابات پڑھ سکتا ہے۔ ذاتی معلومات شامل نہ کریں۔ پری آرڈر صرف دلچسپی کا اظہار ہے؛ کوئی ادائیگی یا آرڈر نہیں لیا جائے گا۔'
+                : 'Proposed price ' +
+                  pkr(survey.price) +
+                  '. The organizer can read your answers. Leave out personal information. Pre-order means interest only. No payment or order will be taken.'
             }
           >
             <form onSubmit={submit} className="space-y-4">
               <Fields
                 fields={[
-                  ...survey.questions.map((q, i) => ['q' + i, q, 'textarea', '', { maxLength: 400 }]),
-                  ['price', 'Maximum you would pay in PKR', 'number'],
-                  ['intent', 'Would you buy?', ['No', 'Maybe', 'Buy', 'Pre-order']],
+                  ...survey.questions.map((q, i) => [
+                    'q' + i,
+                    q,
+                    'textarea',
+                    '',
+                    { maxLength: 400, localizeLabel: false },
+                  ]),
+                  ['price', tr('Maximum you would pay in PKR'), 'number'],
+                  ['intent', tr('Would you buy?'), ['No', 'Maybe', 'Buy', 'Pre-order']],
                 ]}
               />
-              <Button disabled={busy}>Submit anonymously</Button>
+              <Button disabled={busy}>{tr('Submit anonymously')}</Button>
             </form>
           </Card>
         ) : (
-          !error && <p>Opening survey…</p>
+          !error && <p>{tr('Opening survey…')}</p>
         )}
       </div>
     </main>

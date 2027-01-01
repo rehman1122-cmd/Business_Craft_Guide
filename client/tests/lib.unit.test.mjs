@@ -196,3 +196,13 @@ describe('Urdu landing localization', () => {
     assert.ok(!ideaMatchesSearch(original, 'xyz123'))
   })
 })
+
+describe('Urdu application interface', () => {
+  it('translates known interface labels without altering unknown user content', () => {
+    assert.equal(translateUi('ur', 'Choose your starting point.'), 'اپنے آغاز کا انتخاب کریں۔')
+    assert.equal(translateUi('ur', 'Email'), 'ای میل')
+    assert.equal(translateUi('en', 'Email'), 'Email')
+    assert.equal(translateUi('ur', 'A founder’s custom venture name'), 'A founder’s custom venture name')
+    assert.equal(translateUi('ur', '__proto__'), '__proto__')
+  })
+})

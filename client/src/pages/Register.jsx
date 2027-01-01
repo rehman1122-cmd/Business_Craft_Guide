@@ -1,3 +1,5 @@
+import { UiText, useI18n } from '../context/I18nContext'
+import { LanguageToggle } from '../components/LanguageToggle'
 import { GoogleSignIn } from '../components/GoogleSignIn'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
@@ -14,6 +16,7 @@ import { Seo } from '../components/Seo'
 export function Register() {
   const { user, accept } = useAuth()
   const { dark, toggle } = useTheme()
+  const { tr, lang } = useI18n()
   const [regions, setRegions] = useState([])
   const [loadingRegions, setLoadingRegions] = useState(true)
   const [error, setError] = useState('')
@@ -98,7 +101,8 @@ export function Register() {
         path="/register"
       />
       {/* Theme toggle */}
-      <div className="absolute right-5 top-5">
+      <div className="absolute end-5 top-5 z-10 flex items-center gap-2">
+        <LanguageToggle />
         <button
           onClick={toggle}
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -117,15 +121,16 @@ export function Register() {
           <div className="mt-6 rounded-3xl bg-paper p-6 dark:bg-white/5 dark:text-sand">
             <VerifyEmail email={form.email} initial={verification} onBack={() => setVerification(null)} />
             <Link className="mt-4 inline-block underline" to="/login">
-              Return to sign in
+              <UiText text="Return to sign in" />
             </Link>
           </div>
         ) : (
           <>
-            <h1 className="mt-6 font-serif text-4xl text-pine dark:text-green-100">Choose your starting point.</h1>
+            <h1 className="mt-6 font-serif text-4xl text-pine dark:text-green-100">
+              <UiText text="Choose your starting point." />
+            </h1>
             <p className="mt-2 text-sm text-ink/70 dark:text-sand/60">
-              You’ll use the same sign-in page for every account. Only administrators can approve mentors or grant admin
-              access.
+              <UiText text="You’ll use the same sign-in page for every account. Only administrators can approve mentors or grant admin access." />
             </p>
             <form
               onSubmit={onSubmit}
@@ -133,7 +138,7 @@ export function Register() {
             >
               <fieldset>
                 <legend className="mb-2 text-sm font-semibold text-pine dark:text-sand">
-                  How will you use Business Craft Guide?
+                  <UiText text="How will you use Business Craft Guide?" />
                 </legend>
                 <div className="grid gap-2">
                   {[
@@ -154,8 +159,8 @@ export function Register() {
                         onChange={() => set('accountType', type)}
                       />
                       <span className="text-sm text-ink dark:text-sand">
-                        <strong>{label}</strong>
-                        <span className="block text-xs mt-1">{description}</span>
+                        <strong>{tr(label)}</strong>
+                        <span className="block text-xs mt-1">{tr(description)}</span>
                       </span>
                     </label>
                   ))}
@@ -182,13 +187,13 @@ export function Register() {
                   disabled={loadingRegions}
                 >
                   {loadingRegions ? (
-                    <option value="">Loading regions…</option>
+                    <option value="">{tr('Loading regions…')}</option>
                   ) : regions.length === 0 ? (
-                    <option value="">No regions found</option>
+                    <option value="">{tr('No regions found')}</option>
                   ) : (
                     regions.map((region) => (
                       <option key={region.id} value={region.id}>
-                        {region.name} · {region.province}
+                        <UiText text={region.name} /> · <UiText text={region.province} />
                       </option>
                     ))
                   )}
@@ -206,25 +211,26 @@ export function Register() {
                   required
                 />
                 <label htmlFor="register-terms" className="text-xs text-ink/75 dark:text-sand/70 leading-relaxed">
-                  I agree to the{' '}
+                  {lang === 'ur' ? 'میں ' : 'I agree to the '}
                   <Link
                     to="/terms"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-pine underline dark:text-moss hover:opacity-80"
                   >
-                    Terms of Service
-                  </Link>{' '}
-                  and acknowledge the{' '}
+                    {tr('Terms of Service')}
+                  </Link>
+                  {lang === 'ur' ? ' سے متفق ہوں اور ' : ' and acknowledge the '}
                   <Link
                     to="/privacy"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-pine underline dark:text-moss hover:opacity-80"
                   >
-                    Privacy Policy
+                    {tr('Privacy Policy')}
                   </Link>
-                  .{/* TODO(legal): needs lawyer review before production launch */}
+                  {lang === 'ur' ? ' کو تسلیم کرتا ہوں' : ''}.
+                  {/* TODO(legal): needs lawyer review before production launch */}
                 </label>
               </div>
 
@@ -240,7 +246,9 @@ export function Register() {
                   termsAccepted,
                 }}
               />
-              <h2 className="text-sm font-semibold">Register with email</h2>
+              <h2 className="text-sm font-semibold">
+                <UiText text="Register with email" />
+              </h2>
               <Field label="Your name">
                 <input
                   className={inputClass}
@@ -271,12 +279,12 @@ export function Register() {
               {error ? <Notice>{error}</Notice> : null}
 
               <Button className="w-full" disabled={busy || !termsAccepted}>
-                {busy ? 'Creating account…' : 'Create Account'}
+                {tr(busy ? 'Creating account…' : 'Create Account')}
               </Button>
               <p className="text-sm text-ink/60 dark:text-sand/40">
-                Already registered?{' '}
+                <UiText text="Already registered?" />{' '}
                 <Link className="text-pine underline dark:text-moss" to="/login">
-                  Sign in
+                  {tr('Sign in')}
                 </Link>
               </p>
             </form>

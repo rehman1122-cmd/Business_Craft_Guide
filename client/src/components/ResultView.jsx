@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useMemo } from 'react'
 import { Download } from 'lucide-react'
 import {
@@ -59,6 +60,7 @@ function computeScenarios(result) {
 }
 
 export function ResultView({ result, title = 'CapEx_Schedule' }) {
+  const { lang, tr: translateStaticUi } = useI18n()
   const { dark } = useTheme()
   const COLORS = dark ? DARK_COLORS : LIGHT_COLORS
 
@@ -105,6 +107,28 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
     [`Monthly net surplus (${netMarginPct}% margin)`, result.monthly.net],
   ]
 
+  function displayRow(label, index) {
+    if (lang !== 'ur') return label
+    const expenseCount = (result.monthly.expenses || []).length
+    if (index >= rows.length - 2 - expenseCount && index < rows.length - 2) return label
+    const gross = label.match(/^Gross profit \((.+)% margin\)$/)
+    if (gross) return `مجموعی منافع (${gross[1]}٪ مارجن)`
+    const net = label.match(/^Monthly net surplus \((.+)% margin\)$/)
+    if (net) return `ماہانہ خالص بچت (${net[1]}٪ مارجن)`
+    return translateStaticUi(label)
+  }
+
+  function displayInsight(note) {
+    if (lang !== 'ur') return note
+    let match = note.match(/^Payback of ([\d.]+) months sits beyond the 36-month window this study uses for a Viable rating\.$/)
+    if (match) return `${match[1]} ماہ کی واپسی اس مطالعے میں قابلِ عمل درجہ بندی کی ۳۶ ماہ کی حد سے زیادہ ہے۔`
+    match = note.match(/^Utilization is ([\d.]+)%\. Raising the run-rate improves surplus without adding fixed capital\.$/)
+    if (match) return `صلاحیت کا استعمال ${match[1]}٪ ہے۔ رفتار بڑھانے سے مزید مستقل سرمایہ لگائے بغیر بچت بہتر ہو سکتی ہے۔`
+    match = note.match(/^Working capital is ([\d.]+)% of funds employed\. Tighten receivables and inventory before adding machinery\.$/)
+    if (match) return `ورکنگ کیپیٹل کل سرمائے کا ${match[1]}٪ ہے۔ مزید مشینری سے پہلے وصولیوں اور ذخیرے کا انتظام بہتر کریں۔`
+    return translateStaticUi(note)
+  }
+
   function handleExportCsv() {
     const headers = ['Item', 'Category', 'Quantity', 'Unit Cost (PKR)', 'Total Amount (PKR)']
     const csvRows = [
@@ -142,9 +166,7 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
         <Panel className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/45">
-                Total funds employed
-              </div>
+              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/45"> <UiText text={"Total funds employed"} /> </div>
               <div className="mt-1 font-serif text-4xl text-pine dark:text-green-200">
                 {formatPKR(result.totalInvestment)}
               </div>
@@ -186,7 +208,7 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
                       className="inline-block h-2.5 w-2.5 rounded-full"
                       style={{ background: COLORS[index % COLORS.length] }}
                     />
-                    {slice.name}
+                    {translateStaticUi(slice.name)}
                   </span>
                   <span className="font-medium">
                     {formatPKR(slice.amount)} <span className="text-xs text-ink/45 dark:text-sand/45">({share}%)</span>
@@ -200,42 +222,43 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-3">
             <Panel className="p-4">
-              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40">Payback</div>
+              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40">
+                <UiText text="Payback" />
+              </div>
               <div className="mt-1 font-serif text-2xl dark:text-sand">
                 {result.paybackMonths ? `${result.paybackMonths.toFixed(1)} mo` : '—'}
               </div>
               <div className="mt-0.5 text-[11px] text-ink/50 dark:text-sand/40">
-                {result.paybackMonths ? `${(result.paybackMonths / 12).toFixed(1)} yr recovery` : 'Cashflow <= 0'}
+                {result.paybackMonths ? `${(result.paybackMonths / 12).toFixed(1)} yr recovery` : <UiText text={"Cashflow <= 0"} />}
               </div>
             </Panel>
             <Panel className="p-4">
-              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40">Annual return</div>
+              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40"><UiText text={"Annual return"} /></div>
               <div className="mt-1 font-serif text-2xl dark:text-sand">{Math.round(result.annualRoi * 100)}%</div>
-              <div className="mt-0.5 text-[11px] text-ink/50 dark:text-sand/40">Return on total capital</div>
+              <div className="mt-0.5 text-[11px] text-ink/50 dark:text-sand/40"><UiText text={"Return on total capital"} /></div>
             </Panel>
             <Panel className="p-4">
-              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40">Breakeven sales</div>
+              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40"><UiText text={"Breakeven sales"} /></div>
               <div className="mt-1 font-serif text-2xl dark:text-sand">
-                {result.breakevenRevenue == null ? 'Unreachable' : formatCompact(result.breakevenRevenue)}
+                {result.breakevenRevenue == null ? <UiText text={"Unreachable"} /> : formatCompact(result.breakevenRevenue)}
               </div>
               <div className="mt-0.5 text-[11px] text-ink/50 dark:text-sand/40">
-                {result.breakevenRevenue == null ? 'Raise price or lower variable costs' : 'Monthly revenue floor'}
+                {result.breakevenRevenue == null ? <UiText text={"Raise price or lower variable costs"} /> : <UiText text={"Monthly revenue floor"} />}
               </div>
             </Panel>
           </div>
 
           <Panel className="p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-2xl dark:text-sand">Monthly pro forma picture</h2>
+              <h2 className="font-serif text-2xl dark:text-sand"><UiText text={"Monthly pro forma picture"} /></h2>
               <span className="rounded-full bg-pine/10 px-2.5 py-0.5 text-xs font-semibold text-pine dark:bg-moss/20 dark:text-moss">
-                {result.utilization}% Capacity · {result.employees} FTE
-              </span>
+                {result.utilization}<UiText text={"% Capacity ·"} /> {result.employees} <UiText text={"FTE"} /> </span>
             </div>
             <table className="mt-3 w-full text-sm">
               <tbody>
                 {rows.map(([label, value], index) => (
                   <tr key={index} className="border-b border-line last:border-0 dark:border-white/10">
-                    <td className="py-2 text-ink/70 dark:text-sand/70">{label}</td>
+                    <td className="py-2 text-ink/70 dark:text-sand/70">{displayRow(label, index)}</td>
                     <td
                       className={`py-2 text-right font-medium dark:text-sand ${label.startsWith('Monthly net') && value < 0 ? 'text-rust dark:text-red-400' : label.startsWith('Monthly net') ? 'text-pine font-bold dark:text-green-300' : ''}`}
                     >
@@ -245,23 +268,25 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
                 ))}
               </tbody>
             </table>
-            <p className="mt-4 text-sm leading-relaxed text-ink/75 dark:text-sand/70">{result.narrative}</p>
+            <p className="mt-4 text-sm leading-relaxed text-ink/75 dark:text-sand/70">{lang === 'ur' ? <>
+              اس منصوبے کے لیے {formatPKR(result.totalInvestment)} درکار ہیں، جن میں {formatPKR(result.fixedCapital)} مستقل اور {formatPKR(result.workingCapital)} ورکنگ کیپیٹل شامل ہے۔
+              صلاحیت کے {result.utilization}٪ استعمال پر ماہانہ آمدن {formatPKR(result.monthly.revenue)} اور خالص بچت {formatPKR(result.monthly.net)} ہے۔
+              {' '}تخمینی سرمایہ واپسی {result.paybackMonths ? `${result.paybackMonths.toFixed(1)} ماہ` : 'ماہانہ نقدی صفر یا منفی رہنے تک ممکن نہیں'} اور سالانہ منافع {Math.round(result.annualRoi * 100)}٪ ہے۔
+              {' '}اس تخمینے کی درجہ بندی: {translateStaticUi(result.viability)}۔
+            </> : result.narrative}</p>
             {Array.isArray(result.insights) && result.insights.length > 0 ? (
               <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-ink/70 dark:text-sand/65">
                 {result.insights.map((note) => (
                   <li key={note} className="rounded-xl bg-sand/70 px-3 py-2 dark:bg-white/5">
-                    {note}
+                    {displayInsight(note)}
                   </li>
                 ))}
               </ul>
             ) : null}
             {result.operating?.breakevenUnits ? (
-              <p className="mt-2 text-xs text-ink/55 dark:text-sand/50">
-                Operating break-even is about {result.operating.breakevenUnits.toLocaleString()}{' '}
-                {result.unitLabel || 'units'} a month, at{' '}
-                {'PKR ' + result.operating.contributionPerUnit.toLocaleString('en-PK', { maximumFractionDigits: 6 })}{' '}
-                contribution each.
-              </p>
+              <p className="mt-2 text-xs text-ink/55 dark:text-sand/50"> <UiText text={"Operating break-even is about"} /> {result.operating.breakevenUnits.toLocaleString()}{' '}
+                {result.unitLabel || 'units'} <UiText text={"a month, at"} />{' '}
+                {'PKR ' + result.operating.contributionPerUnit.toLocaleString('en-PK', { maximumFractionDigits: 6 })}{' '} <UiText text={"contribution each."} /> </p>
             ) : null}
           </Panel>
         </div>
@@ -272,13 +297,10 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
         <Panel className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40">
-                Capital Recovery Horizon
-              </div>
-              <h2 className="font-serif text-2xl dark:text-sand">24-Month Cumulative Cash Position</h2>
+              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40"> <UiText text={"Capital Recovery Horizon"} /> </div>
+              <h2 className="font-serif text-2xl dark:text-sand"><UiText text={"24-Month Cumulative Cash Position"} /></h2>
             </div>
-            <span className="text-xs text-ink/55 dark:text-sand/50">
-              Crosses PKR 0 at {result.paybackMonths ? `Month ${result.paybackMonths.toFixed(1)}` : 'N/A'}
+            <span className="text-xs text-ink/55 dark:text-sand/50"> <UiText text={"Crosses PKR 0 at"} /> {result.paybackMonths ? `Month ${result.paybackMonths.toFixed(1)}` : 'N/A'}
             </span>
           </div>
           <div aria-hidden="true" className="mt-4 h-56">
@@ -313,37 +335,35 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
         {/* Working Capital Breakdown */}
         <Panel className="p-5 flex flex-col justify-between">
           <div>
-            <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40">Liquidity Buffer</div>
-            <h2 className="font-serif text-2xl dark:text-sand">Working Capital Structure</h2>
-            <p className="mt-1 text-xs text-ink/60 dark:text-sand/55">
-              Sized for {result.wcMonths} months of operating cash reserve plus trade cycle working capital.
-            </p>
+            <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40"><UiText text={"Liquidity Buffer"} /></div>
+            <h2 className="font-serif text-2xl dark:text-sand"><UiText text={"Working Capital Structure"} /></h2>
+            <p className="mt-1 text-xs text-ink/60 dark:text-sand/55"> <UiText text={"Sized for"} /> {result.wcMonths} <UiText text={"months of operating cash reserve plus trade cycle working capital."} /> </p>
             {result.workingCapitalDetail ? (
               <div className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between border-b border-line pb-2 dark:border-white/10">
-                  <span className="text-ink/70 dark:text-sand/70">OpEx Cash Buffer ({result.wcMonths} mo)</span>
+                  <span className="text-ink/70 dark:text-sand/70"><UiText text={"OpEx Cash Buffer ("} />{result.wcMonths} <UiText text={"mo)"} /></span>
                   <span className="font-medium dark:text-sand">
                     {formatPKR(result.workingCapitalDetail.cashBuffer)}
                   </span>
                 </div>
                 <div className="flex justify-between border-b border-line pb-2 dark:border-white/10">
-                  <span className="text-ink/70 dark:text-sand/70">Inventory Holding</span>
+                  <span className="text-ink/70 dark:text-sand/70"><UiText text={"Inventory Holding"} /></span>
                   <span className="font-medium dark:text-sand">{formatPKR(result.workingCapitalDetail.inventory)}</span>
                 </div>
                 <div className="flex justify-between border-b border-line pb-2 dark:border-white/10">
-                  <span className="text-ink/70 dark:text-sand/70">Trade Receivables (15d)</span>
+                  <span className="text-ink/70 dark:text-sand/70"><UiText text={"Trade Receivables (15d)"} /></span>
                   <span className="font-medium dark:text-sand">
                     {formatPKR(result.workingCapitalDetail.receivables)}
                   </span>
                 </div>
                 <div className="flex justify-between border-b border-line pb-2 dark:border-white/10">
-                  <span className="text-ink/70 dark:text-sand/70">Less: Trade Payables (10d)</span>
+                  <span className="text-ink/70 dark:text-sand/70"><UiText text={"Less: Trade Payables (10d)"} /></span>
                   <span className="font-medium text-pine dark:text-moss">
                     {formatPKR(-(result.workingCapitalDetail.payables || 0))}
                   </span>
                 </div>
                 <div className="flex justify-between pt-1 font-bold text-pine dark:text-green-200">
-                  <span>Net Working Capital Required</span>
+                  <span><UiText text={"Net Working Capital Required"} /></span>
                   <span>{formatPKR(result.workingCapital)}</span>
                 </div>
               </div>
@@ -357,25 +377,25 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
         <Panel className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40">
-                Risk &amp; Resilience
-              </div>
-              <h2 className="font-serif text-2xl dark:text-sand">Sensitivity &amp; Downside Stress-Test (±15%)</h2>
+              <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40"> <UiText text={"Risk & Resilience"} /> </div>
+              <h2 className="font-serif text-2xl dark:text-sand"><UiText text={"Sensitivity & Downside Stress-Test (±15%)"} /></h2>
             </div>
-            <span className="text-xs text-ink/55 dark:text-sand/50">
-              Evaluates margin resilience against utilization or pricing shocks
-            </span>
+            <span className="text-xs text-ink/55 dark:text-sand/50"> <UiText text={"Evaluates margin resilience against utilization or pricing shocks"} /> </span>
           </div>
-          <div tabIndex={0} role="region" aria-label="Revenue sensitivity scenarios" className="mt-3 overflow-x-auto">
+          <div tabIndex={0} role="region" aria-label={translateStaticUi("Revenue sensitivity scenarios")} className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="text-left text-xs uppercase tracking-[0.12em] text-ink/45 dark:text-sand/40">
                 <tr>
-                  <th className="py-2 font-medium">Scenario Case</th>
-                  <th className="py-2 text-right font-medium">Monthly Revenue</th>
-                  <th className="py-2 text-right font-medium">Monthly Net Surplus</th>
-                  <th className="py-2 text-right font-medium">Annual ROI</th>
-                  <th className="py-2 text-right font-medium">Payback</th>
-                  <th className="py-2 text-right font-medium">Verdict</th>
+                  <th className="py-2 font-medium"><UiText text={"Scenario Case"} /></th>
+                  <th className="py-2 text-right font-medium">
+                    <UiText text="Monthly Revenue" />
+                  </th>
+                  <th className="py-2 text-right font-medium"><UiText text={"Monthly Net Surplus"} /></th>
+                  <th className="py-2 text-right font-medium"><UiText text={"Annual ROI"} /></th>
+                  <th className="py-2 text-right font-medium">
+                    <UiText text="Payback" />
+                  </th>
+                  <th className="py-2 text-right font-medium"><UiText text={"Verdict"} /></th>
                 </tr>
               </thead>
               <tbody>
@@ -384,7 +404,7 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
                     key={sc.label}
                     className={`border-t border-line dark:border-white/10 ${sc.isBase ? 'bg-sand/60 font-semibold dark:bg-white/[0.04]' : ''}`}
                   >
-                    <td className="py-2.5 dark:text-sand">{sc.label}</td>
+                    <td className="py-2.5 dark:text-sand">{translateStaticUi(sc.label)}</td>
                     <td className="py-2.5 text-right dark:text-sand/80">{formatPKR(sc.revenue)}</td>
                     <td
                       className={`py-2.5 text-right font-medium ${sc.net < 0 ? 'text-rust dark:text-red-400' : 'text-pine dark:text-green-300'}`}
@@ -409,40 +429,39 @@ export function ResultView({ result, title = 'CapEx_Schedule' }) {
       {/* Itemized Fixed Capital Schedule + CSV Export */}
       <Panel className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-serif text-2xl dark:text-sand">Fixed capital schedule</h2>
+          <h2 className="font-serif text-2xl dark:text-sand"><UiText text={"Fixed capital schedule"} /></h2>
           <button
             type="button"
             onClick={handleExportCsv}
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink transition hover:border-pine dark:border-white/15 dark:bg-white/10 dark:text-sand"
           >
-            <Download size={13} /> Export Schedule CSV
-          </button>
+            <Download size={13} /> <UiText text={"Export Schedule CSV"} /> </button>
         </div>
-        <div tabIndex={0} role="region" aria-label="Fixed capital schedule" className="mt-3 overflow-x-auto">
+        <div tabIndex={0} role="region" aria-label={translateStaticUi("Fixed capital schedule")} className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="text-left text-xs uppercase tracking-[0.12em] text-ink/45 dark:text-sand/40">
               <tr>
-                <th className="py-2 font-medium">Item</th>
-                <th className="py-2 font-medium">Category</th>
-                <th className="py-2 text-right font-medium">Qty</th>
-                <th className="py-2 text-right font-medium">Unit cost</th>
-                <th className="py-2 text-right font-medium">Amount</th>
+                <th className="py-2 font-medium"><UiText text={"Item"} /></th>
+                <th className="py-2 font-medium">
+                  <UiText text="Category" />
+                </th>
+                <th className="py-2 text-right font-medium"><UiText text={"Qty"} /></th>
+                <th className="py-2 text-right font-medium"><UiText text={"Unit cost"} /></th>
+                <th className="py-2 text-right font-medium"><UiText text={"Amount"} /></th>
               </tr>
             </thead>
             <tbody>
               {result.lines.map((line) => (
                 <tr key={line.key} className="border-t border-line dark:border-white/10">
                   <td className="py-2 dark:text-sand">{line.name}</td>
-                  <td className="py-2 text-ink/60 dark:text-sand/50">{CATEGORY_LABELS[line.category]}</td>
+                  <td className="py-2 text-ink/60 dark:text-sand/50">{translateStaticUi(CATEGORY_LABELS[line.category])}</td>
                   <td className="py-2 text-right dark:text-sand/70">{line.qty}</td>
                   <td className="py-2 text-right dark:text-sand/70">{formatPKR(line.unitCost)}</td>
                   <td className="py-2 text-right font-medium dark:text-sand/85">{formatPKR(line.amount)}</td>
                 </tr>
               ))}
               <tr className="border-t-2 border-pine/30 font-bold text-pine dark:border-moss/40 dark:text-green-200">
-                <td className="py-2.5" colSpan={4}>
-                  Total Fixed Capital Outlay
-                </td>
+                <td className="py-2.5" colSpan={4}> <UiText text={"Total Fixed Capital Outlay"} /> </td>
                 <td className="py-2.5 text-right">{formatPKR(result.fixedCapital)}</td>
               </tr>
             </tbody>

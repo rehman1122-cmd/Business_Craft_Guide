@@ -1,3 +1,4 @@
+import { UiText } from '../context/I18nContext'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Calculator, Users, BookOpen, MessageSquare, Briefcase, Compass } from 'lucide-react'
@@ -32,9 +33,16 @@ export default function Member() {
   return (
     <div className="space-y-6 text-ink dark:text-sand">
       <div className="rounded-3xl bg-pine text-sand p-6 sm:p-8">
-        <p className="font-semibold text-xs uppercase tracking-widest text-amber-200">Member panel</p>
-        <h1 className="mt-2 font-serif text-4xl">Welcome, {user.name.split(' ')[0]}.</h1>
-        <p className="mt-3 text-sm">Explore a business idea or get advice before starting your own venture.</p>
+        <p className="font-semibold text-xs uppercase tracking-widest text-amber-200">
+          <UiText text="Member panel" />
+        </p>
+        <h1 className="mt-2 font-serif text-4xl">
+          <UiText text="Welcome," />
+          {user.name.split(' ')[0]}.
+        </h1>
+        <p className="mt-3 text-sm">
+          <UiText text="Explore a business idea or get advice before starting your own venture." />
+        </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {links.map(([href, Icon, title, help]) => (
@@ -58,23 +66,27 @@ export default function Member() {
       <Panel className="grid gap-6 p-6 sm:grid-cols-2">
         <div className="space-y-3">
           <Compass aria-hidden />
-          <h2 className="font-serif text-2xl">Starting a business?</h2>
+          <h2 className="font-serif text-2xl">
+            <UiText text="Starting a business?" />
+          </h2>
           <p className="text-sm">
-            Switch this account to Founder to open Venture Studio, financial models and your roadmap. You keep your
-            login and bookings.
+            <UiText text="Switch this account to Founder to open Venture Studio, financial models and your roadmap. You keep your login and bookings." />
           </p>
           <Button onClick={activate} disabled={busy}>
-            Switch to Founder
+            <UiText text="Switch to Founder" />
           </Button>
         </div>
         <div className="space-y-3">
           <Briefcase aria-hidden />
-          <h2 className="font-serif text-2xl">Want to advise founders?</h2>
+          <h2 className="font-serif text-2xl">
+            <UiText text="Want to advise founders?" />
+          </h2>
           <p className="text-sm">
-            Submit your professional profile or check its status. Your Mentor panel opens after approval.
+            <UiText text="Submit your professional profile or check its status. Your Mentor panel opens after approval." />
           </p>
           <Link className="inline-flex items-center gap-2 underline" to="/app/mentors/onboard">
-            Mentor application <ArrowRight size={15} />
+            <UiText text="Mentor application" />
+            <ArrowRight size={15} />
           </Link>
         </div>
       </Panel>

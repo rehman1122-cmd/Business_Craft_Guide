@@ -1,3 +1,4 @@
+import { UiText } from '../context/I18nContext'
 import { Field, inputClass } from './ui'
 import { formatPKR } from '../lib/format'
 
@@ -33,15 +34,11 @@ export function ExpenseEditor({ rows = [], directCostNote, value, onChange }) {
   }
   return (
     <fieldset className="min-w-0 space-y-4 rounded-2xl border border-line p-4 dark:border-white/15 sm:col-span-2">
-      <legend className="px-2 font-serif text-xl">Operating budget</legend>
-      <p className="text-sm">
-        Illustrative amounts in PKR per month unless marked yearly. Replace them with quotes. Set a cost to zero if it
-        is prepaid or already included in payroll, utilities or direct costs.
-      </p>
+      <legend className="px-2 font-serif text-xl"><UiText text={"Operating budget"} /></legend>
+      <p className="text-sm"> <UiText text={"Illustrative amounts in PKR per month unless marked yearly. Replace them with quotes. Set a cost to zero if it is prepaid or already included in payroll, utilities or direct costs."} /> </p>
       {directCostNote && (
         <p className="text-xs">
-          <strong>Include in direct costs (%)</strong> · {directCostNote} Count each item once.
-        </p>
+          <strong><UiText text={"Include in direct costs (%)"} /></strong> · {directCostNote} <UiText text={"Count each item once."} /> </p>
       )}
       <div className="space-y-3">{rows.slice(0, 6).map(rowInput)}</div>
       <Field
@@ -57,13 +54,10 @@ export function ExpenseEditor({ rows = [], directCostNote, value, onChange }) {
         />
       </Field>
       <details>
-        <summary className="cursor-pointer text-sm font-semibold">Staff, premises, insurance & renewals</summary>
+        <summary className="cursor-pointer text-sm font-semibold"><UiText text={"Staff, premises, insurance & renewals"} /></summary>
         <div className="mt-3 space-y-3">{rows.slice(6).map(rowInput)}</div>
       </details>
-      <p className="text-xs">
-        Annual bills are spread over twelve months, rounded to the nearest rupee. Plan separately for bills due upfront.
-        One-time costs increase the launch budget only.
-      </p>
+      <p className="text-xs"> <UiText text={"Annual bills are spread over twelve months, rounded to the nearest rupee. Plan separately for bills due upfront. One-time costs increase the launch budget only."} /> </p>
       {extraExpenses.map((item, index) => (
         <div key={index} className="space-y-2 border-t border-line pt-3">
           <Field label={'Expense name ' + (index + 1)}>
@@ -82,9 +76,9 @@ export function ExpenseEditor({ rows = [], directCostNote, value, onChange }) {
               value={item.period}
               onChange={(e) => updateExtra(index, { period: e.target.value })}
             >
-              <option value="monthly">Monthly</option>
-              <option value="annual">Yearly</option>
-              <option value="once">One-time at launch</option>
+              <option value="monthly"><UiText text={"Monthly"} /></option>
+              <option value="annual"><UiText text={"Yearly"} /></option>
+              <option value="once"><UiText text={"One-time at launch"} /></option>
             </select>
           </Field>
           <Field label="Amount (PKR)">
@@ -95,7 +89,7 @@ export function ExpenseEditor({ rows = [], directCostNote, value, onChange }) {
             className="text-sm underline"
             onClick={() => update({ extraExpenses: extraExpenses.filter((_, i) => i !== index) })}
           >
-            Remove expense
+            <UiText text="Remove expense" />
           </button>
         </div>
       ))}
@@ -105,19 +99,16 @@ export function ExpenseEditor({ rows = [], directCostNote, value, onChange }) {
           className="text-sm font-semibold underline"
           onClick={() => update({ extraExpenses: [...extraExpenses, { label: '', amount: 0, period: 'monthly' }] })}
         >
-          + Add an expense
+          <UiText text="+ Add an expense" />
         </button>
       )}
       <div className="rounded-xl bg-sand p-3 text-sm dark:bg-white/10">
         <strong>
           {incomplete
-            ? 'Complete the amounts or enter 0 for unused expenses.'
+            ? <UiText text={"Complete the amounts or enter 0 for unused expenses."} />
             : 'Additional overhead · ' + formatPKR(monthly) + '/month'}
         </strong>
-        <p className="mt-1 text-xs">
-          Excludes payroll, rent, utilities, direct costs and sales commissions. See the income statement for the full
-          estimate before income tax and financing.
-        </p>
+        <p className="mt-1 text-xs"> <UiText text={"Excludes payroll, rent, utilities, direct costs and sales commissions. See the income statement for the full estimate before income tax and financing."} /> </p>
       </div>
     </fieldset>
   )

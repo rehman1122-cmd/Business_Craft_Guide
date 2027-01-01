@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -5,6 +6,7 @@ import { Panel, Button, Notice, Field, inputClass } from '../components/ui'
 import { api } from '../api'
 
 export default function MentorApplication() {
+  const { tr: translateStaticUi } = useI18n()
   const { user, updateUser } = useAuth()
   const [profile, setProfile] = useState(null),
     [busy, setBusy] = useState(true),
@@ -80,21 +82,21 @@ export default function MentorApplication() {
           : 'New application'
   return (
     <div className="max-w-3xl space-y-5 text-ink dark:text-sand">
-      <h1 className="font-serif text-4xl">Mentor application</h1>
+      <h1 className="font-serif text-4xl">
+        <UiText text="Mentor application" />
+      </h1>
       {error && <Notice>{error}</Notice>}
       <Panel className="space-y-3 p-6">
         <div className="flex items-center justify-between gap-2">
           <h2 role="status" className="font-semibold">
-            {loaded ? status : 'Checking application…'}
+            {loaded ? status : <UiText text={"Checking application…"} />}
           </h2>
-          <Button size="sm" variant="ghost" disabled={busy} onClick={refresh}>
-            Refresh status
-          </Button>
+          <Button size="sm" variant="ghost" disabled={busy} onClick={refresh}> <UiText text={"Refresh status"} /> </Button>
         </div>
         {loaded && (
           <p className="text-sm">
             {approved
-              ? 'Your mentor profile is approved.'
+              ? <UiText text={"Your mentor profile is approved."} />
               : rejected
                 ? profile.rejectionReason
                 : profile
@@ -103,14 +105,11 @@ export default function MentorApplication() {
           </p>
         )}
         {approved && ['mentor', 'consultant'].includes(user.role) && (
-          <Link className="block underline" to="/app/mentor">
-            Open Mentor panel →
-          </Link>
+          <Link className="block underline" to="/app/mentor"> <UiText text={"Open Mentor panel →"} /> </Link>
         )}
         {profile && (
           <p className="text-sm">
-            {profile.title} · {profile.domain} · PKR {profile.hourlyRate} per hour
-          </p>
+            {profile.title} · {profile.domain} <UiText text={"· PKR"} /> {profile.hourlyRate} <UiText text={"per hour"} /> </p>
         )}
       </Panel>
       {loaded && (!profile || rejected) && (
@@ -143,7 +142,7 @@ export default function MentorApplication() {
               <input
                 className={inputClass}
                 name="experience"
-                placeholder="e.g. 6 years in retail"
+                placeholder={translateStaticUi("e.g. 6 years in retail")}
                 required
                 maxLength={100}
                 defaultValue={profile?.experience}
@@ -191,12 +190,9 @@ export default function MentorApplication() {
                 />
               </Field>
             </div>
-            <p className="sm:col-span-2 text-sm">
-              Your name and these details will be public after approval. Set your working hours in the Mentor panel
-              before taking bookings.
-            </p>
+            <p className="sm:col-span-2 text-sm"> <UiText text={"Your name and these details will be public after approval. Set your working hours in the Mentor panel before taking bookings."} /> </p>
             <div>
-              <Button disabled={busy}>{rejected ? 'Resubmit application' : 'Submit application'}</Button>
+              <Button disabled={busy}>{rejected ? <UiText text={"Resubmit application"} /> : <UiText text={"Submit application"} />}</Button>
             </div>
           </form>
         </Panel>

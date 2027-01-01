@@ -1,3 +1,6 @@
+import { URDU_GENERATED } from './urduGenerated.js'
+import { URDU_APPLICATION } from './urduApplication.js'
+
 // Urdu copy for the public landing experience. English is the canonical fallback.
 export const URDU_UI = {
   'Help me assess the risks and key assumptions for a B2B tech business. Ask me for missing details.':
@@ -607,7 +610,10 @@ export const URDU_IDEAS = {
 }
 
 export function translateUi(lang, text) {
-  return lang === 'ur' && typeof text === 'string' && Object.hasOwn(URDU_UI, text) ? URDU_UI[text] : text
+  if (lang !== 'ur' || typeof text !== 'string') return text
+  if (Object.hasOwn(URDU_APPLICATION, text)) return URDU_APPLICATION[text]
+  if (Object.hasOwn(URDU_UI, text)) return URDU_UI[text]
+  return Object.hasOwn(URDU_GENERATED, text) ? URDU_GENERATED[text] : text
 }
 
 export function localizedIdea(lang, idea) {

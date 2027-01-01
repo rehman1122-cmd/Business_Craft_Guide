@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpDown, Columns, Plus, X } from 'lucide-react'
@@ -8,6 +9,7 @@ import { useAuth } from '../context/AuthContext'
 import { formatCompact, formatDate, formatPKR } from '../lib/format'
 
 export function Models() {
+  const { tr: translateStaticUi } = useI18n()
   const { token } = useAuth()
   const [models, setModels] = useState(null)
   const [error, setError] = useState('')
@@ -56,7 +58,12 @@ export function Models() {
   }, [models, query, viabilityFilter, sortBy])
 
   if (error) return <Notice>{error}</Notice>
-  if (!models) return <p className="text-sm text-ink/60 dark:text-sand/50">Loading saved models…</p>
+  if (!models)
+    return (
+      <p className="text-sm text-ink/60 dark:text-sand/50">
+        <UiText text="Loading saved models…" />
+      </p>
+    )
 
   const comparedModels = models.filter((m) => compareIds.includes(m.id))
 
@@ -70,18 +77,17 @@ export function Models() {
       />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80">
-            My Portfolio ({models.length})
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80"> <UiText text={"My Portfolio ("} />{models.length})
           </p>
-          <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">Saved Feasibility Plans</h1>
-          <p className="mt-1 text-xs text-ink/60 dark:text-sand/55">
-            Select up to 3 saved plans using &ldquo;Compare&rdquo; to evaluate capital outlay, ROI, and payback
-            side-by-side.
-          </p>
+          <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">
+            <UiText text="Saved Feasibility Plans" />
+          </h1>
+          <p className="mt-1 text-xs text-ink/60 dark:text-sand/55"> <UiText text={"Select up to 3 saved plans using “Compare” to evaluate capital outlay, ROI, and payback side-by-side."} /> </p>
         </div>
         <Link to="/app/lab">
           <Button>
-            <Plus size={15} /> New Feasibility Study
+            <Plus size={15} />
+            <UiText text="New Feasibility Study" />
           </Button>
         </Link>
       </div>
@@ -109,21 +115,21 @@ export function Models() {
           <div className="flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-xs dark:border-white/15 dark:bg-white/8">
             <ArrowUpDown size={13} className="text-ink/50 dark:text-sand/50" />
             <select
-              aria-label="Sort saved plans"
+              aria-label={translateStaticUi("Sort saved plans")}
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               className="bg-transparent text-xs font-medium text-ink outline-none dark:text-sand"
             >
-              <option value="newest">Sort: Newest First</option>
-              <option value="roi">Sort: Highest Annual ROI</option>
-              <option value="payback">Sort: Fastest Payback</option>
-              <option value="outlay">Sort: Lowest Capital Outlay</option>
+              <option value="newest"><UiText text={"Sort: Newest First"} /></option>
+              <option value="roi"><UiText text={"Sort: Highest Annual ROI"} /></option>
+              <option value="payback"><UiText text={"Sort: Fastest Payback"} /></option>
+              <option value="outlay"><UiText text={"Sort: Lowest Capital Outlay"} /></option>
             </select>
           </div>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search plans, sector, region…"
+            placeholder={translateStaticUi("Search plans, sector, region…")}
             className="w-full max-w-xs rounded-full border border-line bg-paper px-4 py-1.5 text-sm outline-none focus:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand dark:placeholder-sand/30 dark:focus:border-moss"
           />
         </div>
@@ -135,16 +141,15 @@ export function Models() {
           <div className="flex items-center justify-between gap-2 border-b border-line pb-3 dark:border-white/10">
             <div className="flex items-center gap-2">
               <Columns size={17} className="text-pine dark:text-moss" />
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-green-100">
-                Side-by-Side Feasibility Comparison ({comparedModels.length} Plans)
-              </h2>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-green-100"> <UiText text={"Side-by-Side Feasibility Comparison ("} />{comparedModels.length} <UiText text={"Plans)"} /> </h2>
             </div>
             <button
               type="button"
               onClick={() => setCompareIds([])}
               className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-xs text-ink/60 hover:text-ink dark:border-white/15 dark:text-sand/60"
             >
-              <X size={12} /> Clear comparison
+              <X size={12} />
+              <UiText text="Clear comparison" />
             </button>
           </div>
 
@@ -152,7 +157,9 @@ export function Models() {
             <table className="w-full min-w-[640px] text-sm">
               <thead>
                 <tr className="border-b border-line text-left dark:border-white/10">
-                  <th className="py-2 text-xs uppercase tracking-wider text-ink/50 dark:text-sand/45">Metric</th>
+                  <th className="py-2 text-xs uppercase tracking-wider text-ink/50 dark:text-sand/45">
+                    <UiText text="Metric" />
+                  </th>
                   {comparedModels.map((m) => (
                     <th key={m.id} className="py-2 font-serif text-base text-pine dark:text-green-200">
                       <Link to={`/app/models/${m.id}`} className="hover:underline">
@@ -193,7 +200,9 @@ export function Models() {
                   </tr>
                 ))}
                 <tr>
-                  <td className="py-2.5 text-xs font-medium text-ink/65 dark:text-sand/65">Viability Verdict</td>
+                  <td className="py-2.5 text-xs font-medium text-ink/65 dark:text-sand/65">
+                    <UiText text="Viability Verdict" />
+                  </td>
                   {comparedModels.map((m) => (
                     <td key={m.id} className="py-2.5">
                       <Viability value={m.result?.viability} />
@@ -210,7 +219,7 @@ export function Models() {
       <div className="grid gap-3">
         {visible.length === 0 ? (
           <Panel className="p-5 text-sm text-ink/60 dark:text-sand/50">
-            No matching plans found. Run a study in the Feasibility Lab and save it.
+            <UiText text="No matching plans found. Run a study in the Feasibility Lab and save it." />
           </Panel>
         ) : null}
         {visible.map((model) => {
@@ -237,14 +246,16 @@ export function Models() {
                 </div>
                 <div className="mt-1.5 flex flex-wrap gap-3 text-xs text-ink/60 dark:text-sand/55">
                   <span>
-                    ROI: <strong>{Math.round((model.result?.annualRoi || 0) * 100)}%</strong>
+                    <UiText text="ROI:" />
+                    <strong>{Math.round((model.result?.annualRoi || 0) * 100)}%</strong>
                   </span>
                   <span>
-                    Payback:{' '}
+                    <UiText text="Payback:" />{' '}
                     <strong>{model.result?.paybackMonths ? `${model.result.paybackMonths.toFixed(1)} mo` : '—'}</strong>
                   </span>
                   <span>
-                    Monthly Surplus: <strong>{formatCompact(model.result?.monthly?.net || 0)}</strong>
+                    <UiText text="Monthly Surplus:" />
+                    <strong>{formatCompact(model.result?.monthly?.net || 0)}</strong>
                   </span>
                 </div>
               </div>
@@ -259,7 +270,7 @@ export function Models() {
                       : 'border-line bg-paper text-ink/70 hover:border-pine dark:border-white/15 dark:bg-white/8 dark:text-sand/70'
                   }`}
                 >
-                  {isCompared ? 'Comparing ✓' : 'Compare'}
+                  {isCompared ? <UiText text={"Comparing ✓"} /> : <UiText text={"Compare"} />}
                 </button>
                 <Link to={`/app/models/${model.id}`} className="text-right">
                   <div className="font-serif text-2xl text-pine dark:text-green-200">

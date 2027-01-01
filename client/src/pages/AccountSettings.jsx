@@ -1,3 +1,4 @@
+import { UiText, useI18n } from '../context/I18nContext'
 import { useState, useEffect } from 'react'
 import { KeyRound, Mail, User, Bell, Laptop, Download, Trash2, CheckCircle2, AlertCircle } from 'lucide-react'
 import { api, downloadWithAuth } from '../api'
@@ -16,6 +17,7 @@ const TIMEZONES = [
 ]
 
 export function AccountSettings() {
+  const { tr: translateStaticUi } = useI18n()
   const { user, token, accept, updateUser, logout } = useAuth()
   const [activeTab, setActiveTab] = useState('profile') // 'profile' | 'security' | 'notifications' | 'sessions' | 'data'
 
@@ -303,12 +305,12 @@ export function AccountSettings() {
       <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-pine dark:text-moss">
-            System Preferences
+            <UiText text="System Preferences" />
           </span>
-          <h1 className="font-serif text-3xl font-bold dark:text-sand">Account Settings</h1>
-          <p className="text-sm text-ink/70 dark:text-sand/70">
-            Configure your profile, security credentials, notification channels, and data portability.
-          </p>
+          <h1 className="font-serif text-3xl font-bold dark:text-sand">
+            <UiText text="Account Settings" />
+          </h1>
+          <p className="text-sm text-ink/70 dark:text-sand/70"> <UiText text={"Configure your profile, security credentials, notification channels, and data portability."} /> </p>
         </div>
       </div>
 
@@ -334,7 +336,7 @@ export function AccountSettings() {
               }`}
             >
               <Icon size={14} />
-              {tab.label}
+              <UiText text={tab.label} />
             </button>
           )
         })}
@@ -344,8 +346,12 @@ export function AccountSettings() {
       {activeTab === 'profile' && (
         <Panel className="max-w-3xl p-6">
           <div className="border-b border-line pb-4 dark:border-white/10">
-            <h2 className="font-serif text-xl font-bold dark:text-sand">Account profile</h2>
-            <p className="text-xs text-ink/60 dark:text-sand/60">Update your personal details and preferences.</p>
+            <h2 className="font-serif text-xl font-bold dark:text-sand">
+              <UiText text="Account profile" />
+            </h2>
+            <p className="text-xs text-ink/60 dark:text-sand/60">
+              <UiText text="Update your personal details and preferences." />
+            </p>
           </div>
 
           {profileSuccess && (
@@ -378,7 +384,7 @@ export function AccountSettings() {
                     type="text"
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
-                    placeholder="e.g. VenturePath Logistics"
+                    placeholder={translateStaticUi("e.g. VenturePath Logistics")}
                     className={inputClass}
                   />
                 </Field>
@@ -409,21 +415,21 @@ export function AccountSettings() {
 
                   <Field label="Industry Sector">
                     <select value={industry} onChange={(e) => setIndustry(e.target.value)} className={inputClass}>
-                      <option value="saas">Technology &amp; SaaS</option>
-                      <option value="ecommerce">E-Commerce &amp; Retail</option>
-                      <option value="service">Local Services &amp; Agency</option>
-                      <option value="manufacturing">Manufacturing</option>
-                      <option value="agri">AgriTech &amp; Food</option>
-                      <option value="health">Healthcare &amp; Biotech</option>
-                      <option value="other">General Commercial Enterprise</option>
+                      <option value="saas"><UiText text={"Technology & SaaS"} /></option>
+                      <option value="ecommerce"><UiText text={"E-Commerce & Retail"} /></option>
+                      <option value="service"><UiText text={"Local Services & Agency"} /></option>
+                      <option value="manufacturing"><UiText text={"Manufacturing"} /></option>
+                      <option value="agri"><UiText text={"AgriTech & Food"} /></option>
+                      <option value="health"><UiText text={"Healthcare & Biotech"} /></option>
+                      <option value="other"><UiText text={"General Commercial Enterprise"} /></option>
                     </select>
                   </Field>
 
                   <Field label="Venture Stage">
                     <select value={stage} onChange={(e) => setStage(e.target.value)} className={inputClass}>
-                      <option value="idea">Idea Validation</option>
-                      <option value="mvp">MVP / Prototype</option>
-                      <option value="revenue">Revenue &amp; Scale</option>
+                      <option value="idea"><UiText text={"Idea Validation"} /></option>
+                      <option value="mvp"><UiText text={"MVP / Prototype"} /></option>
+                      <option value="revenue"><UiText text={"Revenue & Scale"} /></option>
                     </select>
                   </Field>
                 </>
@@ -435,7 +441,7 @@ export function AccountSettings() {
                 <textarea
                   value={primaryGoal}
                   onChange={(e) => setPrimaryGoal(e.target.value)}
-                  placeholder="What single measurable outcome does your venture target this quarter?"
+                  placeholder={translateStaticUi("What single measurable outcome does your venture target this quarter?")}
                   rows={3}
                   className={inputClass}
                 />
@@ -444,7 +450,7 @@ export function AccountSettings() {
 
             <div className="flex justify-end pt-2">
               <Button size="sm" type="submit" disabled={isSavingProfile}>
-                {isSavingProfile ? 'Saving Changes...' : 'Save Parameters'}
+                {isSavingProfile ? <UiText text={"Saving Changes..."} /> : <UiText text={"Save Parameters"} />}
               </Button>
             </div>
           </form>
@@ -459,10 +465,12 @@ export function AccountSettings() {
             <div className="border-b border-line pb-4 dark:border-white/10">
               <div className="flex items-center gap-2 text-pine dark:text-moss">
                 <KeyRound size={18} />
-                <h2 className="font-serif text-lg font-bold dark:text-sand">Change Password</h2>
+                <h2 className="font-serif text-lg font-bold dark:text-sand">
+                  <UiText text="Change Password" />
+                </h2>
               </div>
               <p className="mt-1 text-xs text-ink/60 dark:text-sand/60">
-                Updating your password will sign you out of all other active browser sessions.
+                <UiText text="Updating your password will sign you out of all other active browser sessions." />
               </p>
             </div>
 
@@ -516,7 +524,7 @@ export function AccountSettings() {
 
               <div className="flex justify-end pt-2">
                 <Button size="sm" type="submit" disabled={isChangingPassword}>
-                  {isChangingPassword ? 'Updating...' : 'Update Password'}
+                  {isChangingPassword ? <UiText text={"Updating..."} /> : <UiText text={"Update Password"} />}
                 </Button>
               </div>
             </form>
@@ -527,10 +535,13 @@ export function AccountSettings() {
             <div className="border-b border-line pb-4 dark:border-white/10">
               <div className="flex items-center gap-2 text-pine dark:text-moss">
                 <Mail size={18} />
-                <h2 className="font-serif text-lg font-bold dark:text-sand">Change Primary Email</h2>
+                <h2 className="font-serif text-lg font-bold dark:text-sand">
+                  <UiText text="Change Primary Email" />
+                </h2>
               </div>
               <p className="mt-1 text-xs text-ink/60 dark:text-sand/60">
-                Current email: <strong className="text-ink dark:text-sand">{user?.email}</strong>
+                <UiText text="Current email:" />
+                <strong className="text-ink dark:text-sand">{user?.email}</strong>
               </p>
             </div>
 
@@ -555,7 +566,7 @@ export function AccountSettings() {
                     type="email"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
-                    placeholder="founder@newdomain.com"
+                    placeholder={translateStaticUi("founder@newdomain.com")}
                     className={inputClass}
                     required
                   />
@@ -574,7 +585,7 @@ export function AccountSettings() {
 
                 <div className="flex justify-end pt-2">
                   <Button size="sm" type="submit" disabled={isChangingEmail || !newEmail || !emailCurrentPassword}>
-                    {isChangingEmail ? 'Sending Code...' : 'Send Verification Code'}
+                    {isChangingEmail ? <UiText text={"Sending Code..."} /> : <UiText text={"Send Verification Code"} />}
                   </Button>
                 </div>
               </form>
@@ -585,7 +596,7 @@ export function AccountSettings() {
                     type="text"
                     value={emailOtp}
                     onChange={(e) => setEmailOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="Enter code sent to new email"
+                    placeholder={translateStaticUi("Enter code sent to new email")}
                     className={inputClass}
                     maxLength={6}
                     required
@@ -602,10 +613,10 @@ export function AccountSettings() {
                     }}
                     className="text-xs text-ink/60 hover:text-ink dark:text-sand/60 dark:hover:text-sand"
                   >
-                    Change target email
+                    <UiText text="Change target email" />
                   </button>
                   <Button size="sm" type="submit" disabled={isChangingEmail || emailOtp.length < 6}>
-                    {isChangingEmail ? 'Verifying...' : 'Confirm New Email'}
+                    {isChangingEmail ? <UiText text={"Verifying..."} /> : <UiText text={"Confirm New Email"} />}
                   </Button>
                 </div>
               </form>
@@ -618,9 +629,11 @@ export function AccountSettings() {
       {activeTab === 'notifications' && (
         <Panel className="max-w-2xl p-6">
           <div className="border-b border-line pb-4 dark:border-white/10">
-            <h2 className="font-serif text-xl font-bold dark:text-sand">Notification Preferences</h2>
+            <h2 className="font-serif text-xl font-bold dark:text-sand">
+              <UiText text="Notification Preferences" />
+            </h2>
             <p className="text-xs text-ink/60 dark:text-sand/60">
-              Manage automatic compliance reminders, consultation alerts, and advisory digests.
+              <UiText text="Manage automatic compliance reminders, consultation alerts, and advisory digests." />
             </p>
           </div>
 
@@ -639,11 +652,10 @@ export function AccountSettings() {
                 className="mt-1 h-4 w-4 rounded border-line text-pine focus:ring-pine"
               />
               <div>
-                <div className="text-sm font-semibold dark:text-sand">Statutory Compliance Reminders</div>
-                <div className="text-xs text-ink/60 dark:text-sand/60">
-                  Receive automated reminders 30, 7, and 1 day before SECP annual returns, PRA filings, and FBR tax
-                  deadlines.
+                <div className="text-sm font-semibold dark:text-sand">
+                  <UiText text="Statutory Compliance Reminders" />
                 </div>
+                <div className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Receive automated reminders 30, 7, and 1 day before SECP annual returns, PRA filings, and FBR tax deadlines."} /> </div>
               </div>
             </label>
 
@@ -655,10 +667,10 @@ export function AccountSettings() {
                 className="mt-1 h-4 w-4 rounded border-line text-pine focus:ring-pine"
               />
               <div>
-                <div className="text-sm font-semibold dark:text-sand">Advisory &amp; Booking Alerts</div>
-                <div className="text-xs text-ink/60 dark:text-sand/60">
-                  Receive booking confirmations, pre-call briefs, and mentor feedback notifications.
+                <div className="text-sm font-semibold dark:text-sand">
+                  <UiText text="Advisory & Booking Alerts" />
                 </div>
+                <div className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Receive booking confirmations, pre-call briefs, and mentor feedback notifications."} /> </div>
               </div>
             </label>
 
@@ -670,16 +682,16 @@ export function AccountSettings() {
                 className="mt-1 h-4 w-4 rounded border-line text-pine focus:ring-pine"
               />
               <div>
-                <div className="text-sm font-semibold dark:text-sand">Weekly Founder Digest</div>
-                <div className="text-xs text-ink/60 dark:text-sand/60">
-                  A Monday briefing with roadmap milestone momentum and regional SME grant updates.
+                <div className="text-sm font-semibold dark:text-sand">
+                  <UiText text="Weekly Founder Digest" />
                 </div>
+                <div className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"A Monday briefing with roadmap milestone momentum and regional SME grant updates."} /> </div>
               </div>
             </label>
 
             <div className="flex justify-end pt-2">
               <Button size="sm" type="submit" disabled={isSavingNotifications}>
-                {isSavingNotifications ? 'Saving...' : 'Save Preferences'}
+                {isSavingNotifications ? <UiText text={"Saving..."} /> : <UiText text={"Save Preferences"} />}
               </Button>
             </div>
           </form>
@@ -690,9 +702,11 @@ export function AccountSettings() {
       {activeTab === 'sessions' && (
         <Panel className="max-w-2xl p-6">
           <div className="border-b border-line pb-4 dark:border-white/10">
-            <h2 className="font-serif text-xl font-bold dark:text-sand">Active Devices &amp; Sessions</h2>
+            <h2 className="font-serif text-xl font-bold dark:text-sand">
+              <UiText text="Active Devices & Sessions" />
+            </h2>
             <p className="text-xs text-ink/60 dark:text-sand/60">
-              Check where you’re signed in. Sign out of any browser you don’t recognize.
+              <UiText text="Check where you’re signed in. Sign out of any browser you don’t recognize." />
             </p>
           </div>
 
@@ -700,7 +714,7 @@ export function AccountSettings() {
             <p role="alert" className="mt-3 text-sm">
               {sessionError}{' '}
               <button className="underline" onClick={loadSessions}>
-                Refresh list
+                <UiText text="Refresh list" />
               </button>
             </p>
           )}
@@ -711,7 +725,9 @@ export function AccountSettings() {
           )}
 
           {isLoadingSessions ? (
-            <div className="py-8 text-center text-xs text-ink/50 dark:text-sand/50">Loading session status...</div>
+            <div className="py-8 text-center text-xs text-ink/50 dark:text-sand/50">
+              <UiText text="Loading session status..." />
+            </div>
           ) : (
             <div className="mt-6 space-y-4">
               {sessionData?.sessions?.map((s) => {
@@ -731,30 +747,33 @@ export function AccountSettings() {
                         {s.current ? ' · This browser' : ''}
                       </strong>
                       <p className="mt-2 text-xs break-all">
-                        Signed in {new Date(s.createdAt).toLocaleString()} · {s.ip}
+                        <UiText text="Signed in" />
+                        {new Date(s.createdAt).toLocaleString()} · {s.ip}
                       </p>
                     </div>
                     {!s.current && (
                       <Button size="sm" variant="secondary" onClick={() => revokeSession(s.sid)}>
-                        Sign out this browser
+                        <UiText text="Sign out this browser" />
                       </Button>
                     )}
                   </div>
                 )
               })}
               {sessionData && !sessionData.sessions?.length && (
-                <p>This sign-in predates device tracking. Sign in again to see it here.</p>
+                <p><UiText text={"This sign-in predates device tracking. Sign in again to see it here."} /></p>
               )}
 
               <div className="flex items-center justify-between rounded-xl border border-line p-4 dark:border-white/10">
                 <div>
-                  <div className="text-sm font-semibold dark:text-sand">Sign Out of All Devices</div>
+                  <div className="text-sm font-semibold dark:text-sand">
+                    <UiText text="Sign Out of All Devices" />
+                  </div>
                   <div className="text-xs text-ink/60 dark:text-sand/60">
-                    You’ll need to sign in again on every device, including this one.
+                    <UiText text="You’ll need to sign in again on every device, including this one." />
                   </div>
                 </div>
                 <Button size="sm" variant="secondary" onClick={handleSignOutAll} disabled={isSigningOutAll}>
-                  {isSigningOutAll ? 'Revoking...' : 'Sign Out Everywhere'}
+                  {isSigningOutAll ? <UiText text={"Revoking..."} /> : <UiText text={"Sign Out Everywhere"} />}
                 </Button>
               </div>
             </div>
@@ -767,40 +786,39 @@ export function AccountSettings() {
         <div className="max-w-2xl space-y-6">
           <Panel className="p-6">
             <div className="border-b border-line pb-4 dark:border-white/10">
-              <h2 className="font-serif text-xl font-bold dark:text-sand">Export Account Data</h2>
-              <p className="text-xs text-ink/60 dark:text-sand/60">
-                Download a complete, machine-readable JSON archive of your venture parameters, sprint decisions, and
-                financial models.
-              </p>
+              <h2 className="font-serif text-xl font-bold dark:text-sand">
+                <UiText text="Export Account Data" />
+              </h2>
+              <p className="text-xs text-ink/60 dark:text-sand/60"> <UiText text={"Download a complete, machine-readable JSON archive of your venture parameters, sprint decisions, and financial models."} /> </p>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-sand p-4 text-xs dark:bg-white/5">
               <div>
-                <div className="font-semibold text-ink dark:text-sand">Complete Platform Archive (JSON)</div>
-                <div className="text-[11px] text-ink/60 dark:text-sand/60">
-                  Includes venture profile, answered roadmap milestones, CapEx models, and booking history.
-                </div>
+                <div className="font-semibold text-ink dark:text-sand"><UiText text={"Complete Platform Archive (JSON)"} /></div>
+                <div className="text-[11px] text-ink/60 dark:text-sand/60"> <UiText text={"Includes venture profile, answered roadmap milestones, CapEx models, and booking history."} /> </div>
               </div>
               <Button size="sm" variant="secondary" onClick={handleExportData} disabled={isExporting}>
-                <Download size={14} /> {isExporting ? 'Exporting...' : 'Export JSON'}
+                <Download size={14} /> {isExporting ? <UiText text={"Exporting..."} /> : <UiText text={"Export JSON"} />}
               </Button>
             </div>
           </Panel>
 
           <Panel className="border-rust/30 p-6 dark:border-red-900/30">
             <div className="border-b border-line pb-4 dark:border-white/10">
-              <h2 className="font-serif text-xl font-bold text-rust dark:text-red-400">Danger Zone</h2>
+              <h2 className="font-serif text-xl font-bold text-rust dark:text-red-400">
+                <UiText text="Danger Zone" />
+              </h2>
               <p className="text-xs text-ink/60 dark:text-sand/60">
-                Permanent actions affecting your platform presence and historical records.
+                <UiText text="Permanent actions affecting your platform presence and historical records." />
               </p>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rust/30 bg-rust/5 p-4 text-xs dark:bg-red-950/20">
               <div>
-                <div className="font-semibold text-rust dark:text-red-300">Permanently Delete Account</div>
-                <div className="text-[11px] text-ink/60 dark:text-sand/60">
-                  Irreversibly remove your account, profile, roadmap progress, and consulting history.
+                <div className="font-semibold text-rust dark:text-red-300">
+                  <UiText text="Permanently Delete Account" />
                 </div>
+                <div className="text-[11px] text-ink/60 dark:text-sand/60"> <UiText text={"Irreversibly remove your account, profile, roadmap progress, and consulting history."} /> </div>
               </div>
               <Button
                 size="sm"
@@ -808,7 +826,8 @@ export function AccountSettings() {
                 className="text-rust hover:bg-rust/10 dark:text-red-300"
                 onClick={() => setShowDeleteModal(true)}
               >
-                <Trash2 size={14} /> Delete Account
+                <Trash2 size={14} />
+                <UiText text="Delete Account" />
               </Button>
             </div>
           </Panel>

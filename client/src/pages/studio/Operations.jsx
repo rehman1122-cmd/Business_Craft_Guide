@@ -1,3 +1,4 @@
+import { UiText } from '../../context/I18nContext'
 import { Documents } from './Guidance.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -56,9 +57,7 @@ export function Money(ctx) {
               }}
             />
           </Field>
-          <Button variant="secondary" onClick={() => ctx.run(download, 'Workbook downloaded')}>
-            Export Excel
-          </Button>
+          <Button variant="secondary" onClick={() => ctx.run(download, 'Workbook downloaded')}> <UiText text={"Export Excel"} /> </Button>
         </div>
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           <Metric label="Income">{pkr(income)}</Metric>
@@ -68,12 +67,10 @@ export function Money(ctx) {
         </div>
         {planned && (
           <div>
-            <p>
-              Against {ctx.model.title} · planned profit {pkr(planned.net)} · net variance{' '}
+            <p> <UiText text={"Against"} /> {ctx.model.title} <UiText text={"· planned profit"} /> {pkr(planned.net)} <UiText text={"· net variance"} />{' '}
               <strong>{pkr(net - planned.net)}</strong>
             </p>
-            <p>
-              Sales variance {pkr(income - planned.revenue)} · cost variance{' '}
+            <p> <UiText text={"Sales variance"} /> {pkr(income - planned.revenue)} <UiText text={"· cost variance"} />{' '}
               {pkr(expense - planned.cogs - planned.opex)}
             </p>
           </div>
@@ -93,8 +90,7 @@ export function Money(ctx) {
           </div>
         ))}
         {scheduled.map((e) => (
-          <div className="flex items-center flex-wrap gap-2" key={e.id}>
-            Expected {e.date} · {e.name} · {e.flow} {pkr(e.amount)}
+          <div className="flex items-center flex-wrap gap-2" key={e.id}> <UiText text={"Expected"} /> {e.date} · {e.name} · {e.flow} {pkr(e.amount)}
             {ctx.editable && month <= todayPK().slice(0, 7) && (
               <Button
                 size="sm"
@@ -111,9 +107,7 @@ export function Money(ctx) {
                     monthly: false,
                   })
                 }
-              >
-                Record payment
-              </Button>
+              > <UiText text={"Record payment"} /> </Button>
             )}
           </div>
         ))}
@@ -151,7 +145,9 @@ export function Stock(ctx) {
       <div className="grid grid-cols-2 gap-3">
         <Metric label="Inventory at cost">{pkr(stock.reduce((s, e) => s + e.quantity * e.cost, 0))}</Metric>
         <Metric label="At or below reorder level">
-          {stock.filter((e) => e.quantity <= e.threshold).length} of {stock.length}
+          {stock.filter((e) => e.quantity <= e.threshold).length}
+          <UiText text="of" />
+          {stock.length}
         </Metric>
       </div>
       <RecordBook
@@ -168,8 +164,8 @@ export function Stock(ctx) {
         ]}
         display={(e) => (
           <>
-            {e.quantity} × {e.unit} · {pkr(e.cost)} each · {pkr(e.quantity * e.cost)} on hand · reorder at {e.threshold}{' '}
-            {e.quantity <= e.threshold && <strong className="text-rust dark:text-red-200">Restock now</strong>}
+            {e.quantity} × {e.unit} · {pkr(e.cost)} <UiText text={"each ·"} /> {pkr(e.quantity * e.cost)} <UiText text={"on hand · reorder at"} /> {e.threshold}{' '}
+            {e.quantity <= e.threshold && <strong className="text-rust dark:text-red-200"><UiText text={"Restock now"} /></strong>}
           </>
         )}
       />
@@ -192,7 +188,7 @@ export function Directory(ctx) {
         <Field label="Search supplier, item or city">
           <input className={inputClass} value={term} onChange={(e) => setTerm(e.target.value)} />
         </Field>
-        {groups.length === 0 && <p>No matching quotes. Add a dated supplier quote below.</p>}
+        {groups.length === 0 && <p><UiText text={"No matching quotes. Add a dated supplier quote below."} /></p>}
         {groups.map((group) => (
           <div key={group} className="space-y-2">
             <h3 className="font-semibold capitalize">{group}</h3>
@@ -206,7 +202,7 @@ export function Directory(ctx) {
                   </strong>{' '}
                   · {e.name} · {e.contact}
                   <br />
-                  {e.date} · {e.source} · {e.published ? 'Administrator' : 'Workspace'}
+                  {e.date} · {e.source} · {e.published ? <UiText text={"Administrator"} /> : <UiText text={"Workspace"} />}
                 </div>
               ))}
           </div>
@@ -231,7 +227,7 @@ export function Directory(ctx) {
         ]}
         display={(e) => (
           <>
-            {e.item} · {e.city} · {pkr(e.cost)} per {e.unit} · {e.date}
+            {e.item} · {e.city} · {pkr(e.cost)} <UiText text={"per"} /> {e.unit} · {e.date}
             {e.published ? ' · Published' : ''}
           </>
         )}
@@ -281,25 +277,21 @@ export function Team(ctx) {
             <div className="flex gap-3 flex-wrap items-end">
               <Field label="Invite role">
                 <select className={inputClass} value={role} onChange={(e) => setRole(e.target.value)}>
-                  <option value="viewer">Viewer</option>
-                  <option value="editor">Editor</option>
+                  <option value="viewer"><UiText text={"Viewer"} /></option>
+                  <option value="editor"><UiText text={"Editor"} /></option>
                 </select>
               </Field>
-              <Button disabled={busy} onClick={invite}>
-                Create one-time code
-              </Button>
+              <Button disabled={busy} onClick={invite}> <UiText text={"Create one-time code"} /> </Button>
             </div>
             {space.inviteExpires && new Date(space.inviteExpires) > new Date() && (
               <div className="space-y-2">
-                <p>Expires {new Date(space.inviteExpires).toLocaleString()}. A new code replaces the previous one.</p>
+                <p><UiText text={"Expires"} /> {new Date(space.inviteExpires).toLocaleString()}<UiText text={". A new code replaces the previous one."} /></p>
                 {code && <code className="block select-all rounded-xl p-3 bg-pine text-white">{code}</code>}
                 <Button
                   variant="ghost"
                   disabled={busy}
                   onClick={() => run(() => request('invite', 'DELETE'), 'Revoked')}
-                >
-                  Revoke code
-                </Button>
+                > <UiText text={"Revoke code"} /> </Button>
               </div>
             )}
           </>
@@ -313,17 +305,13 @@ export function Team(ctx) {
                 size="sm"
                 disabled={busy}
                 onClick={() => run(() => request('members/' + m.id, 'DELETE'), 'Access removed')}
-              >
-                Remove access
-              </Button>
+              > <UiText text={"Remove access"} /> </Button>
             )}
           </div>
         ))}
         <form onSubmit={join} className="flex items-end gap-3 flex-wrap">
           <Fields fields={[['code', 'Invitation code', 'text', '', { minLength: 48, maxLength: 48 }]]} />
-          <Button variant="secondary" disabled={busy}>
-            Join workspace
-          </Button>
+          <Button variant="secondary" disabled={busy}> <UiText text={"Join workspace"} /> </Button>
         </form>
       </Card>
       <RecordBook
@@ -363,9 +351,7 @@ export function Team(ctx) {
               className="underline"
               rel="noreferrer"
               target="_blank"
-            >
-              Open WhatsApp draft ↗
-            </a>
+            > <UiText text={"Open WhatsApp draft ↗"} /> </a>
           )}
           {ctx.whatsapp ? (
             <form className="space-y-3" onSubmit={schedule}>
@@ -375,26 +361,23 @@ export function Team(ctx) {
                   ['consent', 'I consent to this reminder at ' + ctx.user.phone, 'checkbox', false, { required: true }],
                 ]}
               />
-              <Button disabled={!message.trim() || busy}>Schedule reminder</Button>
+              <Button disabled={!message.trim() || busy}><UiText text={"Schedule reminder"} /></Button>
             </form>
           ) : (
-            <p>
-              Automatic delivery unavailable.{' '}
-              <Link className="underline" to="/app/settings">
-                Review profile
-              </Link>
+            <p> <UiText text={"Automatic delivery unavailable."} />{' '}
+              <Link className="underline" to="/app/settings"> <UiText text={"Review profile"} /> </Link>
             </p>
           )}
           {ctx.reminders.map((r) => (
             <div key={r._id} className="flex items-center gap-3 flex-wrap">
-              {r.subject} · {new Date(r.due).toLocaleString()} · {r.state === 'sent' ? 'Accepted by provider' : r.state}
+              {r.subject} · {new Date(r.due).toLocaleString()} · {r.state === 'sent' ? <UiText text={"Accepted by provider"} /> : r.state}
               <Button
                 size="sm"
                 variant="ghost"
                 disabled={busy || r.state === 'processing'}
                 onClick={() => run(() => request('reminders/' + r._id, 'DELETE'), 'Removed')}
               >
-                {r.state === 'scheduled' ? 'Cancel' : 'Remove'}
+                {r.state === 'scheduled' ? <UiText text={"Cancel"} /> : <UiText text={"Remove"} />}
               </Button>
             </div>
           ))}

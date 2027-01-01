@@ -19,7 +19,7 @@ import {
 import { api, downloadWithAuth } from '../api'
 import { Button, Notice, Panel, Viability } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
-import { useI18n } from '../context/I18nContext'
+import { useI18n, UiText } from '../context/I18nContext'
 import { formatCompact, formatDate } from '../lib/format'
 import { ReadinessReview } from '../components/ReadinessReview'
 import { Seo } from '../components/Seo'
@@ -115,10 +115,17 @@ export function Dashboard() {
     return (
       <div>
         <Notice>{error}</Notice>
-        <Button onClick={() => setAttempt((n) => n + 1)}>Retry dashboard</Button>
+        <Button onClick={() => setAttempt((n) => n + 1)}>
+          <UiText text="Retry dashboard" />
+        </Button>
       </div>
     )
-  if (!data) return <p className="text-sm text-ink/60 dark:text-sand/50">Loading your business overview…</p>
+  if (!data)
+    return (
+      <p className="text-sm text-ink/60 dark:text-sand/50">
+        <UiText text="Loading your business overview…" />
+      </p>
+    )
 
   const readinessIndex = summary?.readinessIndex ?? 0
   const readinessTier = summary?.readinessTier || 'Foundation & Discovery'
@@ -227,7 +234,7 @@ export function Dashboard() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80">
             {user.role === 'consultant'
-              ? 'Consultant panel'
+              ? <UiText text={"Consultant panel"} />
               : ['mentor', 'admin'].includes(user.role)
                 ? 'Business health'
                 : 'Founder panel'}
@@ -244,7 +251,7 @@ export function Dashboard() {
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" onClick={handleExportBlueprint} disabled={exportingPdf}>
             <Download size={15} className={exportingPdf ? 'animate-bounce' : ''} />
-            {exportingPdf ? 'Compiling PDF…' : 'Download business plan PDF'}
+            {exportingPdf ? <UiText text={"Compiling PDF…"} /> : <UiText text={"Download business plan PDF"} />}
           </Button>
           <Link
             to="/app/roadmap"
@@ -271,7 +278,7 @@ export function Dashboard() {
           {error ||
             (summary ? 'Refresh failed. Showing the last saved review.' : 'Readiness data is temporarily unavailable.')}
           <Button size="sm" variant="ghost" onClick={() => setAttempt((n) => n + 1)}>
-            Retry dashboard
+            <UiText text="Retry dashboard" />
           </Button>
         </div>
       )}
@@ -284,7 +291,10 @@ export function Dashboard() {
                   {t('gettingStartedTitle')}
                 </h2>
                 <span className="rounded-full bg-pine/10 px-2.5 py-0.5 text-[11px] font-semibold text-pine dark:bg-moss/20 dark:text-moss">
-                  {onboardingSteps.filter((s) => s.done).length} of {onboardingSteps.length} complete
+                  {onboardingSteps.filter((s) => s.done).length}
+                  <UiText text="of" />
+                  {onboardingSteps.length}
+                  <UiText text="complete" />
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-ink/65 dark:text-sand/60">{t('gettingStartedSubtitle')}</p>
@@ -312,7 +322,7 @@ export function Dashboard() {
                 <span
                   className={`font-medium ${item.done ? 'text-moss dark:text-green-300 line-through' : 'text-ink dark:text-sand'}`}
                 >
-                  {item.label}
+                  <UiText text={item.label} />
                 </span>
               </Link>
             ))}
@@ -325,23 +335,25 @@ export function Dashboard() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-wider text-brass-ink dark:text-yellow-400/80">
-                How the score is built
+                <UiText text="How the score is built" />
               </div>
-              <h2 className="font-serif text-2xl text-pine dark:text-sand">Business health</h2>
+              <h2 className="font-serif text-2xl text-pine dark:text-sand">
+                <UiText text="Business health" />
+              </h2>
               <p className="mt-1 text-sm">
-                Based on your records. Scheduled payments are excluded. This score is a planning aid.
+                <UiText text="Based on your records. Scheduled payments are excluded. This score is a planning aid." />
               </p>
               <Link className="underline text-sm" to="/app/studio">
-                Open Venture Studio →
+                <UiText text="Open Venture Studio →" />
               </Link>
             </div>
-            <div className="text-sm text-ink/60 dark:text-sand/55">{summary.readinessTier}</div>
+            <div className="text-sm text-ink/60 dark:text-sand/55"><UiText text={summary.readinessTier} /></div>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {summary.scoreBreakdown.map((part) => (
               <div key={part.key}>
                 <div className="flex items-center justify-between text-xs text-ink/70 dark:text-sand/70">
-                  <span>{part.label}</span>
+                  <span><UiText text={part.label} /></span>
                   <span className="font-semibold">
                     {part.score}/{part.max}
                   </span>
@@ -352,7 +364,7 @@ export function Dashboard() {
                     style={{ width: `${part.max ? Math.round((part.score / part.max) * 100) : 0}%` }}
                   />
                 </div>
-                {part.score < part.max && <p className="mt-2 text-xs">{part.hint}</p>}
+                {part.score < part.max && <p className="mt-2 text-xs"><UiText text={part.hint} /></p>}
               </div>
             ))}
           </div>
@@ -365,7 +377,7 @@ export function Dashboard() {
                     to={action.to}
                     className="flex items-center justify-between gap-3 rounded-2xl border border-line px-3 py-2 text-xs text-ink hover:border-pine dark:border-white/10 dark:text-sand dark:hover:border-moss"
                   >
-                    <span>{action.label}</span>
+                    <span><UiText text={action.label} /></span>
                     <ArrowRight size={13} className="shrink-0 text-pine dark:text-moss" />
                   </Link>
                 </li>
@@ -379,7 +391,7 @@ export function Dashboard() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (
           <Panel key={card.label} className="p-5">
-            <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40">{card.label}</div>
+            <div className="text-xs uppercase tracking-[0.14em] text-ink/50 dark:text-sand/40"><UiText text={card.label} /></div>
             <div className="mt-2 font-serif text-3xl text-pine dark:text-green-200">{card.value}</div>
             <div className="mt-1 text-xs text-ink/60 dark:text-sand/50">{card.sub}</div>
           </Panel>
@@ -393,12 +405,14 @@ export function Dashboard() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-brass-ink dark:text-yellow-400/80">
-                  4-Stage Execution Pipeline
+                  <UiText text="4-Stage Execution Pipeline" />
                 </div>
-                <h2 className="font-serif text-2xl text-pine dark:text-sand">Stage Gate Progress</h2>
+                <h2 className="font-serif text-2xl text-pine dark:text-sand">
+                  <UiText text="Stage Gate Progress" />
+                </h2>
               </div>
               <Link to="/app/roadmap" className="text-xs font-medium text-pine hover:underline dark:text-moss">
-                Open Roadmap Engine →
+                <UiText text="Open Roadmap Engine →" />
               </Link>
             </div>
 
@@ -410,7 +424,7 @@ export function Dashboard() {
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-ink dark:text-sand">
-                      S0{st.stageNumber} · {st.title}
+                      S0{st.stageNumber} · <UiText text={st.title} />
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink/60 dark:text-sand/60">
                       {st.locked ? <Lock size={11} /> : null}
@@ -431,7 +445,7 @@ export function Dashboard() {
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-pine/25 bg-pine/[0.04] p-4 dark:border-moss/30 dark:bg-moss/10">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-pine dark:text-moss">
-                    <Sparkles size={13} /> Next Priority Active Milestone (Stage {summary.roadmap.nextTask.stageNumber})
+                    <Sparkles size={13} /> <UiText text={"Next Priority Active Milestone (Stage"} /> {summary.roadmap.nextTask.stageNumber})
                   </div>
                   <div className="font-serif text-lg font-bold text-ink dark:text-sand">
                     {summary.roadmap.nextTask.title}
@@ -444,7 +458,8 @@ export function Dashboard() {
                   to="/app/roadmap"
                   className="inline-flex items-center gap-1.5 rounded-full bg-pine px-4 py-2 text-xs font-semibold text-sand transition hover:bg-moss dark:bg-moss"
                 >
-                  Complete Sprint <ArrowRight size={13} />
+                  <UiText text="Complete Sprint" />
+                  <ArrowRight size={13} />
                 </Link>
               </div>
             ) : null}
@@ -455,19 +470,20 @@ export function Dashboard() {
             <div>
               <div className="flex items-center justify-between">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-brass-ink dark:text-yellow-400/80">
-                  Regulatory Radar
+                  <UiText text="Regulatory Radar" />
                 </div>
                 <Link to="/app/compliance" className="text-xs font-medium text-pine hover:underline dark:text-moss">
-                  Full Radar →
+                  <UiText text="Full Radar →" />
                 </Link>
               </div>
-              <h2 className="mt-0.5 font-serif text-2xl text-pine dark:text-sand">Statutory Deadlines</h2>
+              <h2 className="mt-0.5 font-serif text-2xl text-pine dark:text-sand">
+                <UiText text="Statutory Deadlines" />
+              </h2>
 
               <div className="mt-3 space-y-2.5">
                 {(summary.compliance?.upcomingDeadlines || []).length === 0 ? (
                   <div className="rounded-2xl border border-line bg-sand/40 p-3.5 text-xs text-ink/60 dark:border-white/10 dark:bg-white/[0.03] dark:text-sand/60">
-                    No immediate verified filing alerts due. Open the Compliance Radar to browse SME grants and SECP/FBR
-                    checklists.
+                    <UiText text="No immediate verified filing alerts due. Open the Compliance Radar to browse SME grants and SECP/FBR checklists." />
                   </div>
                 ) : (
                   summary.compliance.upcomingDeadlines.map((dl) => (
@@ -500,10 +516,11 @@ export function Dashboard() {
             <div className="flex items-center justify-between rounded-2xl border border-line bg-paper px-3.5 py-2.5 text-xs dark:border-white/10 dark:bg-white/5">
               <span className="flex items-center gap-1.5 text-ink/70 dark:text-sand/70">
                 <ShieldAlert size={14} className="text-pine dark:text-moss" />
-                Grant applications <strong>{summary.compliance?.grantApplicationsCount || 0}</strong>
+                <UiText text="Grant applications" />
+                <strong>{summary.compliance?.grantApplicationsCount || 0}</strong>
               </span>
               <Link to="/app/compliance" className="font-semibold text-pine hover:underline dark:text-moss">
-                Explore Grants →
+                <UiText text="Explore Grants →" />
               </Link>
             </div>
           </Panel>
@@ -518,7 +535,8 @@ export function Dashboard() {
             to="/app/mentors"
             className="inline-flex items-center gap-1 text-xs font-medium text-pine hover:underline dark:text-moss"
           >
-            <Users size={13} /> Browse Vetted Advisors →
+            <Users size={13} />
+            <UiText text="Browse Vetted Advisors →" />
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -540,7 +558,8 @@ export function Dashboard() {
                   <p className="mt-1 text-xs leading-relaxed text-ink/65 dark:text-sand/55">{desc}</p>
                 </div>
                 <div className="mt-4 flex items-center border-t border-line/60 pt-3 text-xs font-medium text-pine dark:border-white/10 dark:text-moss">
-                  Launch module <ArrowRight size={13} className="ml-1 transition group-hover:translate-x-1" />
+                  <UiText text="Launch module" />
+                  <ArrowRight size={13} className="ml-1 transition group-hover:translate-x-1" />
                 </div>
               </Panel>
             </Link>
@@ -552,15 +571,16 @@ export function Dashboard() {
       <div className="grid gap-4 lg:grid-cols-[1.3fr_0.7fr]">
         <Panel className="p-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl dark:text-sand">Recent Feasibility Plans</h2>
-            <Link to="/app/models" className="text-xs text-pine hover:underline dark:text-moss">
-              Compare &amp; view all ({data.modelCount}) →
+            <h2 className="font-serif text-2xl dark:text-sand">
+              <UiText text="Recent Feasibility Plans" />
+            </h2>
+            <Link to="/app/models" className="text-xs text-pine hover:underline dark:text-moss"> <UiText text={"Compare & view all ("} />{data.modelCount}) →
             </Link>
           </div>
           <div className="mt-4 divide-y divide-line dark:divide-white/10">
             {data.recent.length === 0 ? (
               <p className="text-sm text-ink/60 dark:text-sand/50">
-                No plans yet. Head to the Feasibility Lab to run your first model.
+                <UiText text="No plans yet. Head to the Feasibility Lab to run your first model." />
               </p>
             ) : null}
             {data.recent.map((model) => (
@@ -587,25 +607,30 @@ export function Dashboard() {
 
         <Panel className="p-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl dark:text-sand">Underserved Focus</h2>
+            <h2 className="font-serif text-2xl dark:text-sand">
+              <UiText text="Underserved Focus" />
+            </h2>
             <TrendingUp size={16} className="text-pine dark:text-moss" />
           </div>
           <p className="mt-1 text-xs text-ink/60 dark:text-sand/50">
-            Priority districts tracked by Business Craft Guide outreach clinics.
+            <UiText text="Priority districts tracked by Business Craft Guide outreach clinics." />
           </p>
           <ul className="mt-4 space-y-2.5 text-sm">
             {regions.slice(0, 7).map((region) => (
               <li key={region.id} className="flex items-center justify-between">
                 <div>
-                  <span className="font-medium dark:text-sand">{region.name}</span>
-                  <span className="text-ink/50 dark:text-sand/40"> · {region.province}</span>
+                  <span className="font-medium dark:text-sand"><UiText text={region.name} /></span>
+                  <span className="text-ink/50 dark:text-sand/40"> · <UiText text={region.province} /></span>
                 </div>
-                <span className="text-xs text-ink/60 dark:text-sand/50">Readiness {region.smeReadiness}/100</span>
+                <span className="text-xs text-ink/60 dark:text-sand/50">
+                  <UiText text="Readiness" />
+                  {region.smeReadiness}/100
+                </span>
               </li>
             ))}
           </ul>
           <Link to="/app/regions" className="mt-4 inline-block text-xs text-pine hover:underline dark:text-moss">
-            Explore all 17 regional clusters →
+            <UiText text="Explore all 17 regional clusters →" />
           </Link>
         </Panel>
       </div>

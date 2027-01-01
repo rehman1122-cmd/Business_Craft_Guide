@@ -135,3 +135,9 @@ export function I18nProvider({ children }) {
 export function useI18n() {
   return useContext(I18nContext)
 }
+
+// Translate only interface copy explicitly supplied by the application.
+export function UiText({ text }) {
+  const { tr } = useI18n()
+  return tr(text)
+}

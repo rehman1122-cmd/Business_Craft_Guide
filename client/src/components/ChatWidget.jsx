@@ -1,4 +1,4 @@
-import { useI18n } from '../context/I18nContext'
+import { useI18n, UiText } from '../context/I18nContext'
 import { api } from '../api'
 import { useEffect, useRef, useState } from 'react'
 import { Bot, Check, ChevronRight, Copy, Maximize2, MessageSquare, Minimize2, Minus, Send, X, Zap } from 'lucide-react'
@@ -341,9 +341,7 @@ export function ChatWidget() {
         {!open && (
           <span className="absolute -top-1 -end-1 flex h-4 w-4">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-4 w-4 rounded-full bg-emerald-500 text-[9px] font-bold text-white items-center justify-center">
-              AI
-            </span>
+            <span className="relative inline-flex h-4 w-4 rounded-full bg-emerald-500 text-[9px] font-bold text-white items-center justify-center"> <UiText text={"AI"} /> </span>
           </span>
         )}
       </button>

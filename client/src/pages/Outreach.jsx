@@ -1,3 +1,4 @@
+import { UiText } from '../context/I18nContext'
 import { useEffect, useState } from 'react'
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { api } from '../api'
@@ -66,7 +67,7 @@ export function Outreach() {
     }
   }
 
-  if (!summary && !error) return <p className="text-sm text-ink/60 dark:text-sand/50">Loading outreach…</p>
+  if (!summary && !error) return <p className="text-sm text-ink/60 dark:text-sand/50"><UiText text={"Loading outreach…"} /></p>
 
   // Dark-mode chart colors
   const barColorProvince = dark ? '#1f6b4a' : '#0c3b2e'
@@ -85,10 +86,8 @@ export function Outreach() {
         noindex
       />
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80">
-          Mentorship Activity
-        </p>
-        <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100">Mentor & Outreach Activity</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400/80"> <UiText text={"Mentorship Activity"} /> </p>
+        <h1 className="mt-1 font-serif text-4xl text-pine dark:text-green-100"><UiText text={"Mentor & Outreach Activity"} /></h1>
         <p className="mt-2 max-w-2xl text-sm text-ink/70 dark:text-sand/60">
           {summary
             ? `${summary.totals.events} activities reached ${summary.totals.smeCount.toLocaleString('en-PK')} founders, including ${summary.totals.womenLedCount.toLocaleString('en-PK')} women-led startups.`
@@ -102,7 +101,7 @@ export function Outreach() {
       {summary ? (
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel className="p-5">
-            <h2 className="font-serif text-2xl dark:text-sand">Founders reached by region</h2>
+            <h2 className="font-serif text-2xl dark:text-sand"><UiText text={"Founders reached by region"} /></h2>
             <div className="mt-4 h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={summary.byProvince} margin={{ left: 8, right: 8, bottom: 40 }}>
@@ -122,7 +121,7 @@ export function Outreach() {
             </div>
           </Panel>
           <Panel className="p-5">
-            <h2 className="font-serif text-2xl dark:text-sand">Reach over time</h2>
+            <h2 className="font-serif text-2xl dark:text-sand"><UiText text={"Reach over time"} /></h2>
             <div className="mt-4 h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={summary.byMonth}>
@@ -154,7 +153,7 @@ export function Outreach() {
         <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
           <form onSubmit={onSubmit} className="space-y-3">
             <Panel className="space-y-3 p-5">
-              <h2 className="font-serif text-2xl dark:text-sand">Log a mentor session</h2>
+              <h2 className="font-serif text-2xl dark:text-sand"><UiText text={"Log a mentor session"} /></h2>
               <Field label="Title">
                 <input
                   className={inputClass}
@@ -184,7 +183,7 @@ export function Outreach() {
                 >
                   {regions.map((region) => (
                     <option key={region.id} value={region.id}>
-                      {region.name}
+                      <UiText text={region.name} />
                     </option>
                   ))}
                 </select>
@@ -225,17 +224,17 @@ export function Outreach() {
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
                 />
               </Field>
-              <Button type="submit">Save to log</Button>
+              <Button type="submit"><UiText text={"Save to log"} /></Button>
             </Panel>
           </form>
           <Panel className="p-5">
-            <h2 className="font-serif text-2xl dark:text-sand">{user.role === 'admin' ? 'Recent log' : 'Your log'}</h2>
+            <h2 className="font-serif text-2xl dark:text-sand">{user.role === 'admin' ? <UiText text={"Recent log"} /> : <UiText text={"Your log"} />}</h2>
             <ul className="mt-3 divide-y divide-line dark:divide-white/10">
               {events.map((item) => (
                 <li key={item.id} className="py-3 text-sm">
                   <div className="font-medium dark:text-sand">{item.title}</div>
                   <div className="text-ink/55 dark:text-sand/45">
-                    {item.region?.name} · {SERVICE_LABELS[item.serviceType]} · {item.smeCount} founders ·{' '}
+                    {item.region?.name} · {SERVICE_LABELS[item.serviceType]} · {item.smeCount} <UiText text={"founders ·"} />{' '}
                     {formatDate(item.date)}
                   </div>
                 </li>

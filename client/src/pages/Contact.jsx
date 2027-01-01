@@ -1,3 +1,5 @@
+import { LanguageToggle } from '../components/LanguageToggle'
+import { UiText, useI18n } from '../context/I18nContext'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2, MessageSquare, Moon, Send, Sun } from 'lucide-react'
@@ -10,6 +12,7 @@ import { CONTACT_EMAILS } from '../config/site'
 import { api } from '../api'
 
 export function Contact() {
+  const { tr: translateStaticUi } = useI18n()
   const { dark, toggle } = useTheme()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -75,6 +78,7 @@ export function Contact() {
             <Logo size={32} />
           </Link>
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            <LanguageToggle />
             <button
               onClick={toggle}
               aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -86,8 +90,9 @@ export function Contact() {
               to="/"
               className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-pine transition hover:text-moss dark:text-moss dark:hover:text-green-300"
             >
-              <ArrowLeft size={14} /> Back
-              <span className="hidden min-[400px]:inline"> to Platform</span>
+              <ArrowLeft size={14} />
+              <UiText text="Back" />
+              <span className="hidden min-[400px]:inline"> <UiText text={"to Platform"} /></span>
             </Link>
           </div>
         </div>
@@ -99,43 +104,27 @@ export function Contact() {
           <div className="space-y-6 lg:col-span-2">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brass-ink dark:text-yellow-400">
-                <MessageSquare size={16} /> Operations Support
-              </div>
-              <h1 className="mt-2 font-serif text-3xl font-bold text-pine dark:text-green-100">Get in Touch</h1>
-              <p className="mt-2 text-xs text-ink/65 dark:text-sand/60 leading-relaxed">
-                Have questions regarding custom roadmaps, mentor applications, payment receipts, or institutional
-                partnerships? Submit an inquiry and our team will follow up.
-              </p>
+                <MessageSquare size={16} /> <UiText text={"Operations Support"} /> </div>
+              <h1 className="mt-2 font-serif text-3xl font-bold text-pine dark:text-green-100"><UiText text={"Get in Touch"} /></h1>
+              <p className="mt-2 text-xs text-ink/65 dark:text-sand/60 leading-relaxed"> <UiText text={"Have questions regarding custom roadmaps, mentor applications, payment receipts, or institutional partnerships? Submit an inquiry and our team will follow up."} /> </p>
             </div>
 
             <div className="space-y-4 rounded-3xl border border-line bg-paper p-6 dark:border-white/10 dark:bg-white/5 text-xs">
               <div>
-                <span className="font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40">
-                  Office Headquarters
-                </span>
-                <p className="mt-1 font-serif text-sm font-bold text-ink dark:text-sand">
-                  National Incubation Center / SME Hub
-                </p>
-                <p className="text-ink/60 dark:text-sand/60">Islamabad, Pakistan</p>
+                <span className="font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40"> <UiText text={"Office Headquarters"} /> </span>
+                <p className="mt-1 font-serif text-sm font-bold text-ink dark:text-sand"> <UiText text={"National Incubation Center / SME Hub"} /> </p>
+                <p className="text-ink/60 dark:text-sand/60"><UiText text={"Islamabad, Pakistan"} /></p>
               </div>
 
               <div className="border-t border-line/60 pt-3 dark:border-white/10">
-                <span className="font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40">
-                  Direct Emails
-                </span>
+                <span className="font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40"> <UiText text={"Direct Emails"} /> </span>
                 <p className="mt-1 font-mono text-ink/80 dark:text-sand/80">{CONTACT_EMAILS.support}</p>
                 <p className="font-mono text-ink/80 dark:text-sand/80">{CONTACT_EMAILS.mentors}</p>
               </div>
 
               <div className="border-t border-line/60 pt-3 dark:border-white/10">
-                <span className="font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40">
-                  Response SLA
-                </span>
-                <p className="mt-1 text-ink/70 dark:text-sand/70">
-                  General inquiries: 24–48 business hours.
-                  <br />
-                  Urgent booking support: Same-day priority review.
-                </p>
+                <span className="font-semibold uppercase tracking-wider text-ink/50 dark:text-sand/40"> <UiText text={"Response SLA"} /> </span>
+                <p className="mt-1 text-ink/70 dark:text-sand/70"> <UiText text={"General inquiries: 24–48 business hours."} /> <br /> <UiText text={"Urgent booking support: Same-day priority review."} /> </p>
               </div>
             </div>
           </div>
@@ -143,21 +132,17 @@ export function Contact() {
           {/* Form */}
           <div className="lg:col-span-3">
             <div className="rounded-3xl border border-line bg-paper p-6 shadow-sm dark:border-white/10 dark:bg-white/5 sm:p-8">
-              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand">Submit an Inquiry</h2>
-              <p className="mt-1 text-xs text-ink/60 dark:text-sand/50">
-                All fields marked with an asterisk are required.
-              </p>
+              <h2 className="font-serif text-xl font-bold text-pine dark:text-sand"><UiText text={"Submit an Inquiry"} /></h2>
+              <p className="mt-1 text-xs text-ink/60 dark:text-sand/50"> <UiText text={"All fields marked with an asterisk are required."} /> </p>
 
               {successMessage ? (
                 <div className="mt-6 rounded-2xl border border-moss/30 bg-moss/10 p-6 text-center space-y-3">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-moss/20 text-moss">
                     <CheckCircle2 size={24} />
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-pine dark:text-green-200">Message Dispatched</h3>
+                  <h3 className="font-serif text-lg font-bold text-pine dark:text-green-200"><UiText text={"Message Dispatched"} /></h3>
                   <p className="text-xs text-ink/70 dark:text-sand/70">{successMessage}</p>
-                  <Button size="sm" variant="secondary" onClick={() => setSuccessMessage('')}>
-                    Send Another Message
-                  </Button>
+                  <Button size="sm" variant="secondary" onClick={() => setSuccessMessage('')}> <UiText text={"Send Another Message"} /> </Button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -171,7 +156,7 @@ export function Contact() {
                         className={inputClass}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Hassan Raza"
+                        placeholder={translateStaticUi("e.g. Hassan Raza")}
                         required
                       />
                     </Field>
@@ -197,11 +182,11 @@ export function Contact() {
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
                       >
-                        <option value="general">General Platform Question</option>
-                        <option value="technical">Technical / Bug Report</option>
-                        <option value="billing">Billing &amp; JazzCash Refunds</option>
-                        <option value="mentor">Mentor Onboarding Application</option>
-                        <option value="compliance">Compliance Deadlines &amp; Data</option>
+                        <option value="general"><UiText text={"General Platform Question"} /></option>
+                        <option value="technical"><UiText text={"Technical / Bug Report"} /></option>
+                        <option value="billing"><UiText text={"Billing & JazzCash Refunds"} /></option>
+                        <option value="mentor"><UiText text={"Mentor Onboarding Application"} /></option>
+                        <option value="compliance"><UiText text={"Compliance Deadlines & Data"} /></option>
                       </select>
                     </Field>
 
@@ -212,7 +197,7 @@ export function Contact() {
                         className={inputClass}
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
-                        placeholder="Brief summary of inquiry"
+                        placeholder={translateStaticUi("Brief summary of inquiry")}
                         required
                       />
                     </Field>
@@ -225,7 +210,7 @@ export function Contact() {
                       className={inputClass}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Describe your question or requirements in detail..."
+                      placeholder={translateStaticUi("Describe your question or requirements in detail...")}
                       required
                     />
                   </Field>
@@ -234,7 +219,7 @@ export function Contact() {
 
                   <div className="pt-2">
                     <Button type="submit" disabled={submitting} className="w-full justify-center">
-                      <Send size={14} /> {submitting ? 'Transmitting Message...' : 'Submit Support Ticket'}
+                      <Send size={14} /> {submitting ? <UiText text={"Transmitting Message..."} /> : <UiText text={"Submit Support Ticket"} />}
                     </Button>
                   </div>
                 </form>

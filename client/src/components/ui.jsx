@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
+import { useI18n } from '../context/I18nContext'
 
 export function Button({ children, variant = 'primary', size = 'md', className = '', ...props }) {
   const styles = {
@@ -26,14 +27,15 @@ export function Button({ children, variant = 'primary', size = 'md', className =
   )
 }
 
-export function Field({ label, hint, htmlFor, children }) {
+export function Field({ label, hint, htmlFor, children, localize = true }) {
+  const { tr } = useI18n()
   return (
     <label htmlFor={htmlFor} className="block">
       <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-ink/70 dark:text-sand/70">
-        {label}
+        {localize ? tr(label) : label}
       </span>
       {children}
-      {hint ? <span className="mt-1 block text-xs text-ink/75 dark:text-sand/75">{hint}</span> : null}
+      {hint ? <span className="mt-1 block text-xs text-ink/75 dark:text-sand/75">{tr(hint)}</span> : null}
     </label>
   )
 }
@@ -46,6 +48,7 @@ export function Input({ className = '', ...props }) {
 }
 
 export function Viability({ value }) {
+  const { tr } = useI18n()
   const tone = {
     Viable: 'bg-moss/15 text-moss dark:bg-moss/25 dark:text-green-300',
     Marginal: 'bg-brass/20 text-brass-ink dark:bg-brass/20 dark:text-yellow-300',
@@ -56,12 +59,13 @@ export function Viability({ value }) {
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${tone[value] || 'bg-ink/10 dark:bg-white/10'}`}
     >
-      {value}
+      {tr(value)}
     </span>
   )
 }
 
 export function Notice({ children, tone = 'error' }) {
+  const { tr } = useI18n()
   const styles =
     tone === 'error'
       ? 'border-rust/30 bg-rust/10 text-rust dark:border-red-800/50 dark:bg-red-950/40 dark:text-red-300'
@@ -72,7 +76,7 @@ export function Notice({ children, tone = 'error' }) {
       aria-live={tone === 'error' ? 'assertive' : 'polite'}
       className={`rounded-2xl border px-4 py-3 text-sm ${styles}`}
     >
-      {children}
+      {tr(children)}
     </div>
   )
 }
@@ -90,6 +94,7 @@ export function Panel({ children, className = '' }) {
 export const Card = Panel
 
 export function Modal({ open, onClose, title, subtitle, eyebrow, children, maxWidth = 'max-w-lg' }) {
+  const { tr: translateStaticUi } = useI18n()
   useEffect(() => {
     if (!open) return
     function onKeyDown(event) {
@@ -115,7 +120,7 @@ export function Modal({ open, onClose, title, subtitle, eyebrow, children, maxWi
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close modal"
+          aria-label={translateStaticUi("Close modal")}
           className="absolute right-4 top-4 rounded-full p-1 text-ink/50 hover:bg-sand hover:text-ink focus:outline-none focus:ring-2 focus:ring-pine/40 dark:text-sand/60 dark:hover:bg-white/10 dark:hover:text-sand"
         >
           <X size={18} />
@@ -157,6 +162,7 @@ export function EmptyState({ icon: Icon, title, description, action }) {
 }
 
 export function Toast({ message, tone = 'success', onDismiss }) {
+  const { tr: translateStaticUi } = useI18n()
   if (!message) return null
   return (
     <div
@@ -173,7 +179,7 @@ export function Toast({ message, tone = 'success', onDismiss }) {
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="Dismiss notification"
+          aria-label={translateStaticUi("Dismiss notification")}
           className="rounded-full p-0.5 opacity-60 hover:opacity-100"
         >
           <X size={14} />

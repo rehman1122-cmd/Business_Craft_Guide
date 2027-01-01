@@ -90,6 +90,19 @@ try {
       .first()
       .waitFor()
     console.log('Signed in to', role, 'panel')
+    // Check translated panels in a disposable account without changing stored user data.
+    const originalViewport = p.viewportSize()
+    await p.evaluate(() => localStorage.setItem('bcg_lang', 'ur'))
+    await p.reload()
+    await p.waitForFunction(() => document.documentElement.dir === 'rtl')
+    await p.locator('main').waitFor()
+    assert.match(await p.locator('main').innerText(), /[\u0600-\u06ff]/u)
+    await p.setViewportSize({ width: 375, height: 812 })
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, 'Urdu mobile overflow: ' + role)
+    await p.setViewportSize(originalViewport)
+    await p.evaluate(() => localStorage.setItem('bcg_lang', 'en'))
+    await p.reload()
+    await p.waitForFunction(() => document.documentElement.dir === 'ltr')
     return p
   }
   // Simulate only the two Google boundaries. Exercise the real app, database and session code.
@@ -176,6 +189,12 @@ try {
   await member.waitForURL(origin + '/app/founder')
   await member.context().close()
   const founder = await login('founder')
+  await founder.evaluate(() => localStorage.setItem('bcg_lang', 'ur'))
+  await founder.goto(origin + '/app/roadmap')
+  await founder.getByText('مرحلہ ۱: توثیق', { exact: true }).first().waitFor()
+  await founder.getByText('گاہک کے مسئلے اور ادائیگی کی آمادگی کی جانچ', { exact: true }).first().waitFor()
+  await founder.evaluate(() => localStorage.setItem('bcg_lang', 'en'))
+  await founder.goto(origin + '/app/founder')
   const device = await login('founder')
   await device.goto(origin + '/app/settings')
   await button(device, 'Active Sessions').click()
