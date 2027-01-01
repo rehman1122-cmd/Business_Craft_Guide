@@ -160,6 +160,7 @@ describe('Urdu landing localization', () => {
       'All Levels',
       'Business Level:',
       'Analyze',
+      'Core feature scope, wireframing, sprint-based rapid prototype.',
     ]) {
       assert.equal(translateUi('en', text), text)
       assert.match(translateUi('ur', text), /[\u0600-\u06ff]/)

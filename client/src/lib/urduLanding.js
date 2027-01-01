@@ -3,6 +3,7 @@ import { URDU_APPLICATION } from './urduApplication.js'
 
 // Urdu copy for the public landing experience. English is the canonical fallback.
 export const URDU_UI = {
+  'Core feature scope, wireframing, sprint-based rapid prototype.': 'بنیادی فیچرز کی منصوبہ بندی، خاکے اور مرحلہ وار ابتدائی پروٹوٹائپ کی تیاری۔',
   'Help me assess the risks and key assumptions for a B2B tech business. Ask me for missing details.':
     'بی ٹو بی ٹیک کاروبار کے خطرات اور بنیادی مفروضوں کی جانچ میں مدد کریں۔ مجھ سے درکار معلومات پوچھیں۔',
   'Suggest a few business ideas that fit my background and budget. Ask me for missing details.':
