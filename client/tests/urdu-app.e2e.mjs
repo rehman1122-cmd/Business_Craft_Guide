@@ -33,6 +33,9 @@ try {
   await page.getByRole('button', { name: 'Switch to Urdu (RTL)' }).click()
   await page.getByRole('heading', { name: 'بزنس کرافٹ گائیڈ میں سائن اِن کریں۔' }).waitFor()
   assert.equal(await page.locator('html').getAttribute('dir'), 'rtl')
+  for (const selector of ['h1', 'input[type=email]', 'button']) {
+    assert.match(await page.locator(selector).first().evaluate((element) => getComputedStyle(element).fontFamily), /Noto Nastaliq Urdu/)
+  }
   await page.locator('input[type=email]').fill('founder@example.invalid')
   await page.getByRole('button', { name: 'انگریزی میں تبدیل کریں' }).click()
   assert.equal(await page.locator('input[type=email]').inputValue(), 'founder@example.invalid')

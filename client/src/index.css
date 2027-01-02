@@ -226,8 +226,10 @@ body {
 /* Keep Urdu glyphs legible, with logical text alignment and normal Arabic-script spacing. */
 html[lang='ur'] body,
 html[lang='ur'] .font-sans,
-html[lang='ur'] .font-serif {
-  font-family: 'Noto Sans Arabic', 'Geeza Pro', 'Arial', sans-serif;
+html[lang='ur'] .font-serif,
+html[lang='ur'] .font-mono,
+html[lang='ur'] :is(button, input, select, textarea) {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', 'Geeza Pro', 'Arial', sans-serif;
 }
 html[lang='ur'] [class*='tracking-'] {
   letter-spacing: normal;
@@ -237,9 +239,4 @@ html[lang='ur'] h2,
 html[lang='ur'] h3,
 html[lang='ur'] h4 {
   line-height: 1.55;
-}
-
-/* Give Urdu text enough vertical space at small sizes. */
-html[lang='ur'] :is(p, label, legend, button, input, select, .text-xs) {
-  line-height: 1.7;
 }
